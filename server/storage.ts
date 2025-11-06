@@ -32,6 +32,12 @@ export interface IStorage {
   
   // Contact message operations
   createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
+  
+  // Admin operations
+  getAllBusinessesByStatus(status?: string): Promise<Business[]>;
+  getAllPetsByStatus(status?: string): Promise<Pet[]>;
+  adminUpdateBusinessStatus(id: string, status: string): Promise<Business | undefined>;
+  adminUpdatePetStatus(id: string, status: string): Promise<Pet | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -171,6 +177,45 @@ export class DatabaseStorage implements IStorage {
       .values(insertMessage)
       .returning();
     return message;
+  }
+
+  // Admin operations
+  async getAllBusinessesByStatus(status?: string): Promise<Business[]> {
+    if (status) {
+      return await db.select().from(businesses).where(eq(businesses.status, status));
+    }
+    return await db.select().from(businesses);
+  }
+
+  async getAllPetsByStatus(status?: string): Promise<Pet[]> {
+    if (status) {
+      return await db.select().from(pets).where(eq(pets.status, status));
+    }
+    return await db.select().from(pets);
+  }
+
+  async adminUpdateBusinessStatus(id: string, status: string): Promise<Business | undefined> {
+    const [business] = await db
+      .update(businesses)
+      .set({ 
+        status,
+        updatedAt: new Date() 
+      })
+      .where(eq(businesses.id, id))
+      .returning();
+    return business;
+  }
+
+  async adminUpdatePetStatus(id: string, status: string): Promise<Pet | undefined> {
+    const [pet] = await db
+      .update(pets)
+      .set({ 
+        status,
+        updatedAt: new Date() 
+      })
+      .where(eq(pets.id, id))
+      .returning();
+    return pet;
   }
 }
 
