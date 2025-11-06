@@ -1,0 +1,163 @@
+Website Purpose
+
+A platform to help users in the Gulf region (Oman, UAE, KSA, Qatar, Kuwait, Bahrain) find and book pet-related services and buy/sell pets & supplies.
+
+✅ Key Features Needed
+
+Country → City selection form (dynamic dropdown)
+
+Search by service category + location
+
+Google Maps listing location display
+
+Business listing cards with:
+
+Business name
+
+City & Country
+
+WhatsApp number
+
+Phone number
+
+Email
+
+Google Maps link
+
+Services offered
+
+Ratings (manual/placeholder initially)
+
+Buy & sell pets section separate page mut in  main index page banner should be there 
+
+Pet products & accessories listing section
+
+Trainer & pet transport services section
+
+Option for paid featured listings (future)
+
+📍 Service Categories
+
+Pet Shops
+
+Pet Clinics & Hospitals
+
+Pet Grooming
+
+Pet Trainers
+
+Pet Boarding / Daycare
+
+Cattle Clinics & Supplies
+
+🌍 Region Focus
+
+Oman
+
+UAE
+
+Saudi Arabia
+
+Qatar
+
+Kuwait
+
+Bahrain
+
+🧭 Core Functionality
+
+Modern home page with hero search box
+
+Country dropdown → City dropdown updates based on selection
+
+Business listing directory
+
+User can submit a listing (admin approval)
+
+WhatsApp contact button on listings
+
+Google Maps link button
+
+SEO ready pages for each city/category
+
+Fast loading, clean UI
+
+🎨 Design Style
+
+Professional and clean
+
+Modern icons & pet-friendly theme
+
+Trust-focused look
+
+Light theme, white background, soft colors
+
+📝 Content Sections
+
+About the platform
+
+How it works (3 steps)
+
+Top categories
+
+Recently added listings
+
+Cities served
+
+Testimonials (sample)
+
+Contact us
+
+Footer with privacy policy / terms
+
+🧠 Tech Requests
+
+Generate clean expand-able directory structure
+
+Code export option if available
+
+Mobile-optimized
+
+SEO optimization for Google
+
+Add script area for future Google API integration
+
+🏗️ Future Upgrades Placeholder
+
+Google Places API integration for automated listing
+
+User login & business dashboard
+
+Featured paid posts
+
+Chat/WhatsApp integration
+
+Blog for pet care articles
+
+✅ Output Request
+
+Provide:
+
+Full website layout
+
+Directory pages for major countries & cities
+
+Search & filter UI
+
+Dynamic country-city dropdown
+
+Business listing card format
+
+Forms for business submission
+
+Placeholder sample data
+
+Available professional logo suggestions
+
+📌 Tone & Branding
+
+Friendly, professional, and trustworthy
+
+Focus on GCC pet lovers & businesses
+
+Use modern UI & UX patterns
