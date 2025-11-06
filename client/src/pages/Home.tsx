@@ -120,44 +120,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-card">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12">How It Works</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">1</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Search & Browse</h3>
-              <p className="text-muted-foreground">
-                Select your country and city to find pet services and products near you
-              </p>
-            </div>
-            
-            <div className="p-6">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">2</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Compare Options</h3>
-              <p className="text-muted-foreground">
-                Review ratings, services, and contact information to find the best match
-              </p>
-            </div>
-            
-            <div className="p-6">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary">3</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Connect Instantly</h3>
-              <p className="text-muted-foreground">
-                Contact businesses directly via WhatsApp, phone, or email
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="py-16 max-w-7xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-6">List Your Business</h2>
         <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
