@@ -111,8 +111,8 @@ const formSchema = z.object({
   phone: z.string().optional(),
   email: z.string().email("Invalid email address").min(1, "Email is required"),
   facebook: z.string().url("Invalid Facebook URL").optional().or(z.literal("")),
-  instagram: z.string().optional(),
-  twitter: z.string().optional(),
+  instagram: z.string().url("Invalid Instagram URL").optional().or(z.literal("")),
+  twitter: z.string().url("Invalid X (Twitter) URL").optional().or(z.literal("")),
   youtube: z.string().url("Invalid YouTube URL").optional().or(z.literal("")),
   googleMapUrl: z.string()
     .refine(
@@ -640,7 +640,7 @@ export default function SubmitListing() {
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="@yourusername or https://instagram.com/yourpage"
+                                placeholder="https://instagram.com/yourpage"
                                 data-testid="input-instagram"
                                 {...field}
                               />
@@ -663,7 +663,7 @@ export default function SubmitListing() {
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="@yourhandle or https://x.com/yourhandle"
+                                placeholder="https://x.com/yourhandle"
                                 data-testid="input-twitter"
                                 {...field}
                               />
