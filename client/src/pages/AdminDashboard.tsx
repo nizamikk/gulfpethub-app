@@ -158,14 +158,17 @@ export default function AdminDashboard() {
               </Card>
             ) : (
               <div className="space-y-4">
-                {businesses.map((business) => (
+                {businesses.map((business) => {
+                  const categories = Array.isArray(business.category) ? business.category : (business.category ? [business.category as any] : []);
+                  
+                  return (
                   <Card key={business.id} data-testid={`card-business-${business.id}`}>
                     <CardHeader>
                       <div className="flex items-start justify-between">
                         <div>
                           <CardTitle className="mb-2" data-testid={`text-business-name-${business.id}`}>{business.name}</CardTitle>
                           <div className="flex flex-wrap gap-2 mb-2">
-                            {business.category?.map((cat) => (
+                            {categories.map((cat) => (
                               <Badge key={cat} variant="outline" data-testid={`badge-category-${business.id}`}>{cat}</Badge>
                             ))}
                             {getStatusBadge(business.status)}
@@ -253,7 +256,8 @@ export default function AdminDashboard() {
                       )}
                     </CardContent>
                   </Card>
-                ))}
+                  );
+                })}
               </div>
             )}
           </TabsContent>

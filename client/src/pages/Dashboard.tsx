@@ -205,7 +205,10 @@ export default function Dashboard() {
               </div>
             ) : businesses && businesses.length > 0 ? (
               <div className="grid gap-4">
-                {businesses.map((business) => (
+                {businesses.map((business) => {
+                  const categories = Array.isArray(business.category) ? business.category : (business.category ? [business.category as any] : []);
+                  
+                  return (
                   <Card key={business.id} data-testid={`card-business-${business.id}`}>
                     <CardHeader>
                       <div className="flex items-start justify-between gap-4">
@@ -215,7 +218,7 @@ export default function Dashboard() {
                             {getStatusBadge(business.status || "pending")}
                           </CardTitle>
                           <CardDescription className="mt-2 flex flex-wrap gap-2">
-                            {business.category?.map((cat) => (
+                            {categories.map((cat) => (
                               <span key={cat} className="inline-block px-2 py-1 rounded-md bg-primary/10 text-primary text-sm">
                                 {cat}
                               </span>
@@ -264,7 +267,8 @@ export default function Dashboard() {
                       )}
                     </CardContent>
                   </Card>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <Card>

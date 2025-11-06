@@ -43,6 +43,10 @@ export default function BusinessCard({
   reviewCount = 0,
   image,
 }: BusinessCardProps) {
+  // Normalize category to always be an array
+  const normalizedCategory = Array.isArray(category) ? category : (category ? [category as any] : []);
+  const normalizedServices = Array.isArray(services) ? services : (services ? [services as any] : []);
+  
   return (
     <Card className="overflow-hidden hover-elevate" data-testid={`card-business-${name.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex flex-col md:flex-row">
@@ -62,7 +66,7 @@ export default function BusinessCard({
               <div className="flex-1 min-w-0">
                 <div className="flex items-start gap-2 mb-2 flex-wrap">
                   <h3 className="text-xl font-semibold" data-testid="text-business-name">{name}</h3>
-                  {category?.map((cat) => (
+                  {normalizedCategory.map((cat) => (
                     <Badge key={cat} variant="secondary">{cat}</Badge>
                   ))}
                 </div>
@@ -82,14 +86,14 @@ export default function BusinessCard({
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {services?.slice(0, 4).map((service, idx) => (
+                  {normalizedServices.slice(0, 4).map((service, idx) => (
                     <Badge key={idx} variant="outline" className="text-xs">
                       {service}
                     </Badge>
                   ))}
-                  {services && services.length > 4 && (
+                  {normalizedServices.length > 4 && (
                     <Badge variant="outline" className="text-xs">
-                      +{services.length - 4} more
+                      +{normalizedServices.length - 4} more
                     </Badge>
                   )}
                 </div>

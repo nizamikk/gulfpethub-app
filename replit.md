@@ -107,3 +107,16 @@ The dashboard uses tabbed navigation to switch between business and pet listings
 The admin panel is protected by middleware that verifies the user's admin role. Non-admin users attempting to access `/admin` receive a 403 error and are redirected to the home page. Admin status updates bypass ownership checks, allowing admins to manage any listing in the system.
 
 **Image Assets**: Generated images stored in `attached_assets/generated_images/` for hero sections, business listings, and pet cards. These are imported directly in components via Vite's asset handling.
+
+**Phone Number Formatting**: The `react-phone-number-input` library provides international phone number input with country flags and auto-formatting. The library automatically detects the country code based on the selected country in the location dropdown, pre-filling the WhatsApp and Phone fields with the appropriate dialing code (+968 for Oman, +971 for UAE, etc.).
+
+**Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
+- Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
+- Google Maps URL: Must start with `https://maps.google.com/` or `https://www.google.com/maps`
+- All social media URLs are displayed as icon buttons on business cards with direct links
+
+**Array Data Handling**: Components use defensive array normalization to handle both string and array formats for `category` and `services` fields. This prevents runtime errors when data formats are inconsistent:
+```typescript
+const normalizedCategory = Array.isArray(category) ? category : (category ? [category as any] : []);
+```
+This pattern is applied in BusinessCard, Dashboard, and AdminDashboard components to ensure resilient rendering regardless of database data format.
