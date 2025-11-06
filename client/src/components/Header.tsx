@@ -78,6 +78,14 @@ export default function Header() {
                       {user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user?.email}
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    {user?.role === "admin" && (
+                      <Link href="/admin">
+                        <DropdownMenuItem data-testid="menu-item-admin">
+                          <User className="mr-2 h-4 w-4" />
+                          Admin Dashboard
+                        </DropdownMenuItem>
+                      </Link>
+                    )}
                     <Link href="/dashboard">
                       <DropdownMenuItem data-testid="menu-item-dashboard">
                         <User className="mr-2 h-4 w-4" />
@@ -137,6 +145,13 @@ export default function Header() {
                       List Your Business
                     </Button>
                   </Link>
+                  {user?.role === "admin" && (
+                    <Link href="/admin">
+                      <Button variant="outline" className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-admin">
+                        Admin Dashboard
+                      </Button>
+                    </Link>
+                  )}
                   <Link href="/dashboard">
                     <Button variant="outline" className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-dashboard">
                       My Listings
