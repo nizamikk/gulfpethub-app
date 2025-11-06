@@ -428,8 +428,10 @@ export default function SubmitListing() {
                                 field.onChange(value);
                                 setSelectedCountry(value);
                                 form.setValue("city", "");
+                                form.setValue("whatsapp", "");
+                                form.setValue("phone", "");
                               }}
-                              defaultValue={field.value}
+                              value={field.value}
                             >
                               <FormControl>
                                 <SelectTrigger data-testid="select-country">
@@ -457,7 +459,7 @@ export default function SubmitListing() {
                             <FormLabel>City *</FormLabel>
                             <Select
                               onValueChange={field.onChange}
-                              defaultValue={field.value}
+                              value={field.value}
                               disabled={!selectedCountry}
                             >
                               <FormControl>
@@ -521,14 +523,20 @@ export default function SubmitListing() {
                             </FormLabel>
                             <FormControl>
                               <PhoneInput
+                                key={`whatsapp-${selectedCountry}`}
                                 international
-                                country={selectedCountry === "UAE" ? "AE" : 
+                                countries={selectedCountry ? [(selectedCountry === "UAE" ? "AE" : 
+                                        selectedCountry === "Saudi Arabia" ? "SA" :
+                                        selectedCountry === "Qatar" ? "QA" :
+                                        selectedCountry === "Kuwait" ? "KW" :
+                                        selectedCountry === "Bahrain" ? "BH" :
+                                        selectedCountry === "Oman" ? "OM" : "US") as any] : undefined}
+                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
                                         selectedCountry === "Saudi Arabia" ? "SA" :
                                         selectedCountry === "Qatar" ? "QA" :
                                         selectedCountry === "Kuwait" ? "KW" :
                                         selectedCountry === "Bahrain" ? "BH" :
                                         selectedCountry === "Oman" ? "OM" : undefined}
-                                countrySelectProps={{ disabled: true }}
                                 value={field.value}
                                 onChange={field.onChange}
                                 className="phone-input"
@@ -557,14 +565,20 @@ export default function SubmitListing() {
                             </FormLabel>
                             <FormControl>
                               <PhoneInput
+                                key={`phone-${selectedCountry}`}
                                 international
-                                country={selectedCountry === "UAE" ? "AE" : 
+                                countries={selectedCountry ? [(selectedCountry === "UAE" ? "AE" : 
+                                        selectedCountry === "Saudi Arabia" ? "SA" :
+                                        selectedCountry === "Qatar" ? "QA" :
+                                        selectedCountry === "Kuwait" ? "KW" :
+                                        selectedCountry === "Bahrain" ? "BH" :
+                                        selectedCountry === "Oman" ? "OM" : "US") as any] : undefined}
+                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
                                         selectedCountry === "Saudi Arabia" ? "SA" :
                                         selectedCountry === "Qatar" ? "QA" :
                                         selectedCountry === "Kuwait" ? "KW" :
                                         selectedCountry === "Bahrain" ? "BH" :
                                         selectedCountry === "Oman" ? "OM" : undefined}
-                                countrySelectProps={{ disabled: true }}
                                 value={field.value}
                                 onChange={field.onChange}
                                 className="phone-input"
