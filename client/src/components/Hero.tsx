@@ -1,9 +1,24 @@
+import { useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LocationSelector from "@/components/LocationSelector";
 import heroImage from "@assets/generated_images/Hero_section_background_image_b88539b0.png";
+import { useLocation } from "wouter";
 
 export default function Hero() {
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
+  const [, navigate] = useLocation();
+
+  const handleSearch = () => {
+    if (country) {
+      const params = new URLSearchParams();
+      params.set("country", country);
+      if (city) params.set("city", city);
+      navigate(`/services?${params.toString()}`);
+    }
+  };
+
   return (
     <div className="relative bg-gradient-to-b from-primary/10 to-background overflow-hidden">
       <div
@@ -26,9 +41,20 @@ export default function Hero() {
 
           <div className="bg-background/95 backdrop-blur-sm p-6 rounded-xl shadow-xl max-w-2xl mx-auto">
             <div className="flex flex-col gap-4">
-              <LocationSelector />
+              <LocationSelector 
+                country={country}
+                city={city}
+                onCountryChange={setCountry}
+                onCityChange={setCity}
+              />
               
-              <Button size="lg" className="w-full" data-testid="button-search">
+              <Button 
+                size="lg" 
+                className="w-full" 
+                data-testid="button-search"
+                onClick={handleSearch}
+                disabled={!country}
+              >
                 <Search className="w-5 h-5 mr-2" />
                 Find Pet Services
               </Button>
