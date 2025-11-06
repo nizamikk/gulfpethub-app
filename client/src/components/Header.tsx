@@ -45,7 +45,7 @@ export default function Header() {
 
           <div className="hidden md:block">
             <Link href="/submit-listing">
-              <Button data-testid="button-submit-listing">Submit Listing</Button>
+              <Button data-testid="button-submit-listing">List Your Business</Button>
             </Link>
           </div>
 
@@ -80,7 +80,7 @@ export default function Header() {
               ))}
               <Link href="/submit-listing">
                 <Button className="w-full mt-2" data-testid="button-mobile-submit-listing">
-                  Submit Listing
+                  List Your Business
                 </Button>
               </Link>
             </div>
