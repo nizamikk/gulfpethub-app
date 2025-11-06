@@ -522,12 +522,13 @@ export default function SubmitListing() {
                             <FormControl>
                               <PhoneInput
                                 international
-                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
-                                              selectedCountry === "Saudi Arabia" ? "SA" :
-                                              selectedCountry === "Qatar" ? "QA" :
-                                              selectedCountry === "Kuwait" ? "KW" :
-                                              selectedCountry === "Bahrain" ? "BH" :
-                                              selectedCountry === "Oman" ? "OM" : undefined}
+                                country={selectedCountry === "UAE" ? "AE" : 
+                                        selectedCountry === "Saudi Arabia" ? "SA" :
+                                        selectedCountry === "Qatar" ? "QA" :
+                                        selectedCountry === "Kuwait" ? "KW" :
+                                        selectedCountry === "Bahrain" ? "BH" :
+                                        selectedCountry === "Oman" ? "OM" : undefined}
+                                countrySelectProps={{ disabled: true }}
                                 value={field.value}
                                 onChange={field.onChange}
                                 className="phone-input"
@@ -535,7 +536,7 @@ export default function SubmitListing() {
                               />
                             </FormControl>
                             <FormDescription>
-                              Include country code (e.g., {selectedCountry && COUNTRY_CODES[selectedCountry]})
+                              Country code is automatically set based on your selected country
                             </FormDescription>
                             <FormMessage />
                           </FormItem>
@@ -557,12 +558,13 @@ export default function SubmitListing() {
                             <FormControl>
                               <PhoneInput
                                 international
-                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
-                                              selectedCountry === "Saudi Arabia" ? "SA" :
-                                              selectedCountry === "Qatar" ? "QA" :
-                                              selectedCountry === "Kuwait" ? "KW" :
-                                              selectedCountry === "Bahrain" ? "BH" :
-                                              selectedCountry === "Oman" ? "OM" : undefined}
+                                country={selectedCountry === "UAE" ? "AE" : 
+                                        selectedCountry === "Saudi Arabia" ? "SA" :
+                                        selectedCountry === "Qatar" ? "QA" :
+                                        selectedCountry === "Kuwait" ? "KW" :
+                                        selectedCountry === "Bahrain" ? "BH" :
+                                        selectedCountry === "Oman" ? "OM" : undefined}
+                                countrySelectProps={{ disabled: true }}
                                 value={field.value}
                                 onChange={field.onChange}
                                 className="phone-input"
