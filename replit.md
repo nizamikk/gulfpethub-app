@@ -96,4 +96,14 @@ Only approved listings appear in public browse/search pages. Users can deactivat
 
 The dashboard uses tabbed navigation to switch between business and pet listings, with real-time status updates via TanStack Query cache invalidation after mutations.
 
+**Admin Panel**: Users with `role = "admin"` in the database have access to the admin dashboard at `/admin` to:
+- View all business and pet listings (regardless of status)
+- See pending approval counts in stats cards
+- Approve or reject pending business and pet submissions
+- Deactivate approved listings
+- View deactivation reasons for deactivated listings
+- Use tabbed interface to switch between business and pet management
+
+The admin panel is protected by middleware that verifies the user's admin role. Non-admin users attempting to access `/admin` receive a 403 error and are redirected to the home page. Admin status updates bypass ownership checks, allowing admins to manage any listing in the system.
+
 **Image Assets**: Generated images stored in `attached_assets/generated_images/` for hero sections, business listings, and pet cards. These are imported directly in components via Vite's asset handling.
