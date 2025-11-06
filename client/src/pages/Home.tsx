@@ -1,12 +1,17 @@
 import Hero from "@/components/Hero";
 import CategoryCard from "@/components/CategoryCard";
 import BusinessCard from "@/components/BusinessCard";
+import PetCard from "@/components/PetCard";
 import { Button } from "@/components/ui/button";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
 import { Link } from "wouter";
 import petShopImage from "@assets/generated_images/Pet_shop_business_listing_c2d10789.png";
 import clinicImage from "@assets/generated_images/Veterinary_clinic_business_listing_41e51666.png";
 import groomingImage from "@assets/generated_images/Pet_grooming_business_listing_03e82a28.png";
+import goldenImage from "@assets/generated_images/Pet_listing_golden_retriever_e9aeb107.png";
+import persianImage from "@assets/generated_images/Pet_listing_Persian_cat_3b671091.png";
+import britishImage from "@assets/generated_images/Pet_listing_British_Shorthair_f5eb8792.png";
+import labradorImage from "@assets/generated_images/Pet_listing_Labrador_puppy_efead525.png";
 
 export default function Home() {
   const categories = [
@@ -60,6 +65,41 @@ export default function Home() {
     },
   ];
 
+  const featuredPets = [
+    {
+      name: "Luna",
+      breed: "Persian Cat",
+      price: "150 OMR",
+      city: "Muscat",
+      image: persianImage,
+      type: "sale" as const,
+    },
+    {
+      name: "Max",
+      breed: "Golden Retriever",
+      price: "Free",
+      city: "Salalah",
+      image: goldenImage,
+      type: "adoption" as const,
+    },
+    {
+      name: "Coco",
+      breed: "African Grey Parrot",
+      price: "800 OMR",
+      city: "Muscat",
+      image: britishImage,
+      type: "sale" as const,
+    },
+    {
+      name: "Bella",
+      breed: "Holland Lop Rabbit",
+      price: "50 OMR",
+      city: "Sohar",
+      image: labradorImage,
+      type: "sale" as const,
+    },
+  ];
+
   return (
     <div>
       <Hero />
@@ -104,19 +144,28 @@ export default function Home() {
       </section>
 
       <section className="py-16 max-w-7xl mx-auto px-4">
-        <div className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-xl p-8 md:p-12 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Looking to Buy or Sell a Pet?</h2>
-          <p className="text-muted-foreground text-lg mb-6 max-w-2xl mx-auto">
-            Browse our marketplace for pets, products, and accessories across the Gulf region
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Buy & Sell Pets in the Gulf</h2>
+          <p className="text-muted-foreground text-lg">
+            Find your perfect companion or give your pet a loving new home
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/buy-sell">
-              <Button size="lg" data-testid="button-browse-pets">Browse Pets</Button>
-            </Link>
-            <Link href="/products">
-              <Button size="lg" variant="outline" data-testid="button-shop-products">Shop Products</Button>
-            </Link>
-          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {featuredPets.map((pet) => (
+            <PetCard key={pet.name} {...pet} />
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Link href="/buy-sell">
+            <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white mb-4" data-testid="button-view-all-pets">
+              View All Pets
+            </Button>
+          </Link>
+          <p className="text-muted-foreground text-sm">
+            Over 50+ pets available for sale and adoption across the Gulf region
+          </p>
         </div>
       </section>
 
