@@ -507,7 +507,7 @@ export default function SubmitListing() {
                     <div className="space-y-4">
                       <h3 className="text-lg font-semibold">Contact Information</h3>
                       
-                      {/* WhatsApp with country code */}
+                      {/* WhatsApp Number */}
                       <FormField
                         control={form.control}
                         name="whatsapp"
@@ -532,17 +532,15 @@ export default function SubmitListing() {
                                 onChange={field.onChange}
                                 className="phone-input"
                                 data-testid="input-whatsapp"
+                                placeholder="Enter WhatsApp number"
                               />
                             </FormControl>
-                            <FormDescription>
-                              Include country code (e.g., {selectedCountry && COUNTRY_CODES[selectedCountry]})
-                            </FormDescription>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
 
-                      {/* Phone with country code */}
+                      {/* Phone Number */}
                       <FormField
                         control={form.control}
                         name="phone"
@@ -551,7 +549,7 @@ export default function SubmitListing() {
                             <FormLabel>
                               <div className="flex items-center gap-2">
                                 <Phone className="w-4 h-4" />
-                                Mobile Number (Optional)
+                                Phone Number (Optional)
                               </div>
                             </FormLabel>
                             <FormControl>
@@ -567,6 +565,7 @@ export default function SubmitListing() {
                                 onChange={field.onChange}
                                 className="phone-input"
                                 data-testid="input-phone"
+                                placeholder="Enter phone number"
                               />
                             </FormControl>
                             <FormMessage />
