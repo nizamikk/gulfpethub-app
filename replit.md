@@ -30,21 +30,19 @@ Preferred communication style: Simple, everyday language.
 
 **Data Validation**: Zod schemas defined in `shared/schema.ts` are shared between client and server. The backend validates incoming requests using `safeParse()` and returns formatted errors via `zod-validation-error`.
 
-**Storage Layer**: Currently uses in-memory storage (`MemStorage` class implementing `IStorage` interface) with mock seed data. The interface is designed for easy migration to PostgreSQL with Drizzle ORM, which is already configured.
+**Storage Layer**: Uses PostgreSQL database with Drizzle ORM (`DatabaseStorage` class implementing `IStorage` interface). All user accounts, sessions, listings, and messages are persisted in the database with proper ownership tracking and authorization checks.
 
 **Development Server**: Vite middleware integration for HMR during development. Custom logging middleware tracks API request duration and response data.
 
 ### Data Storage
 
-**Current Implementation**: In-memory Map-based storage with UUIDs for entity IDs. This temporary solution seeds sample businesses and pets for development.
+**Current Implementation**: PostgreSQL database with Drizzle ORM. Schema definitions in `shared/schema.ts` define four tables:
+- `users`: User accounts with Replit Auth integration (id, email, name, profile image, updatedAt)
+- `businesses`: Service provider listings with userId foreign key, status workflow, categories, services array, location, contact info, ratings, deactivatedReason field
+- `pets`: Buy/sell listings with userId foreign key, status workflow, type, breed, pricing, listing type (sale/adoption), deactivatedReason field
+- `contactMessages`: User inquiries with timestamp tracking
 
-**Production-Ready Configuration**: Drizzle ORM configured for PostgreSQL via Neon serverless driver. Schema definitions in `shared/schema.ts` define four tables:
-- `users`: Authentication (username/password)
-- `businesses`: Service provider listings with categories, services array, location, contact info, ratings
-- `pets`: Buy/sell listings with type, breed, pricing, listing type (sale/adoption)
-- `contactMessages`: User inquiries
-
-**Migration Path**: The codebase includes `drizzle.config.ts` and database schema with `gen_random_uuid()` for ID generation. A simple flag or environment variable can switch from `MemStorage` to `DrizzleStorage` implementing the same `IStorage` interface.
+**Ownership Model**: Both businesses and pets tables include a `userId` foreign key linking to the users table. All CREATE operations automatically associate listings with the authenticated user. UPDATE operations enforce ownership checks using compound predicates (`and(eq(id), eq(userId))`), preventing cross-user modifications and returning 403 Forbidden for unauthorized attempts.
 
 ### Key Architectural Decisions
 
@@ -56,7 +54,19 @@ Preferred communication style: Simple, everyday language.
 
 **Contact-First Design**: Business cards prominently display WhatsApp and phone numbers with direct action buttons. This reflects regional preference for immediate messaging over form-based contact.
 
-**Status Workflow**: Businesses have a `status` field (default: "pending") for future moderation/approval workflows. This architectural decision supports paid featured listings and quality control.
+**Status Workflow**: Both businesses and pets follow a three-state lifecycle:
+1. **pending** (default): Newly submitted listings awaiting admin approval
+2. **approved**: Admin-approved listings visible in public directory/marketplace
+3. **deactivated**: User-deactivated listings with tracked reason (sold via website, no response, or other)
+
+Only approved listings appear in public browse/search pages. Users can deactivate their own listings through the dashboard, selecting a reason for analytics. The `deactivatedReason` field stores the user-selected reason for future reporting and insights.
+
+**Authentication System**: Implements Replit Auth (OIDC) with multi-provider support:
+- OAuth providers: Google, GitHub, X (Twitter), Apple
+- Email/password authentication
+- Session management with PostgreSQL-backed store (`connect-pg-simple`)
+- Protected routes requiring authentication before access (SubmitListing, SubmitPet, Dashboard)
+- Authorization checks preventing users from modifying others' listings (returns 403)
 
 ## External Dependencies
 
@@ -75,6 +85,15 @@ Preferred communication style: Simple, everyday language.
 
 **Icons**: Lucide React for general icons, React Icons (SiWhatsapp) for branded icons.
 
-**Session Management**: `connect-pg-simple` package included for PostgreSQL-backed sessions (not yet implemented in memory storage).
+**Session Management**: PostgreSQL-backed sessions using `connect-pg-simple` with Replit Auth. Sessions persist across server restarts and support cookie-based authentication. The `express-session` middleware is configured with secure settings and database storage for production use.
+
+**User Management**: Users can access their dashboard at `/dashboard` to:
+- View all their business listings (any status: pending, approved, or deactivated)
+- View all their pet listings (any status: pending, approved, or deactivated)  
+- Deactivate active listings by selecting a reason (sold via website, no response, other)
+- See status badges and timestamps for each listing
+- Navigate directly to submit new listings
+
+The dashboard uses tabbed navigation to switch between business and pet listings, with real-time status updates via TanStack Query cache invalidation after mutations.
 
 **Image Assets**: Generated images stored in `attached_assets/generated_images/` for hero sections, business listings, and pet cards. These are imported directly in components via Vite's asset handling.
