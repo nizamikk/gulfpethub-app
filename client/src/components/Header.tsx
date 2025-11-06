@@ -11,7 +11,6 @@ export default function Header() {
     { path: "/", label: "Home" },
     { path: "/services", label: "Services" },
     { path: "/buy-sell", label: "Buy & Sell Pets" },
-    { path: "/products", label: "Products" },
     { path: "/about", label: "About" },
     { path: "/contact", label: "Contact" },
   ];
