@@ -126,7 +126,7 @@ export default function BuySell() {
             onClick={() => window.location.href = "/submit-pet"}
             data-testid="button-list-pet"
           >
-            List Your Pet
+            Post Your Pet
           </Button>
         </div>
       </div>
