@@ -511,66 +511,114 @@ export default function SubmitListing() {
                       <FormField
                         control={form.control}
                         name="whatsapp"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              <div className="flex items-center gap-2">
-                                <SiWhatsapp className="w-4 h-4" />
-                                WhatsApp Number (Recommended)
-                              </div>
-                            </FormLabel>
-                            <FormControl>
-                              <PhoneInput
-                                international
-                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
-                                              selectedCountry === "Saudi Arabia" ? "SA" :
-                                              selectedCountry === "Qatar" ? "QA" :
-                                              selectedCountry === "Kuwait" ? "KW" :
-                                              selectedCountry === "Bahrain" ? "BH" :
-                                              selectedCountry === "Oman" ? "OM" : undefined}
-                                value={field.value}
-                                onChange={field.onChange}
-                                className="phone-input"
-                                data-testid="input-whatsapp"
-                                placeholder="Enter WhatsApp number"
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
+                        render={({ field }) => {
+                          const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
+                          
+                          const handleWhatsAppChange = (value: string | undefined) => {
+                            // Prevent deletion of country code
+                            if (!value) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // If the new value is shorter than country code, don't allow the change
+                            if (countryCode && value.length < countryCode.length) {
+                              return;
+                            }
+                            
+                            // If user tries to modify the country code prefix, restore it
+                            if (countryCode && !value.startsWith(countryCode)) {
+                              return;
+                            }
+                            
+                            field.onChange(value);
+                          };
+                          
+                          return (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <SiWhatsapp className="w-4 h-4" />
+                                  WhatsApp Number (Recommended)
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <PhoneInput
+                                  international
+                                  defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                                selectedCountry === "Saudi Arabia" ? "SA" :
+                                                selectedCountry === "Qatar" ? "QA" :
+                                                selectedCountry === "Kuwait" ? "KW" :
+                                                selectedCountry === "Bahrain" ? "BH" :
+                                                selectedCountry === "Oman" ? "OM" : undefined}
+                                  value={field.value}
+                                  onChange={handleWhatsAppChange}
+                                  className="phone-input"
+                                  data-testid="input-whatsapp"
+                                  placeholder="Enter WhatsApp number"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          );
+                        }}
                       />
 
                       {/* Phone Number */}
                       <FormField
                         control={form.control}
                         name="phone"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              <div className="flex items-center gap-2">
-                                <Phone className="w-4 h-4" />
-                                Phone Number (Optional)
-                              </div>
-                            </FormLabel>
-                            <FormControl>
-                              <PhoneInput
-                                international
-                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
-                                              selectedCountry === "Saudi Arabia" ? "SA" :
-                                              selectedCountry === "Qatar" ? "QA" :
-                                              selectedCountry === "Kuwait" ? "KW" :
-                                              selectedCountry === "Bahrain" ? "BH" :
-                                              selectedCountry === "Oman" ? "OM" : undefined}
-                                value={field.value}
-                                onChange={field.onChange}
-                                className="phone-input"
-                                data-testid="input-phone"
-                                placeholder="Enter phone number"
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
+                        render={({ field }) => {
+                          const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
+                          
+                          const handlePhoneChange = (value: string | undefined) => {
+                            // Prevent deletion of country code
+                            if (!value) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // If the new value is shorter than country code, don't allow the change
+                            if (countryCode && value.length < countryCode.length) {
+                              return;
+                            }
+                            
+                            // If user tries to modify the country code prefix, restore it
+                            if (countryCode && !value.startsWith(countryCode)) {
+                              return;
+                            }
+                            
+                            field.onChange(value);
+                          };
+                          
+                          return (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <Phone className="w-4 h-4" />
+                                  Phone Number (Optional)
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <PhoneInput
+                                  international
+                                  defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                                selectedCountry === "Saudi Arabia" ? "SA" :
+                                                selectedCountry === "Qatar" ? "QA" :
+                                                selectedCountry === "Kuwait" ? "KW" :
+                                                selectedCountry === "Bahrain" ? "BH" :
+                                                selectedCountry === "Oman" ? "OM" : undefined}
+                                  value={field.value}
+                                  onChange={handlePhoneChange}
+                                  className="phone-input"
+                                  data-testid="input-phone"
+                                  placeholder="Enter phone number"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          );
+                        }}
                       />
 
                       {/* Email */}
