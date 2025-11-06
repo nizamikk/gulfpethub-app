@@ -515,22 +515,22 @@ export default function SubmitListing() {
                           const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
                           
                           const handleWhatsAppChange = (value: string | undefined) => {
-                            // Prevent deletion of country code
-                            if (!value) {
-                              field.onChange(value);
-                              return;
+                            // If country is selected, enforce country code protection
+                            if (countryCode) {
+                              // If value is empty or shorter than country code, reset to country code
+                              if (!value || value.length < countryCode.length) {
+                                field.onChange(countryCode);
+                                return;
+                              }
+                              
+                              // If user tries to modify the country code prefix, reset to country code
+                              if (!value.startsWith(countryCode)) {
+                                field.onChange(countryCode);
+                                return;
+                              }
                             }
                             
-                            // If the new value is shorter than country code, don't allow the change
-                            if (countryCode && value.length < countryCode.length) {
-                              return;
-                            }
-                            
-                            // If user tries to modify the country code prefix, restore it
-                            if (countryCode && !value.startsWith(countryCode)) {
-                              return;
-                            }
-                            
+                            // Allow the change if no country selected or all validations passed
                             field.onChange(value);
                           };
                           
@@ -572,22 +572,28 @@ export default function SubmitListing() {
                           const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
                           
                           const handlePhoneChange = (value: string | undefined) => {
-                            // Prevent deletion of country code
+                            // Phone is optional, so allow empty value
                             if (!value) {
                               field.onChange(value);
                               return;
                             }
                             
-                            // If the new value is shorter than country code, don't allow the change
-                            if (countryCode && value.length < countryCode.length) {
-                              return;
+                            // If country is selected and user has started entering a number, enforce protection
+                            if (countryCode) {
+                              // If value is shorter than country code, reset to country code
+                              if (value.length < countryCode.length) {
+                                field.onChange(countryCode);
+                                return;
+                              }
+                              
+                              // If user tries to modify the country code prefix, reset to country code
+                              if (!value.startsWith(countryCode)) {
+                                field.onChange(countryCode);
+                                return;
+                              }
                             }
                             
-                            // If user tries to modify the country code prefix, restore it
-                            if (countryCode && !value.startsWith(countryCode)) {
-                              return;
-                            }
-                            
+                            // Allow the change
                             field.onChange(value);
                           };
                           
