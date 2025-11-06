@@ -1,28 +1,43 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, XCircle, MapPin, Phone, Mail } from "lucide-react";
+import { CheckCircle, XCircle, MapPin, Phone, Mail, AlertTriangle } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useLocation } from "wouter";
 import type { Business, Pet } from "@shared/schema";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("businesses");
+  const [, navigate] = useLocation();
 
   // Fetch businesses by status
-  const { data: businesses = [], isLoading: loadingBusinesses } = useQuery<Business[]>({
+  const { data: businesses = [], isLoading: loadingBusinesses, error: businessError } = useQuery<Business[]>({
     queryKey: ['/api/admin/businesses'],
   });
 
   // Fetch pets by status
-  const { data: pets = [], isLoading: loadingPets } = useQuery<Pet[]>({
+  const { data: pets = [], isLoading: loadingPets, error: petsError } = useQuery<Pet[]>({
     queryKey: ['/api/admin/pets'],
   });
+
+  // Redirect if not authorized (403 error)
+  useEffect(() => {
+    const error = businessError || petsError;
+    if (error && error.message.includes("403")) {
+      toast({
+        title: "Access Denied",
+        description: "You don't have admin privileges",
+        variant: "destructive",
+      });
+      navigate("/");
+    }
+  }, [businessError, petsError, navigate, toast]);
 
   // Mutation to update business status
   const updateBusinessStatus = useMutation({
