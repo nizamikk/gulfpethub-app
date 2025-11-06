@@ -10,6 +10,8 @@ import Services from "@/pages/Services";
 import BuySell from "@/pages/BuySell";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import SubmitListing from "@/pages/SubmitListing";
+import SubmitPet from "@/pages/SubmitPet";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +22,8 @@ function Router() {
       <Route path="/buy-sell" component={BuySell} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/submit-listing" component={SubmitListing} />
+      <Route path="/submit-pet" component={SubmitPet} />
       <Route component={NotFound} />
     </Switch>
   );

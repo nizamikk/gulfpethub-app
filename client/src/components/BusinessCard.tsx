@@ -10,12 +10,12 @@ interface BusinessCardProps {
   country: string;
   category: string;
   services: string[];
-  whatsapp?: string;
-  phone?: string;
-  email?: string;
-  rating?: number;
-  reviewCount?: number;
-  image?: string;
+  whatsapp?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  rating?: number | null;
+  reviewCount?: number | null;
+  image?: string | null;
 }
 
 export default function BusinessCard({
@@ -58,11 +58,11 @@ export default function BusinessCard({
                     <MapPin className="w-4 h-4" />
                     <span>{city}, {country}</span>
                   </div>
-                  {rating > 0 && (
+                  {rating && rating > 0 && (
                     <div className="flex items-center gap-1">
                       <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       <span className="font-medium text-foreground">{rating}</span>
-                      {reviewCount > 0 && <span>({reviewCount})</span>}
+                      {reviewCount && reviewCount > 0 && <span>({reviewCount})</span>}
                     </div>
                   )}
                 </div>

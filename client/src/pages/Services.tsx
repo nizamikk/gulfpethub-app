@@ -1,67 +1,54 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { type Business } from "@shared/schema";
 import BusinessCard from "@/components/BusinessCard";
 import LocationSelector from "@/components/LocationSelector";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
-import petShopImage from "@assets/generated_images/Pet_shop_business_listing_c2d10789.png";
-import clinicImage from "@assets/generated_images/Veterinary_clinic_business_listing_41e51666.png";
-import groomingImage from "@assets/generated_images/Pet_grooming_business_listing_03e82a28.png";
 
 const categories = [
-  { id: "all", label: "All Services", icon: Store },
-  { id: "shops", label: "Pet Shops", icon: Store },
-  { id: "clinics", label: "Clinics", icon: Stethoscope },
-  { id: "grooming", label: "Grooming", icon: Scissors },
-  { id: "training", label: "Training", icon: GraduationCap },
-  { id: "boarding", label: "Boarding", icon: HomeIcon },
-  { id: "cattle", label: "Cattle Care", icon: Beef },
-];
-
-const mockBusinesses = [
-  {
-    name: "Paws & Claws Pet Shop",
-    city: "Dubai",
-    country: "UAE",
-    category: "Pet Shop",
-    services: ["Pet Food", "Accessories", "Toys", "Grooming Supplies"],
-    whatsapp: "971501234567",
-    phone: "+971 4 123 4567",
-    email: "info@pawsandclaws.ae",
-    rating: 4.8,
-    reviewCount: 124,
-    image: petShopImage,
-  },
-  {
-    name: "Gulf Veterinary Clinic",
-    city: "Muscat",
-    country: "Oman",
-    category: "Veterinary",
-    services: ["Surgery", "Vaccinations", "Check-ups", "Emergency Care", "Dental"],
-    whatsapp: "96891234567",
-    phone: "+968 9123 4567",
-    email: "contact@gulfvet.om",
-    rating: 4.9,
-    reviewCount: 89,
-    image: clinicImage,
-  },
-  {
-    name: "Pampered Paws Grooming",
-    city: "Riyadh",
-    country: "Saudi Arabia",
-    category: "Grooming",
-    services: ["Bath & Brush", "Haircut", "Nail Trim", "Spa Treatment"],
-    whatsapp: "966501234567",
-    phone: "+966 50 123 4567",
-    email: "hello@pamperedpaws.sa",
-    rating: 4.7,
-    reviewCount: 67,
-    image: groomingImage,
-  },
+  { id: "all", label: "All Services", value: "" },
+  { id: "shops", label: "Pet Shops", value: "Pet Shop" },
+  { id: "clinics", label: "Clinics", value: "Veterinary" },
+  { id: "grooming", label: "Grooming", value: "Grooming" },
+  { id: "training", label: "Training", value: "Training" },
+  { id: "boarding", label: "Boarding", value: "Boarding" },
+  { id: "cattle", label: "Cattle Care", value: "Cattle Care" },
 ];
 
 export default function Services() {
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const queryParams = useMemo(() => {
+    const params = new URLSearchParams();
+    if (country) params.append("country", country);
+    if (city) params.append("city", city);
+    
+    const categoryValue = categories.find(c => c.id === selectedCategory)?.value;
+    if (categoryValue) params.append("category", categoryValue);
+    
+    return params.toString();
+  }, [country, city, selectedCategory]);
+
+  const { data: businesses, isLoading } = useQuery<Business[]>({
+    queryKey: ["/api/businesses", country, city, selectedCategory],
+    queryFn: async () => {
+      const res = await fetch(`/api/businesses?${queryParams}`);
+      if (!res.ok) throw new Error("Failed to fetch businesses");
+      return res.json();
+    },
+  });
+
+  const handleClearFilters = () => {
+    setCountry("");
+    setCity("");
+    setSelectedCategory("all");
+  };
+
+  const hasFilters = country || city || selectedCategory !== "all";
 
   return (
     <div className="min-h-screen">
@@ -73,7 +60,12 @@ export default function Services() {
           </p>
           
           <div className="bg-card p-6 rounded-xl shadow-md max-w-3xl mx-auto">
-            <LocationSelector />
+            <LocationSelector
+              country={country}
+              city={city}
+              onCountryChange={setCountry}
+              onCityChange={setCity}
+            />
           </div>
         </div>
       </div>
@@ -98,18 +90,35 @@ export default function Services() {
 
         <div className="mb-6 flex items-center justify-between">
           <p className="text-muted-foreground">
-            Showing {mockBusinesses.length} results
+            {isLoading ? "Loading..." : `Showing ${businesses?.length || 0} results`}
           </p>
-          <Button variant="outline" size="sm" data-testid="button-clear-filters">
-            Clear Filters
-          </Button>
+          {hasFilters && (
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={handleClearFilters}
+              data-testid="button-clear-filters"
+            >
+              Clear Filters
+            </Button>
+          )}
         </div>
 
-        <div className="flex flex-col gap-6">
-          {mockBusinesses.map((business) => (
-            <BusinessCard key={business.name} {...business} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">Loading businesses...</p>
+          </div>
+        ) : businesses && businesses.length > 0 ? (
+          <div className="flex flex-col gap-6">
+            {businesses.map((business) => (
+              <BusinessCard key={business.id} {...business} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No businesses found. Try adjusting your filters.</p>
+          </div>
+        )}
       </div>
     </div>
   );

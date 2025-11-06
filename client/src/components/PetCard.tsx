@@ -8,8 +8,9 @@ interface PetCardProps {
   breed: string;
   price: string;
   city: string;
-  image: string;
-  type?: "sale" | "adoption";
+  country: string;
+  image: string | null;
+  listingType: string;
 }
 
 export default function PetCard({
@@ -17,25 +18,29 @@ export default function PetCard({
   breed,
   price,
   city,
+  country,
   image,
-  type = "sale",
+  listingType,
 }: PetCardProps) {
+  const isAdoption = listingType === "adoption";
+  const imageSrc = image || "/api/placeholder-pet.jpg";
+  
   return (
     <Card className="overflow-hidden hover-elevate bg-card" data-testid={`card-pet-${name.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="relative">
         <img
-          src={image}
+          src={imageSrc}
           alt={name}
           className="w-full aspect-square object-cover"
         />
         <Badge 
           className={`absolute top-3 left-3 ${
-            type === "adoption" 
+            isAdoption
               ? "bg-yellow-500 hover:bg-yellow-500 text-white" 
               : "bg-emerald-600 hover:bg-emerald-600 text-white"
           }`}
         >
-          {type === "adoption" ? "Adoption" : "For Sale"}
+          {isAdoption ? "Adoption" : "For Sale"}
         </Badge>
       </div>
       
@@ -45,7 +50,7 @@ export default function PetCard({
         
         <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
           <MapPin className="w-4 h-4" />
-          <span>{city}</span>
+          <span>{city}, {country}</span>
         </div>
         
         <div className="flex items-center justify-between gap-3">

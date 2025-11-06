@@ -7,6 +7,9 @@ import { Mail, MessageSquare, MapPin } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { type InsertContactMessage } from "@shared/schema";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -17,14 +20,29 @@ export default function Contact() {
     message: "",
   });
 
+  const sendMessageMutation = useMutation({
+    mutationFn: async (data: InsertContactMessage) => {
+      return await apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message sent!",
+        description: "We'll get back to you as soon as possible.",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Contact form submitted:", formData);
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    sendMessageMutation.mutate(formData);
   };
 
   return (
@@ -130,8 +148,14 @@ export default function Contact() {
               />
             </div>
 
-            <Button type="submit" size="lg" className="w-full md:w-auto" data-testid="button-send-message">
-              Send Message
+            <Button 
+              type="submit" 
+              size="lg" 
+              className="w-full md:w-auto" 
+              disabled={sendMessageMutation.isPending}
+              data-testid="button-send-message"
+            >
+              {sendMessageMutation.isPending ? "Sending..." : "Send Message"}
             </Button>
           </form>
         </Card>

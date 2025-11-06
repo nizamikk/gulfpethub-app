@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Select,
   SelectContent,
@@ -17,13 +16,22 @@ const GCC_LOCATIONS = {
   Bahrain: ['Manama', 'Muharraq', 'Riffa', 'Hamad Town'],
 };
 
-export default function LocationSelector() {
-  const [country, setCountry] = useState("");
-  const [city, setCity] = useState("");
+interface LocationSelectorProps {
+  country: string;
+  city: string;
+  onCountryChange: (country: string) => void;
+  onCityChange: (city: string) => void;
+}
 
+export default function LocationSelector({ 
+  country, 
+  city, 
+  onCountryChange, 
+  onCityChange 
+}: LocationSelectorProps) {
   const handleCountryChange = (value: string) => {
-    setCountry(value);
-    setCity("");
+    onCountryChange(value);
+    onCityChange("");
   };
 
   return (
@@ -45,7 +53,7 @@ export default function LocationSelector() {
       </div>
 
       <div className="relative">
-        <Select value={city} onValueChange={setCity} disabled={!country}>
+        <Select value={city} onValueChange={onCityChange} disabled={!country}>
           <SelectTrigger className="h-12" data-testid="select-city">
             <MapPin className="w-4 h-4 mr-2 text-muted-foreground" />
             <SelectValue placeholder="Select City" />
