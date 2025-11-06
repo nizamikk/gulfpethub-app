@@ -9,7 +9,7 @@ import {
   type ContactMessage, type InsertContactMessage
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, ilike } from "drizzle-orm";
+import { eq, and, ilike, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -73,7 +73,8 @@ export class DatabaseStorage implements IStorage {
       conditions.push(ilike(businesses.city, filters.city));
     }
     if (filters?.category) {
-      conditions.push(ilike(businesses.category, filters.category));
+      // Check if the category array contains the specified category
+      conditions.push(sql`${businesses.category} @> ARRAY[${filters.category}]::text[]`);
     }
     
     return await db

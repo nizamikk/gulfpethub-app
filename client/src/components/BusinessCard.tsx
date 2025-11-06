@@ -1,18 +1,24 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Mail, Phone, Star, Map } from "lucide-react";
+import { MapPin, Mail, Phone, Star, Map, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
 interface BusinessCardProps {
   name: string;
   city: string;
   country: string;
-  category: string;
+  category: string[];
   services: string[];
+  address?: string | null;
   whatsapp?: string | null;
   phone?: string | null;
   email?: string | null;
+  facebook?: string | null;
+  instagram?: string | null;
+  twitter?: string | null;
+  youtube?: string | null;
+  googleMapUrl?: string | null;
   rating?: number | null;
   reviewCount?: number | null;
   image?: string | null;
@@ -24,9 +30,15 @@ export default function BusinessCard({
   country,
   category,
   services,
+  address,
   whatsapp,
   phone,
   email,
+  facebook,
+  instagram,
+  twitter,
+  youtube,
+  googleMapUrl,
   rating = 4.5,
   reviewCount = 0,
   image,
@@ -48,15 +60,17 @@ export default function BusinessCard({
           <div className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-xl font-semibold truncate" data-testid="text-business-name">{name}</h3>
-                  <Badge variant="secondary">{category}</Badge>
+                <div className="flex items-start gap-2 mb-2 flex-wrap">
+                  <h3 className="text-xl font-semibold" data-testid="text-business-name">{name}</h3>
+                  {category?.map((cat) => (
+                    <Badge key={cat} variant="secondary">{cat}</Badge>
+                  ))}
                 </div>
                 
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3 flex-wrap">
                   <div className="flex items-center gap-1">
                     <MapPin className="w-4 h-4" />
-                    <span>{city}, {country}</span>
+                    <span>{address ? `${address}, ${city}, ${country}` : `${city}, ${country}`}</span>
                   </div>
                   {rating && rating > 0 && (
                     <div className="flex items-center gap-1">
@@ -68,12 +82,12 @@ export default function BusinessCard({
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {services.slice(0, 4).map((service, idx) => (
+                  {services?.slice(0, 4).map((service, idx) => (
                     <Badge key={idx} variant="outline" className="text-xs">
                       {service}
                     </Badge>
                   ))}
-                  {services.length > 4 && (
+                  {services && services.length > 4 && (
                     <Badge variant="outline" className="text-xs">
                       +{services.length - 4} more
                     </Badge>
@@ -87,7 +101,7 @@ export default function BusinessCard({
                 <Button
                   size="sm"
                   className="bg-whatsapp hover:bg-whatsapp/90 text-white"
-                  onClick={() => window.open(`https://wa.me/${whatsapp}`, '_blank')}
+                  onClick={() => window.open(`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`, '_blank')}
                   data-testid="button-whatsapp"
                 >
                   <SiWhatsapp className="w-4 h-4 mr-2" />
@@ -116,15 +130,71 @@ export default function BusinessCard({
                   Email
                 </Button>
               )}
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => console.log('View on map')}
-                data-testid="button-map"
-              >
-                <Map className="w-4 h-4 mr-2" />
-                Map
-              </Button>
+              {googleMapUrl && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => window.open(googleMapUrl, '_blank')}
+                  data-testid="button-map"
+                >
+                  <Map className="w-4 h-4 mr-2" />
+                  Map
+                </Button>
+              )}
+              {facebook && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => window.open(facebook, '_blank')}
+                  data-testid="button-facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </Button>
+              )}
+              {instagram && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    const url = instagram.startsWith('@') 
+                      ? `https://instagram.com/${instagram.slice(1)}`
+                      : instagram.startsWith('http') 
+                        ? instagram 
+                        : `https://instagram.com/${instagram}`;
+                    window.open(url, '_blank');
+                  }}
+                  data-testid="button-instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                </Button>
+              )}
+              {twitter && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    const url = twitter.startsWith('@') 
+                      ? `https://x.com/${twitter.slice(1)}`
+                      : twitter.startsWith('http') 
+                        ? twitter 
+                        : `https://x.com/${twitter}`;
+                    window.open(url, '_blank');
+                  }}
+                  data-testid="button-twitter"
+                >
+                  <Twitter className="w-4 h-4" />
+                </Button>
+              )}
+              {youtube && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => window.open(youtube, '_blank')}
+                  data-testid="button-youtube"
+                >
+                  <Youtube className="w-4 h-4" />
+                </Button>
+              )}
             </div>
           </div>
         </div>
