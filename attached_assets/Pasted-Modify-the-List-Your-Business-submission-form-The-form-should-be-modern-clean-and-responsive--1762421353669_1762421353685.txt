@@ -1,0 +1,91 @@
+Modify the “List Your Business” submission form 
+The form should be modern, clean, and responsive — designed for both desktop and mobile users.
+
+🧩 Core Functional Requirements
+
+Multiple Category Selection:
+Allow users to select more than one category (e.g., Pet Shop, Clinic, Grooming, Trainer, Transport, etc.) using checkboxes.
+
+Country & City Logic:
+
+When a user selects a Country, automatically display the country.
+
+Automatically fill in the country dialing code in the fields:
+
+WhatsApp Number (Recommended)
+
+Mobile Number (Optional)
+
+Both fields should show flag + country code before the number input box.
+
+
+New Fields to Add:
+Add the following fields with proper icons and placeholders:
+
+Facebook (URL input, optional)
+
+Instagram (URL or @username, optional)
+
+X (formerly Twitter) (handle or URL, optional)
+
+YouTube (channel or video link, optional)
+
+Google Map URL (must start with https://maps.google.com/
+)
+
+Address (text input, positioned next City field)
+
+Field Validation:
+
+(Business Name , Category, Services Offered, Country, City and Email Address)
+
+if WhatsApp Number (Recommended) and Phone Number null or empty don't verify them 
+
+Highlight any empty mandatory fields with red borders and a short warning message below.
+
+Validate URLs for proper format (social links and Google Map).
+
+Validate phone and WhatsApp fields for correct number length after code.
+
+🧭 Submission Process (Three-Step Form Flow)
+
+Step 1 – Fill the Form:
+User enters business information, selects categories, and fills contact and social details.
+
+Step 2 – Verify Fields:
+System checks for missing or invalid entries. Show errors clearly before allowing to proceed.
+
+Step 3 – Contact Verification:
+Ask user to confirm:
+
+WhatsApp Number (if not null or empty)
+
+Phone Number (if not null or empty)
+
+Email Address validate
+
+If valid, show a confirmation message:
+
+“Thank you! Please confirm that your contact details are correct before submitting.”
+
+Once confirmed, proceed to submission.
+
+🎨 Design & User Interface
+
+Use icons beside each social media field (e.g., Facebook, Instagram, X, YouTube).
+
+Show progress bar or numbered steps (1, 2, 3) at the top of the form.
+
+Use flags dynamically for country code display.
+
+Use rounded input boxes, soft borders, and spacing for readability.
+
+All fields must be responsive and accessible on mobile devices.
+
+📨 After Submission
+
+Show success message:
+
+“Your business information has been submitted successfully and will appear after admin approval.”
+
+Send confirmation email to the user’s provided email address.
