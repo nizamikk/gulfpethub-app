@@ -9,7 +9,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 import {
   Form,
   FormControl,
@@ -17,6 +21,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  FormDescription,
 } from "@/components/ui/form";
 import {
   Select,
@@ -25,10 +30,32 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  MapPin,
+  Mail,
+  Phone,
+  CheckCircle,
+  AlertCircle,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+  Map,
+  Building2,
+} from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
+import { z } from "zod";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
+
+const COUNTRY_CODES: Record<string, string> = {
+  "Oman": "+968",
+  "UAE": "+971",
+  "Saudi Arabia": "+966",
+  "Qatar": "+974",
+  "Kuwait": "+965",
+  "Bahrain": "+973",
+};
 
 const CITIES: Record<string, string[]> = {
   "Oman": ["Muscat", "Salalah", "Sohar", "Nizwa", "Sur"],
@@ -72,24 +99,58 @@ const SERVICES = [
   "Shelter",
 ];
 
+// Extended validation schema
+const formSchema = z.object({
+  name: z.string().min(1, "Business name is required"),
+  category: z.array(z.string()).min(1, "Select at least one category"),
+  services: z.array(z.string()).min(1, "Select at least one service"),
+  address: z.string().optional(),
+  city: z.string().min(1, "City is required"),
+  country: z.string().min(1, "Country is required"),
+  whatsapp: z.string().optional(),
+  phone: z.string().optional(),
+  email: z.string().email("Invalid email address").min(1, "Email is required"),
+  facebook: z.string().url("Invalid Facebook URL").optional().or(z.literal("")),
+  instagram: z.string().optional(),
+  twitter: z.string().optional(),
+  youtube: z.string().url("Invalid YouTube URL").optional().or(z.literal("")),
+  googleMapUrl: z.string()
+    .refine(
+      (val) => !val || val.startsWith("https://maps.google.com/") || val.startsWith("https://www.google.com/maps"),
+      "Google Maps URL must start with https://maps.google.com/ or https://www.google.com/maps"
+    )
+    .optional()
+    .or(z.literal("")),
+  image: z.string().optional(),
+});
+
+type FormData = z.infer<typeof formSchema>;
+
 export default function SubmitListing() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
+  const [currentStep, setCurrentStep] = useState(1);
   const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
-  // All hooks must be called unconditionally before any returns
-  const form = useForm<InsertBusiness>({
-    resolver: zodResolver(insertBusinessSchema),
+  const form = useForm<FormData>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
-      category: "",
+      category: [],
       services: [],
+      address: "",
       city: "",
       country: "",
       whatsapp: "",
       phone: "",
       email: "",
+      facebook: "",
+      instagram: "",
+      twitter: "",
+      youtube: "",
+      googleMapUrl: "",
       image: "",
     },
   });
@@ -102,11 +163,13 @@ export default function SubmitListing() {
       queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
       toast({
         title: "Success!",
-        description: "Your business listing has been submitted for review.",
+        description: "Your business information has been submitted successfully and will appear after admin approval.",
       });
       form.reset();
+      setSelectedCategories([]);
       setSelectedServices([]);
       setSelectedCountry("");
+      setCurrentStep(1);
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
@@ -128,23 +191,65 @@ export default function SubmitListing() {
     },
   });
 
-  const onSubmit = (data: InsertBusiness) => {
-    const submitData = {
+  const toggleCategory = (category: string) => {
+    const updated = selectedCategories.includes(category)
+      ? selectedCategories.filter((c) => c !== category)
+      : [...selectedCategories, category];
+    setSelectedCategories(updated);
+    form.setValue("category", updated);
+  };
+
+  const toggleService = (service: string) => {
+    const updated = selectedServices.includes(service)
+      ? selectedServices.filter((s) => s !== service)
+      : [...selectedServices, service];
+    setSelectedServices(updated);
+    form.setValue("services", updated);
+  };
+
+  const handleNext = async () => {
+    if (currentStep === 1) {
+      // Validate step 1 fields
+      const fields: (keyof FormData)[] = ["name", "category", "services", "city", "country", "email"];
+      const isValid = await form.trigger(fields);
+      
+      if (!isValid) {
+        toast({
+          title: "Validation Error",
+          description: "Please fill in all required fields correctly",
+          variant: "destructive",
+        });
+        return;
+      }
+      setCurrentStep(2);
+    } else if (currentStep === 2) {
+      // Verify all fields
+      const isValid = await form.trigger();
+      if (!isValid) {
+        toast({
+          title: "Validation Error",
+          description: "Please fix all errors before proceeding",
+          variant: "destructive",
+        });
+        return;
+      }
+      setCurrentStep(3);
+    }
+  };
+
+  const handleBack = () => {
+    setCurrentStep((prev) => Math.max(1, prev - 1));
+  };
+
+  const onSubmit = (data: FormData) => {
+    const submitData: InsertBusiness = {
       ...data,
+      category: selectedCategories,
       services: selectedServices,
     };
     createBusinessMutation.mutate(submitData);
   };
 
-  const toggleService = (service: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(service)
-        ? prev.filter((s) => s !== service)
-        : [...prev, service]
-    );
-  };
-
-  // Redirect to login if not authenticated
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
@@ -158,7 +263,6 @@ export default function SubmitListing() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  // Show loading while checking authentication
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -167,14 +271,13 @@ export default function SubmitListing() {
     );
   }
 
-  // Don't render form if not authenticated
   if (!isAuthenticated) {
     return null;
   }
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">List Your Business</h1>
           <p className="text-muted-foreground">
@@ -182,238 +285,603 @@ export default function SubmitListing() {
           </p>
         </div>
 
+        {/* Progress Indicator */}
+        <div className="mb-8">
+          <div className="flex items-center justify-between mb-4">
+            {[1, 2, 3].map((step) => (
+              <div key={step} className="flex items-center flex-1">
+                <div
+                  className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                    currentStep >= step
+                      ? "bg-primary border-primary text-primary-foreground"
+                      : "border-border bg-background"
+                  }`}
+                  data-testid={`step-indicator-${step}`}
+                >
+                  {currentStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                </div>
+                {step < 3 && (
+                  <div
+                    className={`flex-1 h-1 mx-2 ${
+                      currentStep > step ? "bg-primary" : "bg-border"
+                    }`}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between text-sm text-muted-foreground">
+            <span>Fill Form</span>
+            <span>Verify</span>
+            <span>Confirm</span>
+          </div>
+        </div>
+
         <Card>
           <CardHeader>
-            <CardTitle>Business Information</CardTitle>
+            <CardTitle>
+              {currentStep === 1 && "Business Information"}
+              {currentStep === 2 && "Verify Your Information"}
+              {currentStep === 3 && "Confirm Contact Details"}
+            </CardTitle>
             <CardDescription>
-              Fill in your business details. All listings are reviewed before being published.
+              {currentStep === 1 && "Fill in your business details"}
+              {currentStep === 2 && "Review and verify all information is correct"}
+              {currentStep === 3 && "Please confirm your contact details before submitting"}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Business Name</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Enter your business name"
-                          data-testid="input-business-name"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                {/* Step 1: Fill Form */}
+                {currentStep === 1 && (
+                  <div className="space-y-6">
+                    {/* Business Name */}
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Business Name *</FormLabel>
+                          <FormControl>
+                            <div className="relative">
+                              <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                              <Input
+                                placeholder="Enter your business name"
+                                className="pl-10"
+                                data-testid="input-business-name"
+                                {...field}
+                              />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                <FormField
-                  control={form.control}
-                  name="category"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Category</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger data-testid="select-category">
-                            <SelectValue placeholder="Select a category" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {CATEGORIES.map((cat) => (
-                            <SelectItem key={cat} value={cat} data-testid={`option-category-${cat.toLowerCase().replace(/\s+/g, '-')}`}>
-                              {cat}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <div>
-                  <FormLabel>Services Offered</FormLabel>
-                  <div className="grid grid-cols-2 gap-3 mt-2">
-                    {SERVICES.map((service) => (
-                      <div key={service} className="flex items-center space-x-2">
-                        <Checkbox
-                          id={service}
-                          checked={selectedServices.includes(service)}
-                          onCheckedChange={() => toggleService(service)}
-                          data-testid={`checkbox-service-${service.toLowerCase().replace(/\s+/g, '-')}`}
-                        />
-                        <label
-                          htmlFor={service}
-                          className="text-sm font-medium leading-none cursor-pointer"
-                        >
-                          {service}
-                        </label>
+                    {/* Categories (Multiple Selection) */}
+                    <div>
+                      <FormLabel>Categories * (Select all that apply)</FormLabel>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2">
+                        {CATEGORIES.map((category) => (
+                          <div key={category} className="flex items-center space-x-2">
+                            <Checkbox
+                              id={category}
+                              checked={selectedCategories.includes(category)}
+                              onCheckedChange={() => toggleCategory(category)}
+                              data-testid={`checkbox-category-${category.toLowerCase().replace(/\s+/g, "-")}`}
+                            />
+                            <label
+                              htmlFor={category}
+                              className="text-sm font-medium leading-none cursor-pointer"
+                            >
+                              {category}
+                            </label>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                      {form.formState.errors.category && (
+                        <p className="text-sm text-destructive mt-2">
+                          {form.formState.errors.category.message}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Services */}
+                    <div>
+                      <FormLabel>Services Offered * (Select all that apply)</FormLabel>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2 max-h-60 overflow-y-auto p-2 border rounded-md">
+                        {SERVICES.map((service) => (
+                          <div key={service} className="flex items-center space-x-2">
+                            <Checkbox
+                              id={service}
+                              checked={selectedServices.includes(service)}
+                              onCheckedChange={() => toggleService(service)}
+                              data-testid={`checkbox-service-${service.toLowerCase().replace(/\s+/g, "-")}`}
+                            />
+                            <label
+                              htmlFor={service}
+                              className="text-sm font-medium leading-none cursor-pointer"
+                            >
+                              {service}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                      {form.formState.errors.services && (
+                        <p className="text-sm text-destructive mt-2">
+                          {form.formState.errors.services.message}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Location */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="country"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Country *</FormLabel>
+                            <Select
+                              onValueChange={(value) => {
+                                field.onChange(value);
+                                setSelectedCountry(value);
+                                form.setValue("city", "");
+                              }}
+                              defaultValue={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger data-testid="select-country">
+                                  <SelectValue placeholder="Select country" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {COUNTRIES.map((country) => (
+                                  <SelectItem key={country} value={country}>
+                                    {country}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="city"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>City *</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              disabled={!selectedCountry}
+                            >
+                              <FormControl>
+                                <SelectTrigger data-testid="select-city">
+                                  <SelectValue placeholder="Select city" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {selectedCountry &&
+                                  CITIES[selectedCountry]?.map((city) => (
+                                    <SelectItem key={city} value={city}>
+                                      {city}
+                                    </SelectItem>
+                                  ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
+                    {/* Address */}
+                    <FormField
+                      control={form.control}
+                      name="address"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Address (Optional)</FormLabel>
+                          <FormControl>
+                            <div className="relative">
+                              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                              <Input
+                                placeholder="Street address, building number, etc."
+                                className="pl-10"
+                                data-testid="input-address"
+                                {...field}
+                              />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    {/* Contact Information */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold">Contact Information</h3>
+                      
+                      {/* WhatsApp with country code */}
+                      <FormField
+                        control={form.control}
+                        name="whatsapp"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <SiWhatsapp className="w-4 h-4" />
+                                WhatsApp Number (Recommended)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <PhoneInput
+                                international
+                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                              selectedCountry === "Saudi Arabia" ? "SA" :
+                                              selectedCountry === "Qatar" ? "QA" :
+                                              selectedCountry === "Kuwait" ? "KW" :
+                                              selectedCountry === "Bahrain" ? "BH" :
+                                              selectedCountry === "Oman" ? "OM" : undefined}
+                                value={field.value}
+                                onChange={field.onChange}
+                                className="phone-input"
+                                data-testid="input-whatsapp"
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              Include country code (e.g., {selectedCountry && COUNTRY_CODES[selectedCountry]})
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      {/* Phone with country code */}
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Phone className="w-4 h-4" />
+                                Mobile Number (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <PhoneInput
+                                international
+                                defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                              selectedCountry === "Saudi Arabia" ? "SA" :
+                                              selectedCountry === "Qatar" ? "QA" :
+                                              selectedCountry === "Kuwait" ? "KW" :
+                                              selectedCountry === "Bahrain" ? "BH" :
+                                              selectedCountry === "Oman" ? "OM" : undefined}
+                                value={field.value}
+                                onChange={field.onChange}
+                                className="phone-input"
+                                data-testid="input-phone"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      {/* Email */}
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Mail className="w-4 h-4" />
+                                Email Address *
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                type="email"
+                                placeholder="business@example.com"
+                                data-testid="input-email"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
+                    {/* Social Media */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold">Social Media & Online Presence</h3>
+                      
+                      <FormField
+                        control={form.control}
+                        name="facebook"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Facebook className="w-4 h-4" />
+                                Facebook (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="https://facebook.com/yourpage"
+                                data-testid="input-facebook"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="instagram"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Instagram className="w-4 h-4" />
+                                Instagram (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="@yourusername or https://instagram.com/yourpage"
+                                data-testid="input-instagram"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="twitter"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Twitter className="w-4 h-4" />
+                                X (formerly Twitter) (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="@yourhandle or https://x.com/yourhandle"
+                                data-testid="input-twitter"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="youtube"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Youtube className="w-4 h-4" />
+                                YouTube (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="https://youtube.com/channel/..."
+                                data-testid="input-youtube"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="googleMapUrl"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              <div className="flex items-center gap-2">
+                                <Map className="w-4 h-4" />
+                                Google Maps URL (Optional)
+                              </div>
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="https://maps.google.com/..."
+                                data-testid="input-google-map"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              Must start with https://maps.google.com/ or https://www.google.com/maps
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
-                  {selectedServices.length === 0 && (
-                    <p className="text-sm text-destructive mt-2">
-                      Please select at least one service
-                    </p>
-                  )}
-                </div>
+                )}
 
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="country"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Country</FormLabel>
-                        <Select
-                          onValueChange={(value) => {
-                            field.onChange(value);
-                            setSelectedCountry(value);
-                            form.setValue("city", "");
-                          }}
-                          defaultValue={field.value}
-                        >
-                          <FormControl>
-                            <SelectTrigger data-testid="select-country">
-                              <SelectValue placeholder="Select country" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country} data-testid={`option-country-${country.toLowerCase().replace(/\s+/g, '-')}`}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                {/* Step 2: Verify Information */}
+                {currentStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-muted p-6 rounded-lg space-y-4">
+                      <div>
+                        <h3 className="font-semibold mb-2">Business Details</h3>
+                        <p className="text-sm"><strong>Name:</strong> {form.getValues("name")}</p>
+                        <p className="text-sm"><strong>Categories:</strong> {selectedCategories.join(", ")}</p>
+                        <p className="text-sm"><strong>Services:</strong> {selectedServices.join(", ")}</p>
+                      </div>
 
-                  <FormField
-                    control={form.control}
-                    name="city"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>City</FormLabel>
-                        <Select
-                          onValueChange={field.onChange}
-                          defaultValue={field.value}
-                          disabled={!selectedCountry}
-                        >
-                          <FormControl>
-                            <SelectTrigger data-testid="select-city">
-                              <SelectValue placeholder="Select city" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {selectedCountry &&
-                              CITIES[selectedCountry]?.map((city) => (
-                                <SelectItem key={city} value={city} data-testid={`option-city-${city.toLowerCase().replace(/\s+/g, '-')}`}>
-                                  {city}
-                                </SelectItem>
+                      <div>
+                        <h3 className="font-semibold mb-2">Location</h3>
+                        <p className="text-sm"><strong>Country:</strong> {form.getValues("country")}</p>
+                        <p className="text-sm"><strong>City:</strong> {form.getValues("city")}</p>
+                        {form.getValues("address") && (
+                          <p className="text-sm"><strong>Address:</strong> {form.getValues("address")}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <h3 className="font-semibold mb-2">Contact Information</h3>
+                        <p className="text-sm"><strong>Email:</strong> {form.getValues("email")}</p>
+                        {form.getValues("whatsapp") && (
+                          <p className="text-sm"><strong>WhatsApp:</strong> {form.getValues("whatsapp")}</p>
+                        )}
+                        {form.getValues("phone") && (
+                          <p className="text-sm"><strong>Phone:</strong> {form.getValues("phone")}</p>
+                        )}
+                      </div>
+
+                      {(form.getValues("facebook") || form.getValues("instagram") || 
+                        form.getValues("twitter") || form.getValues("youtube") || 
+                        form.getValues("googleMapUrl")) && (
+                        <div>
+                          <h3 className="font-semibold mb-2">Online Presence</h3>
+                          {form.getValues("facebook") && (
+                            <p className="text-sm"><strong>Facebook:</strong> {form.getValues("facebook")}</p>
+                          )}
+                          {form.getValues("instagram") && (
+                            <p className="text-sm"><strong>Instagram:</strong> {form.getValues("instagram")}</p>
+                          )}
+                          {form.getValues("twitter") && (
+                            <p className="text-sm"><strong>X:</strong> {form.getValues("twitter")}</p>
+                          )}
+                          {form.getValues("youtube") && (
+                            <p className="text-sm"><strong>YouTube:</strong> {form.getValues("youtube")}</p>
+                          )}
+                          {form.getValues("googleMapUrl") && (
+                            <p className="text-sm"><strong>Google Maps:</strong> {form.getValues("googleMapUrl")}</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {Object.keys(form.formState.errors).length > 0 && (
+                      <div className="bg-destructive/10 border border-destructive p-4 rounded-lg">
+                        <div className="flex items-start gap-2">
+                          <AlertCircle className="w-5 h-5 text-destructive mt-0.5" />
+                          <div>
+                            <h3 className="font-semibold text-destructive">Please fix the following errors:</h3>
+                            <ul className="list-disc list-inside text-sm text-destructive mt-2">
+                              {Object.entries(form.formState.errors).map(([key, error]) => (
+                                <li key={key}>{error?.message}</li>
                               ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
                     )}
-                  />
+                  </div>
+                )}
+
+                {/* Step 3: Confirm Contact */}
+                {currentStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-primary/10 border border-primary p-6 rounded-lg">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="w-6 h-6 text-primary mt-0.5" />
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-lg mb-4">
+                            Please confirm that your contact details are correct before submitting
+                          </h3>
+                          
+                          <div className="space-y-3">
+                            <div className="flex items-center gap-2">
+                              <Mail className="w-5 h-5 text-primary" />
+                              <div>
+                                <p className="text-sm font-medium">Email Address</p>
+                                <p className="text-sm">{form.getValues("email")}</p>
+                              </div>
+                            </div>
+
+                            {form.getValues("whatsapp") && (
+                              <div className="flex items-center gap-2">
+                                <SiWhatsapp className="w-5 h-5 text-primary" />
+                                <div>
+                                  <p className="text-sm font-medium">WhatsApp Number</p>
+                                  <p className="text-sm">{form.getValues("whatsapp")}</p>
+                                </div>
+                              </div>
+                            )}
+
+                            {form.getValues("phone") && (
+                              <div className="flex items-center gap-2">
+                                <Phone className="w-5 h-5 text-primary" />
+                                <div>
+                                  <p className="text-sm font-medium">Phone Number</p>
+                                  <p className="text-sm">{form.getValues("phone")}</p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          <p className="text-sm text-muted-foreground mt-4">
+                            We will use these contact details to verify your business listing.
+                            Make sure they are accurate.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Navigation Buttons */}
+                <div className="flex justify-between pt-4">
+                  {currentStep > 1 ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleBack}
+                      data-testid="button-back"
+                    >
+                      Back
+                    </Button>
+                  ) : (
+                    <div />
+                  )}
+
+                  {currentStep < 3 ? (
+                    <Button
+                      type="button"
+                      onClick={handleNext}
+                      data-testid="button-next"
+                    >
+                      Next
+                    </Button>
+                  ) : (
+                    <Button
+                      type="submit"
+                      disabled={createBusinessMutation.isPending}
+                      data-testid="button-submit-business"
+                    >
+                      {createBusinessMutation.isPending ? "Submitting..." : "Submit Listing"}
+                    </Button>
+                  )}
                 </div>
-
-                <FormField
-                  control={form.control}
-                  name="whatsapp"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>WhatsApp Number (Recommended)</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., 96891234567"
-                          data-testid="input-whatsapp"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., +968 9123 4567"
-                          data-testid="input-phone"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email Address</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="email"
-                          placeholder="business@example.com"
-                          data-testid="input-email"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="image"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Image URL (Optional)</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="https://example.com/image.jpg"
-                          data-testid="input-image"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <Button
-                  type="submit"
-                  className="w-full"
-                  disabled={createBusinessMutation.isPending || selectedServices.length === 0}
-                  data-testid="button-submit-business"
-                >
-                  {createBusinessMutation.isPending ? "Submitting..." : "Submit Listing"}
-                </Button>
               </form>
             </Form>
           </CardContent>
