@@ -305,7 +305,19 @@
 }
 
 .phone-input .PhoneInputCountry {
-  @apply mr-2;
+  @apply mr-3 pr-3 relative;
+}
+
+/* Add vertical separator line after country selector */
+.phone-input .PhoneInputCountry::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60%;
+  width: 1px;
+  background-color: hsl(var(--border));
 }
 
 .phone-input .PhoneInputCountryIcon {

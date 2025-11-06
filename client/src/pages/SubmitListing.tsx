@@ -555,7 +555,7 @@ export default function SubmitListing() {
                                   onChange={handleWhatsAppChange}
                                   className="phone-input"
                                   data-testid="input-whatsapp"
-                                  placeholder="Enter WhatsApp number"
+                                  placeholder="Enter your phone number"
                                 />
                               </FormControl>
                               <FormMessage />
@@ -618,7 +618,7 @@ export default function SubmitListing() {
                                   onChange={handlePhoneChange}
                                   className="phone-input"
                                   data-testid="input-phone"
-                                  placeholder="Enter phone number"
+                                  placeholder="Enter your phone number"
                                 />
                               </FormControl>
                               <FormMessage />
