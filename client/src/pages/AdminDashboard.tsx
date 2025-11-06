@@ -164,8 +164,10 @@ export default function AdminDashboard() {
                       <div className="flex items-start justify-between">
                         <div>
                           <CardTitle className="mb-2" data-testid={`text-business-name-${business.id}`}>{business.name}</CardTitle>
-                          <div className="flex gap-2 mb-2">
-                            <Badge variant="outline" data-testid={`badge-category-${business.id}`}>{business.category}</Badge>
+                          <div className="flex flex-wrap gap-2 mb-2">
+                            {business.category?.map((cat) => (
+                              <Badge key={cat} variant="outline" data-testid={`badge-category-${business.id}`}>{cat}</Badge>
+                            ))}
                             {getStatusBadge(business.status)}
                           </div>
                         </div>

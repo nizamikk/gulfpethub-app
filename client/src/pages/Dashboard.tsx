@@ -214,10 +214,12 @@ export default function Dashboard() {
                             {business.name}
                             {getStatusBadge(business.status || "pending")}
                           </CardTitle>
-                          <CardDescription className="mt-2">
-                            <span className="inline-block px-2 py-1 rounded-md bg-primary/10 text-primary text-sm">
-                              {business.category}
-                            </span>
+                          <CardDescription className="mt-2 flex flex-wrap gap-2">
+                            {business.category?.map((cat) => (
+                              <span key={cat} className="inline-block px-2 py-1 rounded-md bg-primary/10 text-primary text-sm">
+                                {cat}
+                              </span>
+                            ))}
                           </CardDescription>
                         </div>
                         {business.status !== "deactivated" && (
