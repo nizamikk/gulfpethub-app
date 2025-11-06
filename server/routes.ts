@@ -5,6 +5,22 @@ import { insertBusinessSchema, insertPetSchema, insertContactMessageSchema } fro
 import { fromZodError } from "zod-validation-error";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
+// Admin middleware - checks if user has admin role
+const isAdmin = async (req: any, res: any, next: any) => {
+  if (!req.user) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+  
+  const userId = req.user.claims.sub;
+  const user = await storage.getUser(userId);
+  
+  if (!user || user.role !== "admin") {
+    return res.status(403).json({ message: "Forbidden: Admin access required" });
+  }
+  
+  next();
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication
   await setupAuth(app);
@@ -175,6 +191,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(message);
     } catch (error) {
       res.status(500).json({ error: "Failed to send message" });
+    }
+  });
+
+  // Admin routes - require admin role
+  app.get("/api/admin/businesses", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { status } = req.query;
+      const businesses = await storage.getAllBusinessesByStatus(status as string | undefined);
+      res.json(businesses);
+    } catch (error) {
+      console.error("Error fetching businesses for admin:", error);
+      res.status(500).json({ error: "Failed to fetch businesses" });
+    }
+  });
+
+  app.get("/api/admin/pets", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { status } = req.query;
+      const pets = await storage.getAllPetsByStatus(status as string | undefined);
+      res.json(pets);
+    } catch (error) {
+      console.error("Error fetching pets for admin:", error);
+      res.status(500).json({ error: "Failed to fetch pets" });
+    }
+  });
+
+  app.patch("/api/admin/businesses/:id/status", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { status } = req.body;
+      if (!["pending", "approved", "deactivated"].includes(status)) {
+        return res.status(400).json({ error: "Invalid status" });
+      }
+      const business = await storage.adminUpdateBusinessStatus(req.params.id, status);
+      if (!business) {
+        return res.status(404).json({ error: "Business not found" });
+      }
+      res.json(business);
+    } catch (error) {
+      console.error("Error updating business status:", error);
+      res.status(500).json({ error: "Failed to update business status" });
+    }
+  });
+
+  app.patch("/api/admin/pets/:id/status", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { status } = req.body;
+      if (!["pending", "approved", "deactivated"].includes(status)) {
+        return res.status(400).json({ error: "Invalid status" });
+      }
+      const pet = await storage.adminUpdatePetStatus(req.params.id, status);
+      if (!pet) {
+        return res.status(404).json({ error: "Pet not found" });
+      }
+      res.json(pet);
+    } catch (error) {
+      console.error("Error updating pet status:", error);
+      res.status(500).json({ error: "Failed to update pet status" });
     }
   });
 
