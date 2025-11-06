@@ -21,14 +21,14 @@ export interface IStorage {
   getBusinessById(id: string): Promise<Business | undefined>;
   getUserBusinesses(userId: string): Promise<Business[]>;
   createBusiness(business: InsertBusiness, userId: string): Promise<Business>;
-  updateBusinessStatus(id: string, status: string, deactivatedReason?: string): Promise<Business | undefined>;
+  updateBusinessStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Business | undefined>;
   
   // Pet operations
   getPets(filters?: { country?: string; city?: string; type?: string }): Promise<Pet[]>;
   getPetById(id: string): Promise<Pet | undefined>;
   getUserPets(userId: string): Promise<Pet[]>;
   createPet(pet: InsertPet, userId: string): Promise<Pet>;
-  updatePetStatus(id: string, status: string, deactivatedReason?: string): Promise<Pet | undefined>;
+  updatePetStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Pet | undefined>;
   
   // Contact message operations
   createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
@@ -96,7 +96,8 @@ export class DatabaseStorage implements IStorage {
     return business;
   }
 
-  async updateBusinessStatus(id: string, status: string, deactivatedReason?: string): Promise<Business | undefined> {
+  async updateBusinessStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Business | undefined> {
+    // Verify ownership before updating
     const [business] = await db
       .update(businesses)
       .set({ 
@@ -104,7 +105,7 @@ export class DatabaseStorage implements IStorage {
         deactivatedReason,
         updatedAt: new Date() 
       })
-      .where(eq(businesses.id, id))
+      .where(and(eq(businesses.id, id), eq(businesses.userId, userId)))
       .returning();
     return business;
   }
@@ -149,7 +150,8 @@ export class DatabaseStorage implements IStorage {
     return pet;
   }
 
-  async updatePetStatus(id: string, status: string, deactivatedReason?: string): Promise<Pet | undefined> {
+  async updatePetStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Pet | undefined> {
+    // Verify ownership before updating
     const [pet] = await db
       .update(pets)
       .set({ 
@@ -157,7 +159,7 @@ export class DatabaseStorage implements IStorage {
         deactivatedReason,
         updatedAt: new Date() 
       })
-      .where(eq(pets.id, id))
+      .where(and(eq(pets.id, id), eq(pets.userId, userId)))
       .returning();
     return pet;
   }

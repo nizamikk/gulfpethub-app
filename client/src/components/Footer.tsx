@@ -30,29 +30,29 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/services?category=shops"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-pet-shops">Pet Shops</a></Link></li>
-              <li><Link href="/services?category=clinics"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary Clinics</a></Link></li>
-              <li><Link href="/services?category=grooming"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-grooming">Pet Grooming</a></Link></li>
-              <li><Link href="/services?category=training"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-training">Pet Training</a></Link></li>
-              <li><Link href="/services?category=boarding"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-boarding">Pet Boarding</a></Link></li>
+              <li><Link href="/services?category=shops" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-pet-shops">Pet Shops</Link></li>
+              <li><Link href="/services?category=clinics" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary Clinics</Link></li>
+              <li><Link href="/services?category=grooming" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-grooming">Pet Grooming</Link></li>
+              <li><Link href="/services?category=training" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-training">Pet Training</Link></li>
+              <li><Link href="/services?category=boarding" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-boarding">Pet Boarding</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/about"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-about">About Us</a></Link></li>
-              <li><Link href="/how-it-works"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-how-it-works">How It Works</a></Link></li>
-              <li><Link href="/submit-listing"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-submit-listing">Submit Listing</a></Link></li>
-              <li><Link href="/contact"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-contact">Contact Us</a></Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-about">About Us</Link></li>
+              <li><Link href="/how-it-works" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-how-it-works">How It Works</Link></li>
+              <li><Link href="/submit-listing" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-submit-listing">Submit Listing</Link></li>
+              <li><Link href="/contact" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-contact">Contact Us</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/privacy"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-privacy">Privacy Policy</a></Link></li>
-              <li><Link href="/terms"><a className="text-muted-foreground hover:text-foreground" data-testid="link-footer-terms">Terms of Service</a></Link></li>
+              <li><Link href="/privacy" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-privacy">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-terms">Terms of Service</Link></li>
             </ul>
           </div>
         </div>

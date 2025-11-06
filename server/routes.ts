@@ -44,13 +44,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update business status
+  // Update business status (with ownership check)
   app.patch('/api/businesses/:id/status', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const { status, deactivatedReason } = req.body;
-      const business = await storage.updateBusinessStatus(req.params.id, status, deactivatedReason);
+      const business = await storage.updateBusinessStatus(req.params.id, userId, status, deactivatedReason);
       if (!business) {
-        return res.status(404).json({ message: "Business not found" });
+        return res.status(403).json({ message: "Forbidden: You can only update your own listings" });
       }
       res.json(business);
     } catch (error) {
@@ -59,13 +60,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update pet status
+  // Update pet status (with ownership check)
   app.patch('/api/pets/:id/status', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const { status, deactivatedReason } = req.body;
-      const pet = await storage.updatePetStatus(req.params.id, status, deactivatedReason);
+      const pet = await storage.updatePetStatus(req.params.id, userId, status, deactivatedReason);
       if (!pet) {
-        return res.status(404).json({ message: "Pet not found" });
+        return res.status(403).json({ message: "Forbidden: You can only update your own listings" });
       }
       res.json(pet);
     } catch (error) {

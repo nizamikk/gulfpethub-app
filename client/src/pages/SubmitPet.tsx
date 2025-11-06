@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertPetSchema, type InsertPet } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { isUnauthorizedError } from "@/lib/authUtils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -39,9 +41,11 @@ const CITIES: Record<string, string[]> = {
 const PET_TYPES = ["dog", "cat", "bird", "rabbit", "fish", "other"];
 
 export default function SubmitPet() {
-  const [selectedCountry, setSelectedCountry] = useState<string>("");
   const { toast } = useToast();
+  const { isAuthenticated, isLoading } = useAuth();
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
 
+  // All hooks must be called unconditionally before any returns
   const form = useForm<InsertPet>({
     resolver: zodResolver(insertPetSchema),
     defaultValues: {
@@ -73,7 +77,18 @@ export default function SubmitPet() {
       form.reset();
       setSelectedCountry("");
     },
-    onError: () => {
+    onError: (error) => {
+      if (isUnauthorizedError(error as Error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
       toast({
         title: "Error",
         description: "Failed to submit listing. Please try again.",
@@ -85,6 +100,34 @@ export default function SubmitPet() {
   const onSubmit = (data: InsertPet) => {
     createPetMutation.mutate(data);
   };
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Authentication Required",
+        description: "Please log in to submit a pet listing.",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-muted-foreground">Loading...</p>
+      </div>
+    );
+  }
+
+  // Don't render form if not authenticated
+  if (!isAuthenticated) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-background">

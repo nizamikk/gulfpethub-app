@@ -30,26 +30,24 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-background border-b">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <Link href="/">
-            <a className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-md" data-testid="link-home">
-              <PawPrint className="w-8 h-8 text-primary" />
-              <span className="text-xl font-semibold">Gulf Pet Hub</span>
-            </a>
+          <Link href="/" className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-md" data-testid="link-home">
+            <PawPrint className="w-8 h-8 text-primary" />
+            <span className="text-xl font-semibold">Gulf Pet Hub</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors hover-elevate ${
-                    location === item.path
-                      ? "bg-accent text-accent-foreground"
-                      : "text-foreground"
-                  }`}
-                  data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  {item.label}
-                </a>
+              <Link
+                key={item.path}
+                href={item.path}
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors hover-elevate ${
+                  location === item.path
+                    ? "bg-accent text-accent-foreground"
+                    : "text-foreground"
+                }`}
+                data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                {item.label}
               </Link>
             ))}
           </nav>
@@ -118,18 +116,18 @@ export default function Header() {
           <nav className="md:hidden py-4 border-t">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
-                <Link key={item.path} href={item.path}>
-                  <a
-                    className={`block px-4 py-2 rounded-md text-sm font-medium hover-elevate ${
-                      location === item.path
-                        ? "bg-accent text-accent-foreground"
-                        : "text-foreground"
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {item.label}
-                  </a>
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className={`block px-4 py-2 rounded-md text-sm font-medium hover-elevate ${
+                    location === item.path
+                      ? "bg-accent text-accent-foreground"
+                      : "text-foreground"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                >
+                  {item.label}
                 </Link>
               ))}
               {!isLoading && isAuthenticated ? (
