@@ -1,265 +1,175 @@
 import { 
-  type User, type InsertUser,
+  users,
+  businesses,
+  pets,
+  contactMessages,
+  type User, type UpsertUser,
   type Business, type InsertBusiness,
   type Pet, type InsertPet,
   type ContactMessage, type InsertContactMessage
 } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, and, ilike } from "drizzle-orm";
 
 export interface IStorage {
+  // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  upsertUser(user: UpsertUser): Promise<User>;
   
+  // Business operations
   getBusinesses(filters?: { country?: string; city?: string; category?: string }): Promise<Business[]>;
   getBusinessById(id: string): Promise<Business | undefined>;
-  createBusiness(business: InsertBusiness): Promise<Business>;
+  getUserBusinesses(userId: string): Promise<Business[]>;
+  createBusiness(business: InsertBusiness, userId: string): Promise<Business>;
+  updateBusinessStatus(id: string, status: string, deactivatedReason?: string): Promise<Business | undefined>;
   
+  // Pet operations
   getPets(filters?: { country?: string; city?: string; type?: string }): Promise<Pet[]>;
   getPetById(id: string): Promise<Pet | undefined>;
-  createPet(pet: InsertPet): Promise<Pet>;
+  getUserPets(userId: string): Promise<Pet[]>;
+  createPet(pet: InsertPet, userId: string): Promise<Pet>;
+  updatePetStatus(id: string, status: string, deactivatedReason?: string): Promise<Pet | undefined>;
   
+  // Contact message operations
   createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private businesses: Map<string, Business>;
-  private pets: Map<string, Pet>;
-  private contactMessages: Map<string, ContactMessage>;
-
-  constructor() {
-    this.users = new Map();
-    this.businesses = new Map();
-    this.pets = new Map();
-    this.contactMessages = new Map();
-    this.seedData();
-  }
-
-  private seedData() {
-    //todo: remove mock functionality - Sample businesses
-    const sampleBusinesses: Business[] = [
-      {
-        id: randomUUID(),
-        name: "Paws & Claws Pet Shop",
-        category: "Pet Shop",
-        services: ["Pet Food", "Accessories", "Toys", "Grooming Supplies"],
-        city: "Dubai",
-        country: "UAE",
-        whatsapp: "971501234567",
-        phone: "+971 4 123 4567",
-        email: "info@pawsandclaws.ae",
-        rating: 4.8,
-        reviewCount: 124,
-        image: "/api/placeholder-business.jpg",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Gulf Veterinary Clinic",
-        category: "Veterinary",
-        services: ["Surgery", "Vaccinations", "Check-ups", "Emergency Care", "Dental"],
-        city: "Muscat",
-        country: "Oman",
-        whatsapp: "96891234567",
-        phone: "+968 9123 4567",
-        email: "contact@gulfvet.om",
-        rating: 4.9,
-        reviewCount: 89,
-        image: "/api/placeholder-clinic.jpg",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Pampered Paws Grooming",
-        category: "Grooming",
-        services: ["Bath & Brush", "Haircut", "Nail Trim", "Spa Treatment"],
-        city: "Riyadh",
-        country: "Saudi Arabia",
-        whatsapp: "966501234567",
-        phone: "+966 50 123 4567",
-        email: "hello@pamperedpaws.sa",
-        rating: 4.7,
-        reviewCount: 67,
-        image: "/api/placeholder-grooming.jpg",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Pet Paradise Training Center",
-        category: "Training",
-        services: ["Obedience Training", "Puppy Classes", "Behavioral Consultation"],
-        city: "Doha",
-        country: "Qatar",
-        whatsapp: "97455123456",
-        phone: "+974 5512 3456",
-        email: "train@petparadise.qa",
-        rating: 4.6,
-        reviewCount: 45,
-        image: "/api/placeholder-training.jpg",
-        status: "approved",
-      },
-    ];
-
-    sampleBusinesses.forEach(b => this.businesses.set(b.id, b));
-
-    //todo: remove mock functionality - Sample pets
-    const samplePets: Pet[] = [
-      {
-        id: randomUUID(),
-        name: "Luna",
-        breed: "Persian Cat",
-        type: "cat",
-        age: "2 months",
-        price: "150 OMR",
-        city: "Muscat",
-        country: "Oman",
-        image: "/api/placeholder-cat.jpg",
-        listingType: "sale",
-        contactWhatsapp: "96891111111",
-        contactPhone: "+968 9111 1111",
-        contactEmail: "luna@example.om",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Max",
-        breed: "Golden Retriever",
-        type: "dog",
-        age: "3 months",
-        price: "Free",
-        city: "Salalah",
-        country: "Oman",
-        image: "/api/placeholder-dog.jpg",
-        listingType: "adoption",
-        contactWhatsapp: "96892222222",
-        contactPhone: "+968 9222 2222",
-        contactEmail: "max@example.om",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Coco",
-        breed: "African Grey Parrot",
-        type: "bird",
-        age: "1 year",
-        price: "800 OMR",
-        city: "Muscat",
-        country: "Oman",
-        image: "/api/placeholder-bird.jpg",
-        listingType: "sale",
-        contactWhatsapp: "96893333333",
-        status: "approved",
-      },
-      {
-        id: randomUUID(),
-        name: "Bella",
-        breed: "Holland Lop Rabbit",
-        type: "rabbit",
-        age: "4 months",
-        price: "50 OMR",
-        city: "Sohar",
-        country: "Oman",
-        image: "/api/placeholder-rabbit.jpg",
-        listingType: "sale",
-        contactWhatsapp: "96894444444",
-        status: "approved",
-      },
-    ];
-
-    samplePets.forEach(p => this.pets.set(p.id, p));
-  }
-
+export class DatabaseStorage implements IStorage {
+  // User operations (required for Replit Auth)
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Business operations
   async getBusinesses(filters?: { country?: string; city?: string; category?: string }): Promise<Business[]> {
-    let results = Array.from(this.businesses.values()).filter(b => b.status === "approved");
+    const conditions = [eq(businesses.status, "approved")];
     
     if (filters?.country) {
-      results = results.filter(b => b.country.toLowerCase() === filters.country!.toLowerCase());
+      conditions.push(ilike(businesses.country, filters.country));
     }
     if (filters?.city) {
-      results = results.filter(b => b.city.toLowerCase() === filters.city!.toLowerCase());
+      conditions.push(ilike(businesses.city, filters.city));
     }
     if (filters?.category) {
-      results = results.filter(b => b.category.toLowerCase() === filters.category!.toLowerCase());
+      conditions.push(ilike(businesses.category, filters.category));
     }
     
-    return results;
+    return await db
+      .select()
+      .from(businesses)
+      .where(and(...conditions));
   }
 
   async getBusinessById(id: string): Promise<Business | undefined> {
-    return this.businesses.get(id);
-  }
-
-  async createBusiness(insertBusiness: InsertBusiness): Promise<Business> {
-    const id = randomUUID();
-    const business: Business = {
-      ...insertBusiness,
-      id,
-      rating: 0,
-      reviewCount: 0,
-      status: "pending",
-    };
-    this.businesses.set(id, business);
+    const [business] = await db.select().from(businesses).where(eq(businesses.id, id));
     return business;
   }
 
+  async getUserBusinesses(userId: string): Promise<Business[]> {
+    return await db.select().from(businesses).where(eq(businesses.userId, userId));
+  }
+
+  async createBusiness(insertBusiness: InsertBusiness, userId: string): Promise<Business> {
+    const [business] = await db
+      .insert(businesses)
+      .values({
+        ...insertBusiness,
+        userId,
+      })
+      .returning();
+    return business;
+  }
+
+  async updateBusinessStatus(id: string, status: string, deactivatedReason?: string): Promise<Business | undefined> {
+    const [business] = await db
+      .update(businesses)
+      .set({ 
+        status, 
+        deactivatedReason,
+        updatedAt: new Date() 
+      })
+      .where(eq(businesses.id, id))
+      .returning();
+    return business;
+  }
+
+  // Pet operations
   async getPets(filters?: { country?: string; city?: string; type?: string }): Promise<Pet[]> {
-    let results = Array.from(this.pets.values()).filter(p => p.status === "approved");
+    const conditions = [eq(pets.status, "approved")];
     
     if (filters?.country) {
-      results = results.filter(p => p.country.toLowerCase() === filters.country!.toLowerCase());
+      conditions.push(ilike(pets.country, filters.country));
     }
     if (filters?.city) {
-      results = results.filter(p => p.city.toLowerCase() === filters.city!.toLowerCase());
+      conditions.push(ilike(pets.city, filters.city));
     }
     if (filters?.type) {
-      results = results.filter(p => p.type.toLowerCase() === filters.type!.toLowerCase());
+      conditions.push(ilike(pets.type, filters.type));
     }
     
-    return results;
+    return await db
+      .select()
+      .from(pets)
+      .where(and(...conditions));
   }
 
   async getPetById(id: string): Promise<Pet | undefined> {
-    return this.pets.get(id);
-  }
-
-  async createPet(insertPet: InsertPet): Promise<Pet> {
-    const id = randomUUID();
-    const pet: Pet = {
-      ...insertPet,
-      id,
-      status: "pending",
-    };
-    this.pets.set(id, pet);
+    const [pet] = await db.select().from(pets).where(eq(pets.id, id));
     return pet;
   }
 
+  async getUserPets(userId: string): Promise<Pet[]> {
+    return await db.select().from(pets).where(eq(pets.userId, userId));
+  }
+
+  async createPet(insertPet: InsertPet, userId: string): Promise<Pet> {
+    const [pet] = await db
+      .insert(pets)
+      .values({
+        ...insertPet,
+        userId,
+      })
+      .returning();
+    return pet;
+  }
+
+  async updatePetStatus(id: string, status: string, deactivatedReason?: string): Promise<Pet | undefined> {
+    const [pet] = await db
+      .update(pets)
+      .set({ 
+        status, 
+        deactivatedReason,
+        updatedAt: new Date() 
+      })
+      .where(eq(pets.id, id))
+      .returning();
+    return pet;
+  }
+
+  // Contact message operations
   async createContactMessage(insertMessage: InsertContactMessage): Promise<ContactMessage> {
-    const id = randomUUID();
-    const message: ContactMessage = {
-      ...insertMessage,
-      id,
-    };
-    this.contactMessages.set(id, message);
+    const [message] = await db
+      .insert(contactMessages)
+      .values(insertMessage)
+      .returning();
     return message;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

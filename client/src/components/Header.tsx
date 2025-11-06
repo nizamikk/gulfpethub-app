@@ -1,11 +1,22 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { PawPrint, Menu, X } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { PawPrint, Menu, X, User, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Header() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAuthenticated, isLoading } = useAuth();
 
   const navItems = [
     { path: "/", label: "Home" },
@@ -43,10 +54,53 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <Link href="/submit-listing">
-              <Button data-testid="button-submit-listing">List Your Business</Button>
-            </Link>
+          <div className="hidden md:flex items-center gap-3">
+            {!isLoading && isAuthenticated ? (
+              <>
+                <Link href="/submit-listing">
+                  <Button variant="outline" size="sm" data-testid="button-submit-listing">
+                    List Your Business
+                  </Button>
+                </Link>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="rounded-full" data-testid="button-user-menu">
+                      <Avatar className="w-8 h-8">
+                        {user?.profileImageUrl && (
+                          <AvatarImage src={user.profileImageUrl} alt={user.firstName || "User"} style={{ objectFit: "cover" }} />
+                        )}
+                        <AvatarFallback>
+                          {user?.firstName?.charAt(0) || user?.email?.charAt(0) || "U"}
+                        </AvatarFallback>
+                      </Avatar>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>
+                      {user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user?.email}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <Link href="/dashboard">
+                      <DropdownMenuItem data-testid="menu-item-dashboard">
+                        <User className="mr-2 h-4 w-4" />
+                        My Listings
+                      </DropdownMenuItem>
+                    </Link>
+                    <DropdownMenuItem 
+                      onClick={() => window.location.href = "/api/logout"} 
+                      data-testid="menu-item-logout"
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Logout
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </>
+            ) : !isLoading ? (
+              <Button onClick={() => window.location.href = "/api/login"} data-testid="button-login">
+                Login
+              </Button>
+            ) : null}
           </div>
 
           <Button
@@ -78,11 +132,36 @@ export default function Header() {
                   </a>
                 </Link>
               ))}
-              <Link href="/submit-listing">
-                <Button className="w-full mt-2" data-testid="button-mobile-submit-listing">
-                  List Your Business
+              {!isLoading && isAuthenticated ? (
+                <>
+                  <Link href="/submit-listing">
+                    <Button className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-submit-listing">
+                      List Your Business
+                    </Button>
+                  </Link>
+                  <Link href="/dashboard">
+                    <Button variant="outline" className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-dashboard">
+                      My Listings
+                    </Button>
+                  </Link>
+                  <Button 
+                    variant="outline" 
+                    className="w-full mt-2" 
+                    onClick={() => window.location.href = "/api/logout"} 
+                    data-testid="button-mobile-logout"
+                  >
+                    Logout
+                  </Button>
+                </>
+              ) : !isLoading ? (
+                <Button 
+                  className="w-full mt-2" 
+                  onClick={() => window.location.href = "/api/login"} 
+                  data-testid="button-mobile-login"
+                >
+                  Login
                 </Button>
-              </Link>
+              ) : null}
             </div>
           </nav>
         )}

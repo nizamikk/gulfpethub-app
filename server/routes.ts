@@ -3,8 +3,77 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertBusinessSchema, insertPetSchema, insertContactMessageSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // User listing routes
+  app.get('/api/user/businesses', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const businesses = await storage.getUserBusinesses(userId);
+      res.json(businesses);
+    } catch (error) {
+      console.error("Error fetching user businesses:", error);
+      res.status(500).json({ message: "Failed to fetch businesses" });
+    }
+  });
+
+  app.get('/api/user/pets', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const pets = await storage.getUserPets(userId);
+      res.json(pets);
+    } catch (error) {
+      console.error("Error fetching user pets:", error);
+      res.status(500).json({ message: "Failed to fetch pets" });
+    }
+  });
+
+  // Update business status
+  app.patch('/api/businesses/:id/status', isAuthenticated, async (req: any, res) => {
+    try {
+      const { status, deactivatedReason } = req.body;
+      const business = await storage.updateBusinessStatus(req.params.id, status, deactivatedReason);
+      if (!business) {
+        return res.status(404).json({ message: "Business not found" });
+      }
+      res.json(business);
+    } catch (error) {
+      console.error("Error updating business status:", error);
+      res.status(500).json({ message: "Failed to update business status" });
+    }
+  });
+
+  // Update pet status
+  app.patch('/api/pets/:id/status', isAuthenticated, async (req: any, res) => {
+    try {
+      const { status, deactivatedReason } = req.body;
+      const pet = await storage.updatePetStatus(req.params.id, status, deactivatedReason);
+      if (!pet) {
+        return res.status(404).json({ message: "Pet not found" });
+      }
+      res.json(pet);
+    } catch (error) {
+      console.error("Error updating pet status:", error);
+      res.status(500).json({ message: "Failed to update pet status" });
+    }
+  });
+
   app.get("/api/businesses", async (req, res) => {
     try {
       const { country, city, category } = req.query;
@@ -31,7 +100,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/businesses", async (req, res) => {
+  app.post("/api/businesses", isAuthenticated, async (req: any, res) => {
     try {
       const validationResult = insertBusinessSchema.safeParse(req.body);
       if (!validationResult.success) {
@@ -40,7 +109,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const business = await storage.createBusiness(validationResult.data);
+      const userId = req.user.claims.sub;
+      const business = await storage.createBusiness(validationResult.data, userId);
       res.status(201).json(business);
     } catch (error) {
       res.status(500).json({ error: "Failed to create business" });
@@ -73,7 +143,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/pets", async (req, res) => {
+  app.post("/api/pets", isAuthenticated, async (req: any, res) => {
     try {
       const validationResult = insertPetSchema.safeParse(req.body);
       if (!validationResult.success) {
@@ -82,7 +152,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const pet = await storage.createPet(validationResult.data);
+      const userId = req.user.claims.sub;
+      const pet = await storage.createPet(validationResult.data, userId);
       res.status(201).json(pet);
     } catch (error) {
       res.status(500).json({ error: "Failed to create pet listing" });
