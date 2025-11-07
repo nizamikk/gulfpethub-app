@@ -180,14 +180,9 @@ export default function Home() {
 
       <section className="py-16 bg-card">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Listings</h2>
-              <p className="text-muted-foreground text-lg">Trusted businesses across the Gulf</p>
-            </div>
-            <Link href="/services">
-              <Button variant="outline" data-testid="button-view-all-services">View All</Button>
-            </Link>
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Listings</h2>
+            <p className="text-muted-foreground text-lg">Trusted businesses across the Gulf</p>
           </div>
           
           <div className="flex flex-col gap-6">
