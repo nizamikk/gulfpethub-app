@@ -31,7 +31,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { SiWhatsapp } from "react-icons/si";
 import { Phone, Upload, X } from "lucide-react";
 import { ObjectUploader } from "@/components/ObjectUploader";
-import type { UploadResult } from "@uppy/core";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
@@ -569,27 +568,22 @@ export default function SubmitPet() {
                           </div>
                         )}
                         <ObjectUploader
-                          maxNumberOfFiles={1}
                           maxFileSize={10485760}
-                          allowedFileTypes={["image/*"]}
                           buttonVariant="outline"
                           buttonClassName="w-full"
                           onGetUploadParameters={async () => {
-                            const response = await apiRequest("POST", "/api/objects/upload", {});
+                            const response = await apiRequest("POST", "/api/objects/upload", {}) as unknown as { uploadURL: string };
                             return {
                               method: "PUT" as const,
                               url: response.uploadURL,
                             };
                           }}
-                          onComplete={async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
-                            if (result.successful && result.successful.length > 0) {
-                              const uploadURL = result.successful[0].uploadURL;
-                              field.onChange(uploadURL);
-                              toast({
-                                title: "Success!",
-                                description: "Image uploaded successfully",
-                              });
-                            }
+                          onComplete={(uploadURL: string) => {
+                            field.onChange(uploadURL);
+                            toast({
+                              title: "Success!",
+                              description: "Image uploaded successfully",
+                            });
                           }}
                         >
                           <div className="flex items-center gap-2">
