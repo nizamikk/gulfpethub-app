@@ -21,12 +21,48 @@ export default function Home() {
   });
 
   const categories = [
-    { icon: Store, title: "Pet Shops", count: categoryCounts["Pet Shop"] || 0, dbCategory: "Pet Shop" },
-    { icon: Stethoscope, title: "Clinics & Hospitals", count: categoryCounts["Veterinary"] || 0, dbCategory: "Veterinary" },
-    { icon: Scissors, title: "Grooming", count: categoryCounts["Grooming"] || 0, dbCategory: "Grooming" },
-    { icon: GraduationCap, title: "Training", count: categoryCounts["Training"] || 0, dbCategory: "Training" },
-    { icon: HomeIcon, title: "Boarding & Daycare", count: categoryCounts["Boarding"] || 0, dbCategory: "Boarding" },
-    { icon: Beef, title: "Cattle Care", count: categoryCounts["Cattle Care"] || 0, dbCategory: "Cattle Care" },
+    { 
+      icon: Store, 
+      title: "Pet Shops", 
+      count: categoryCounts["Pet Shop"] || 0, 
+      dbCategory: "Pet Shop",
+      description: "Complete pet supplies, food, toys, and accessories for all your pet needs."
+    },
+    { 
+      icon: Stethoscope, 
+      title: "Veterinary Clinics", 
+      count: categoryCounts["Veterinary"] || 0, 
+      dbCategory: "Veterinary",
+      description: "Professional veterinary care, surgery, and emergency services for your pets."
+    },
+    { 
+      icon: Scissors, 
+      title: "Pet Grooming", 
+      count: categoryCounts["Grooming"] || 0, 
+      dbCategory: "Grooming",
+      description: "Professional grooming services to keep your pets clean and healthy."
+    },
+    { 
+      icon: GraduationCap, 
+      title: "Pet Training", 
+      count: categoryCounts["Training"] || 0, 
+      dbCategory: "Training",
+      description: "Expert pet training and behavioral consultation services."
+    },
+    { 
+      icon: HomeIcon, 
+      title: "Pet Boarding", 
+      count: categoryCounts["Boarding"] || 0, 
+      dbCategory: "Boarding",
+      description: "Safe and comfortable boarding facilities for your pets."
+    },
+    { 
+      icon: Beef, 
+      title: "Farm Veterinary", 
+      count: categoryCounts["Cattle Care"] || 0, 
+      dbCategory: "Cattle Care",
+      description: "Specialized veterinary services for livestock and farm animals."
+    },
   ];
 
   const featuredBusinesses = [
@@ -125,16 +161,17 @@ export default function Home() {
       <section className="py-16 max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Browse by Category</h2>
-          <p className="text-muted-foreground text-lg">Find the perfect pet service for your needs</p>
+          <p className="text-muted-foreground text-lg">Find exactly what you need for your beloved pets across the Gulf</p>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category) => (
             <CategoryCard
               key={category.title}
               icon={category.icon}
               title={category.title}
               count={category.count}
+              description={category.description}
               onClick={() => setLocation(`/services?category=${encodeURIComponent(category.dbCategory)}`)}
             />
           ))}
