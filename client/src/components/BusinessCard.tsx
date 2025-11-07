@@ -88,7 +88,23 @@ export default function BusinessCard({
                   {googleMapRating && googleMapRating > 0 && (
                     <div className="flex items-center gap-1">
                       <Map className="w-4 h-4" />
-                      <span className="font-medium text-foreground">{googleMapRating} Google Maps</span>
+                      <div className="flex items-center gap-0.5">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star
+                            key={star}
+                            className={`w-3.5 h-3.5 ${
+                              star <= Math.floor(googleMapRating)
+                                ? "fill-yellow-400 text-yellow-400"
+                                : star - 0.5 <= googleMapRating
+                                ? "fill-yellow-400/50 text-yellow-400"
+                                : "fill-none text-muted-foreground"
+                            }`}
+                          />
+                        ))}
+                        <span className="ml-1 text-sm font-medium text-foreground">
+                          {googleMapRating.toFixed(1)}
+                        </span>
+                      </div>
                     </div>
                   )}
                 </div>

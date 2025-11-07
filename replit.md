@@ -26,7 +26,7 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Authentication**: Replit Auth (OIDC) with multi-provider support, session management, and role-based access control for admin features.
 - **Image Upload**: Native HTML file input for pet images with server-side upload. Client sends base64-encoded images to the backend, which uploads them to Replit Object Storage (Google Cloud Storage). Images are stored with ACL metadata marking them as public, and served via the `/objects/` proxy route which checks ACL permissions. This approach works around bucket-level Public Access Prevention while providing public image access.
 - **Submission Confirmation**: Centralized modal dialog after successful listing submission, navigating to the user's dashboard.
-- **Social Media Integration**: Business listings support various social media URLs (Facebook, Instagram, X, YouTube) and Google Maps links with ratings, displayed as icon buttons.
+- **Social Media Integration**: Business listings support various social media URLs (Facebook, Instagram, X, YouTube) and Google Maps links with star-based ratings, displayed as icon buttons.
 - **Array Data Handling**: Defensive normalization for array fields like `category` and `services` to ensure robust rendering.
 - **Chronological Ordering**: All listings (businesses and pets) are displayed in reverse chronological order by `submittedAt` timestamp, showing newest submissions first across public browse pages and admin panel.
 
