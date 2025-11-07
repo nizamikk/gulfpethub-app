@@ -131,6 +131,10 @@ const formSchema = z.object({
       "Google Maps URL must start with https://maps.google.com/ or https://www.google.com/maps"
     ),
   googleMapRating: z.string()
+    .refine(
+      (val) => !val || (!isNaN(parseFloat(val)) && parseFloat(val) >= 0 && parseFloat(val) <= 5),
+      "Rating must be a number between 0 and 5"
+    )
     .optional()
     .or(z.literal("")),
   image: z.string().optional(),
@@ -850,13 +854,15 @@ export default function SubmitListing() {
                                 <Input
                                   type="number"
                                   step="0.1"
+                                  min="0"
+                                  max="5"
                                   placeholder="4.5"
                                   data-testid="input-google-map-rating"
                                   {...field}
                                 />
                               </FormControl>
                               <FormDescription>
-                                Enter your Google Maps rating (e.g., 4.5)
+                                Enter rating from 0 to 5 (e.g., 4.5)
                               </FormDescription>
                               <FormMessage />
                             </FormItem>
