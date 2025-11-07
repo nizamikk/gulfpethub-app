@@ -42,6 +42,15 @@ const COUNTRY_CODES: Record<string, string> = {
   "Bahrain": "+973",
 };
 
+const COUNTRY_CURRENCIES: Record<string, string> = {
+  "Oman": "OMR",
+  "UAE": "AED",
+  "Saudi Arabia": "SAR",
+  "Qatar": "QAR",
+  "Kuwait": "KWD",
+  "Bahrain": "BHD",
+};
+
 const CITIES: Record<string, string[]> = {
   "Oman": ["Muscat", "Salalah", "Sohar", "Nizwa", "Sur"],
   "UAE": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
@@ -345,19 +354,31 @@ export default function SubmitPet() {
                 <FormField
                   control={form.control}
                   name="price"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Price *</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., 150 OMR or Free"
-                          data-testid="input-price"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
+                  render={({ field }) => {
+                    const currency = selectedCountry ? COUNTRY_CURRENCIES[selectedCountry] : "";
+                    
+                    return (
+                      <FormItem>
+                        <FormLabel>Price *</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            {currency && (
+                              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted-foreground">
+                                {currency}
+                              </span>
+                            )}
+                            <Input
+                              placeholder={currency ? `e.g., 150 or Free` : "e.g., 150 OMR or Free"}
+                              className={currency ? "pl-16" : ""}
+                              data-testid="input-price"
+                              {...field}
+                            />
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    );
+                  }}
                 />
 
                 {/* WhatsApp Number */}

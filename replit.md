@@ -114,6 +114,8 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 
 **Phone Number Formatting**: The `react-phone-number-input` library provides international phone number input with country flags and auto-formatting for both Business Listing and Pet Listing forms. The library automatically detects the country code based on the selected country in the location dropdown, pre-filling the WhatsApp and Phone fields with the appropriate dialing code (+968 for Oman, +971 for UAE, etc.). Users can select any country from the dropdown, and the country code is protected from deletion. Both forms display WhatsApp and Phone icons next to field labels for better visual clarity.
 
+**Currency Display**: The Pet Listing form automatically displays the appropriate currency prefix in the Price field based on the selected country (OMR for Oman, AED for UAE, SAR for Saudi Arabia, QAR for Qatar, KWD for Kuwait, BHD for Bahrain). The currency appears as a non-editable prefix on the left side of the input field, updating dynamically when the user changes their country selection.
+
 **Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
 - Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
 - Google Maps URL (Required): Must start with `https://maps.google.com/` or `https://www.google.com/maps`
