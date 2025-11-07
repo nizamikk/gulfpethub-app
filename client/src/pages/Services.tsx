@@ -87,6 +87,7 @@ export default function Services() {
               city={city}
               onCountryChange={setCountry}
               onCityChange={setCity}
+              showAllCountries={true}
             />
           </div>
         </div>

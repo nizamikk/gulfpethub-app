@@ -21,13 +21,15 @@ interface LocationSelectorProps {
   city: string;
   onCountryChange: (country: string) => void;
   onCityChange: (city: string) => void;
+  showAllCountries?: boolean;
 }
 
 export default function LocationSelector({ 
   country, 
   city, 
   onCountryChange, 
-  onCityChange 
+  onCityChange,
+  showAllCountries = false
 }: LocationSelectorProps) {
   const handleCountryChange = (value: string) => {
     onCountryChange(value);
@@ -43,6 +45,9 @@ export default function LocationSelector({
             <SelectValue placeholder="Select Country" />
           </SelectTrigger>
           <SelectContent>
+            {showAllCountries && (
+              <SelectItem value="">All Countries</SelectItem>
+            )}
             {Object.keys(GCC_LOCATIONS).map((countryName) => (
               <SelectItem key={countryName} value={countryName}>
                 {countryName}

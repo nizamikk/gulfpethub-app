@@ -11,12 +11,10 @@ export default function Hero() {
   const [, navigate] = useLocation();
 
   const handleSearch = () => {
-    if (country) {
-      const params = new URLSearchParams();
-      params.set("country", country);
-      if (city) params.set("city", city);
-      navigate(`/services?${params.toString()}`);
-    }
+    const params = new URLSearchParams();
+    if (country) params.set("country", country);
+    if (city) params.set("city", city);
+    navigate(`/services?${params.toString()}`);
   };
 
   return (
@@ -46,6 +44,7 @@ export default function Hero() {
                 city={city}
                 onCountryChange={setCountry}
                 onCityChange={setCity}
+                showAllCountries={true}
               />
               
               <Button 
@@ -53,7 +52,6 @@ export default function Hero() {
                 className="w-full" 
                 data-testid="button-search"
                 onClick={handleSearch}
-                disabled={!country}
               >
                 <Search className="w-5 h-5 mr-2" />
                 Find Pet Services

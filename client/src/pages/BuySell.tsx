@@ -64,6 +64,7 @@ export default function BuySell() {
               city={city}
               onCountryChange={setCountry}
               onCityChange={setCity}
+              showAllCountries={true}
             />
           </div>
         </div>
