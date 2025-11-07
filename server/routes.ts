@@ -203,12 +203,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const { file, filename, contentType } = req.body;
+      const userId = req.user.claims.sub;
       
       // Decode base64 file
       const buffer = Buffer.from(file, 'base64');
       
       const objectStorageService = new ObjectStorageService();
-      const objectPath = await objectStorageService.uploadObject(buffer, filename, contentType);
+      const objectPath = await objectStorageService.uploadObject(buffer, filename, contentType, userId);
       
       res.json({ objectPath });
     } catch (error) {
@@ -217,8 +218,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/objects/:objectPath(*)", isAuthenticated, async (req: any, res) => {
+  app.get("/objects/:objectPath(*)", async (req: any, res) => {
     try {
+      // Get userId if authenticated, undefined if not
       const userId = req.user?.claims?.sub;
       const objectStorageService = new ObjectStorageService();
       const objectFile = await objectStorageService.getObjectEntityFile(req.path);

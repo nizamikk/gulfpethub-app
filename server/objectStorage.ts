@@ -141,7 +141,7 @@ export class ObjectStorageService {
     });
   }
 
-  async uploadObject(fileBuffer: Buffer, filename: string, contentType: string): Promise<string> {
+  async uploadObject(fileBuffer: Buffer, filename: string, contentType: string, userId?: string): Promise<string> {
     const privateObjectDir = this.getPrivateObjectDir();
     if (!privateObjectDir) {
       throw new Error(
@@ -165,6 +165,13 @@ export class ObjectStorageService {
       },
     });
 
+    // Set the file to be publicly accessible (stores ACL in metadata)
+    await setObjectAclPolicy(file, { 
+      visibility: "public",
+      owner: userId || "anonymous"
+    });
+
+    // Return the proxy path (now accessible without authentication for public files)
     return `/objects/uploads/${objectId}.${extension}`;
   }
 

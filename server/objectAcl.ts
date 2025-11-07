@@ -63,6 +63,9 @@ export async function setObjectAclPolicy(
     throw new Error(`Object not found: ${objectFile.name}`);
   }
 
+  // Set custom metadata for app-level ACL checks
+  // Note: GCS bucket has Public Access Prevention enabled, so we use
+  // metadata-based ACL instead of native GCS ACL permissions
   await objectFile.setMetadata({
     metadata: {
       [ACL_POLICY_METADATA_KEY]: JSON.stringify(aclPolicy),
