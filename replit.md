@@ -126,6 +126,13 @@ const normalizedCategory = Array.isArray(category) ? category : (category ? [cat
 ```
 This pattern is applied in BusinessCard, Dashboard, and AdminDashboard components to ensure resilient rendering regardless of database data format.
 
+## Known Limitations
+
+**Incognito Mode Authentication**: Replit Auth's CAPTCHA verification system may not work properly in incognito/private browsing mode due to browser privacy restrictions that block third-party cookies and local storage. Users experiencing "captcha token is invalid" errors in incognito mode should:
+- Use a regular (non-incognito) browser window for signup/login, OR
+- Use OAuth providers (Google, GitHub, X, Apple) instead of email/password authentication
+- This is a client-side limitation of Replit Auth's CAPTCHA system and cannot be fixed from the application code
+
 ## Future Features (Postponed)
 
 **Contact Verification System**: A planned feature to verify user contact information in Step 2 of the listing submission process:
