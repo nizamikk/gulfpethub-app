@@ -460,21 +460,15 @@ export default function SubmitPet() {
                     const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
                     
                     const handlePhoneChange = (value: string | undefined) => {
-                      // Phone is optional - allow completely empty
-                      if (!value) {
-                        field.onChange(value);
-                        return;
-                      }
-                      
                       // If no country selected, allow any value
                       if (!countryCode) {
                         field.onChange(value);
                         return;
                       }
                       
-                      // Country is selected and user has entered something - enforce protection
-                      // Case 1: Value is too short - force country code
-                      if (value.length < countryCode.length) {
+                      // Country is selected - enforce strict protection
+                      // Case 1: Value is undefined, empty, or too short - force country code
+                      if (!value || value.length < countryCode.length) {
                         field.onChange(countryCode);
                         return;
                       }
@@ -503,7 +497,7 @@ export default function SubmitPet() {
                         <FormLabel>
                           <div className="flex items-center gap-2">
                             <Phone className="w-4 h-4" />
-                            Phone Number (Optional)
+                            Phone Number *
                           </div>
                         </FormLabel>
                         <FormControl>

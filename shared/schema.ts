@@ -91,7 +91,7 @@ export const pets = pgTable("pets", {
   image: text("image"),
   listingType: text("listing_type").notNull().default("sale"),
   contactWhatsapp: text("contact_whatsapp"),
-  contactPhone: text("contact_phone"),
+  contactPhone: text("contact_phone").notNull(),
   contactEmail: text("contact_email"),
   status: text("status").notNull().default("pending"),
   deactivatedReason: text("deactivated_reason"),
