@@ -27,8 +27,10 @@ import {
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Upload, X } from "lucide-react";
 import { Link } from "wouter";
+import { getCurrencyForCountry } from "@/lib/currencies";
+import { ObjectUploader } from "@/components/ObjectUploader";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 const CITIES: Record<string, string[]> = {
@@ -70,24 +72,37 @@ export default function EditPet() {
     },
   });
 
+  const selectedCountry = form.watch("country");
+  const selectedCity = form.watch("city");
+  const currencyPrefix = selectedCountry ? getCurrencyForCountry(selectedCountry) : "";
+
   useEffect(() => {
     if (pet) {
       form.reset({
-        name: pet.name || "",
-        breed: pet.breed || "",
-        type: pet.type || "",
-        age: pet.age || "",
-        price: pet.price || "",
-        city: pet.city || "",
-        country: pet.country || "",
-        image: pet.image || "",
-        listingType: pet.listingType || "sale",
-        contactWhatsapp: pet.contactWhatsapp || "",
-        contactPhone: pet.contactPhone || "",
-        contactEmail: pet.contactEmail || "",
+        name: pet.name ?? "",
+        breed: pet.breed ?? "",
+        type: pet.type ?? "",
+        age: pet.age ?? "",
+        price: pet.price ?? "",
+        city: pet.city ?? "",
+        country: pet.country ?? "",
+        image: pet.image ?? "",
+        listingType: pet.listingType ?? "sale",
+        contactWhatsapp: pet.contactWhatsapp ?? "",
+        contactPhone: pet.contactPhone ?? "",
+        contactEmail: pet.contactEmail ?? "",
       });
     }
   }, [pet, form]);
+
+  useEffect(() => {
+    if (selectedCountry && selectedCity) {
+      const validCities = CITIES[selectedCountry] || [];
+      if (!validCities.includes(selectedCity)) {
+        form.setValue("city", "");
+      }
+    }
+  }, [selectedCountry, selectedCity, form]);
 
   const updatePetMutation = useMutation({
     mutationFn: async (data: InsertPet) => {
@@ -131,8 +146,6 @@ export default function EditPet() {
       </div>
     );
   }
-
-  const selectedCountry = form.watch("country");
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-teal-50 to-white dark:from-gray-900 dark:to-gray-800">
@@ -303,8 +316,70 @@ export default function EditPet() {
                     <FormItem>
                       <FormLabel>Price *</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder='Enter price or "Free"' data-testid="input-price" />
+                        <div className="relative">
+                          {currencyPrefix && (
+                            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground font-medium pointer-events-none">
+                              {currencyPrefix}
+                            </div>
+                          )}
+                          <Input
+                            {...field}
+                            placeholder='Enter price or "Free"'
+                            className={currencyPrefix ? "pl-16" : ""}
+                            data-testid="input-price"
+                          />
+                        </div>
                       </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="image"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Pet Photo (Optional)</FormLabel>
+                      <div className="space-y-3">
+                        {field.value && (
+                          <div className="relative inline-block">
+                            <img
+                              src={field.value}
+                              alt="Pet preview"
+                              className="h-32 w-32 object-cover rounded-lg border-2 border-border"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => field.onChange("")}
+                              className="absolute -top-2 -right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:bg-destructive/90"
+                              data-testid="button-remove-image"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+                        <ObjectUploader
+                          maxFileSize={10485760}
+                          buttonVariant="outline"
+                          buttonClassName="w-full"
+                          onComplete={(objectPath: string) => {
+                            field.onChange(objectPath);
+                            toast({
+                              title: "Success!",
+                              description: "Image uploaded successfully",
+                            });
+                          }}
+                        >
+                          <div className="flex items-center gap-2">
+                            <Upload className="w-4 h-4" />
+                            <span>{field.value ? "Change Photo" : "Upload Photo"}</span>
+                          </div>
+                        </ObjectUploader>
+                        <p className="text-sm text-muted-foreground">
+                          Upload from camera or gallery (max 10MB)
+                        </p>
+                      </div>
                       <FormMessage />
                     </FormItem>
                   )}
