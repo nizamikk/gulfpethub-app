@@ -36,11 +36,18 @@
   },
   "petCard": {
     "forSale": "For Sale",
-    "forAdoption": "For Adoption",
+    "forAdoption": "Adoption",
     "free": "Free",
+    "view": "View",
     "contact": "Contact Seller"
   },
   "businessCard": {
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "email": "Email",
+    "map": "Map",
+    "additionalServices": "+{{count}} more",
+    "reviewsCount": "({{count}})",
     "viewDetails": "View Details",
     "contactVia": "Contact via",
     "openGoogleMaps": "Open in Google Maps"

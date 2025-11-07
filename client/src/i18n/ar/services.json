@@ -38,9 +38,16 @@
     "forSale": "للبيع",
     "forAdoption": "للتبني",
     "free": "مجاني",
+    "view": "عرض",
     "contact": "اتصل بالبائع"
   },
   "businessCard": {
+    "whatsapp": "واتساب",
+    "call": "اتصال",
+    "email": "بريد إلكتروني",
+    "map": "خريطة",
+    "additionalServices": "+{{count}} المزيد",
+    "reviewsCount": "({{count}})",
     "viewDetails": "عرض التفاصيل",
     "contactVia": "اتصل عبر",
     "openGoogleMaps": "فتح في خرائط جوجل"

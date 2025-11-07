@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Mail, Phone, Star, Map, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
+import { useTranslation } from "react-i18next";
 
 interface BusinessCardProps {
   name: string;
@@ -45,6 +46,8 @@ export default function BusinessCard({
   reviewCount = 0,
   image,
 }: BusinessCardProps) {
+  const { t } = useTranslation("services");
+  
   // Normalize category to always be an array
   const normalizedCategory = Array.isArray(category) ? category : (category ? [category as any] : []);
   const normalizedServices = Array.isArray(services) ? services : (services ? [services as any] : []);
@@ -82,7 +85,7 @@ export default function BusinessCard({
                     <div className="flex items-center gap-1">
                       <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       <span className="font-medium text-foreground">{rating}</span>
-                      {reviewCount && reviewCount > 0 && <span>({reviewCount})</span>}
+                      {reviewCount && reviewCount > 0 && <span>{t("businessCard.reviewsCount", { count: reviewCount })}</span>}
                     </div>
                   )}
                   {googleMapRating && googleMapRating > 0 && (
@@ -117,7 +120,7 @@ export default function BusinessCard({
                   ))}
                   {normalizedServices.length > 4 && (
                     <Badge variant="outline" className="text-xs">
-                      +{normalizedServices.length - 4} more
+                      {t("businessCard.additionalServices", { count: normalizedServices.length - 4 })}
                     </Badge>
                   )}
                 </div>
@@ -133,7 +136,7 @@ export default function BusinessCard({
                   data-testid="button-whatsapp"
                 >
                   <SiWhatsapp className="w-4 h-4 mr-2" />
-                  WhatsApp
+                  {t("businessCard.whatsapp")}
                 </Button>
               )}
               {phone && (
@@ -144,7 +147,7 @@ export default function BusinessCard({
                   data-testid="button-phone"
                 >
                   <Phone className="w-4 h-4 mr-2" />
-                  Call
+                  {t("businessCard.call")}
                 </Button>
               )}
               {email && (
@@ -155,7 +158,7 @@ export default function BusinessCard({
                   data-testid="button-email"
                 >
                   <Mail className="w-4 h-4 mr-2" />
-                  Email
+                  {t("businessCard.email")}
                 </Button>
               )}
               {googleMapUrl && (
@@ -166,7 +169,7 @@ export default function BusinessCard({
                   data-testid="button-map"
                 >
                   <Map className="w-4 h-4 mr-2" />
-                  Map
+                  {t("businessCard.map")}
                 </Button>
               )}
               {facebook && (
