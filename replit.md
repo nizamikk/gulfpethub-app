@@ -116,6 +116,17 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 
 **Currency Display**: The Pet Listing form automatically displays the appropriate currency prefix in the Price field based on the selected country (OMR for Oman, AED for UAE, SAR for Saudi Arabia, QAR for Qatar, KWD for Kuwait, BHD for Bahrain). The currency appears as a non-editable prefix on the left side of the input field, updating dynamically when the user changes their country selection.
 
+**Image Upload**: The Pet Listing form supports image uploads via Replit Object Storage using the Uppy file uploader. Users can upload pet photos directly from their camera or photo gallery (max 10MB). The upload component provides:
+- A modal file picker with drag-and-drop support
+- Real-time upload progress tracking
+- Image preview with remove button
+- Automatic image hosting on Google Cloud Storage
+- Protected uploads requiring authentication
+- Public visibility for uploaded pet images (accessible to all users)
+- Owner-based access control for upload management
+
+Technical implementation uses three server files (`server/objectStorage.ts`, `server/objectAcl.ts`, `client/src/components/ObjectUploader.tsx`) with API routes for presigned URL generation (`POST /api/objects/upload`), image serving (`GET /objects/:objectPath`), and ACL policy management (`PUT /api/pets/:id/image`).
+
 **Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
 - Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
 - Google Maps URL (Required): Must start with `https://maps.google.com/` or `https://www.google.com/maps`

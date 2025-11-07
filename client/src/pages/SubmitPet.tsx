@@ -29,7 +29,9 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SiWhatsapp } from "react-icons/si";
-import { Phone } from "lucide-react";
+import { Phone, Upload, X } from "lucide-react";
+import { ObjectUploader } from "@/components/ObjectUploader";
+import type { UploadResult } from "@uppy/core";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
@@ -547,15 +549,58 @@ export default function SubmitPet() {
                   name="image"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Image URL (Optional)</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="https://example.com/pet-image.jpg"
-                          data-testid="input-image"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
+                      <FormLabel>Pet Photo (Optional)</FormLabel>
+                      <div className="space-y-3">
+                        {field.value && (
+                          <div className="relative inline-block">
+                            <img
+                              src={field.value}
+                              alt="Pet preview"
+                              className="h-32 w-32 object-cover rounded-lg border-2 border-border"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => field.onChange("")}
+                              className="absolute -top-2 -right-2 p-1 bg-destructive text-destructive-foreground rounded-full hover:bg-destructive/90"
+                              data-testid="button-remove-image"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+                        <ObjectUploader
+                          maxNumberOfFiles={1}
+                          maxFileSize={10485760}
+                          allowedFileTypes={["image/*"]}
+                          buttonVariant="outline"
+                          buttonClassName="w-full"
+                          onGetUploadParameters={async () => {
+                            const response = await apiRequest("POST", "/api/objects/upload", {});
+                            return {
+                              method: "PUT" as const,
+                              url: response.uploadURL,
+                            };
+                          }}
+                          onComplete={async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
+                            if (result.successful && result.successful.length > 0) {
+                              const uploadURL = result.successful[0].uploadURL;
+                              field.onChange(uploadURL);
+                              toast({
+                                title: "Success!",
+                                description: "Image uploaded successfully",
+                              });
+                            }
+                          }}
+                        >
+                          <div className="flex items-center gap-2">
+                            <Upload className="w-4 h-4" />
+                            <span>{field.value ? "Change Photo" : "Upload Photo"}</span>
+                          </div>
+                        </ObjectUploader>
+                        <p className="text-sm text-muted-foreground">
+                          Upload from camera or gallery (max 10MB)
+                        </p>
+                      </div>
                       <FormMessage />
                     </FormItem>
                   )}
