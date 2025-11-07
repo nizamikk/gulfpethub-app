@@ -11,6 +11,9 @@ import BuySell from "@/pages/BuySell";
 import PetDetail from "@/pages/PetDetail";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import HowItWorks from "@/pages/HowItWorks";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import SubmitListing from "@/pages/SubmitListing";
 import SubmitPet from "@/pages/SubmitPet";
 import EditPet from "@/pages/EditPet";
@@ -27,6 +30,9 @@ function Router() {
       <Route path="/pet/:id" component={PetDetail} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/how-it-works" component={HowItWorks} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/submit-listing" component={SubmitListing} />
       <Route path="/submit-pet" component={SubmitPet} />
       <Route path="/edit-pet/:id" component={EditPet} />
