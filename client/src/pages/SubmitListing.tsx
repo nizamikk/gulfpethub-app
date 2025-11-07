@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 import {
   Form,
   FormControl,
@@ -152,8 +154,6 @@ export default function SubmitListing() {
   const [selectedCountry, setSelectedCountry] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState<string>("Oman");
-  const [phoneCountryCode, setPhoneCountryCode] = useState<string>("Oman");
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -390,8 +390,6 @@ export default function SubmitListing() {
                               onValueChange={(value) => {
                                 field.onChange(value);
                                 setSelectedCountry(value);
-                                setWhatsappCountryCode(value);
-                                setPhoneCountryCode(value);
                                 form.setValue("city", "");
                               }}
                               defaultValue={field.value}
@@ -555,102 +553,146 @@ export default function SubmitListing() {
                       <FormField
                         control={form.control}
                         name="whatsapp"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              <div className="flex items-center gap-2">
-                                <SiWhatsapp className="w-4 h-4" />
-                                WhatsApp Number (Recommended)
-                              </div>
-                            </FormLabel>
-                            <FormControl>
-                              <div className="flex gap-2">
-                                <Select
-                                  value={whatsappCountryCode}
-                                  onValueChange={setWhatsappCountryCode}
-                                >
-                                  <SelectTrigger className="w-[180px]" data-testid="select-whatsapp-country">
-                                    <SelectValue>
-                                      <span className="flex items-center gap-2">
-                                        <span className="text-xl">{COUNTRY_FLAGS[whatsappCountryCode]}</span>
-                                        <span>{COUNTRY_CODES[whatsappCountryCode]}</span>
-                                      </span>
-                                    </SelectValue>
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    {COUNTRIES.map((country) => (
-                                      <SelectItem key={country} value={country} data-testid={`option-whatsapp-${country.toLowerCase().replace(/\s+/g, '-')}`}>
-                                        <span className="flex items-center gap-2">
-                                          <span className="text-xl">{COUNTRY_FLAGS[country]}</span>
-                                          <span>{country} {COUNTRY_CODES[country]}</span>
-                                        </span>
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                                <Input
-                                  placeholder="e.g., 91234567"
+                        render={({ field }) => {
+                          const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
+                          
+                          const handleWhatsAppChange = (value: string | undefined) => {
+                            // If no country selected, allow any value
+                            if (!countryCode) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // Country is selected - enforce strict protection
+                            // Case 1: Value is undefined, empty, or too short - force country code
+                            if (!value || value.length < countryCode.length) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 2: Value doesn't start with country code - force country code
+                            if (!value.startsWith(countryCode)) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 3: User is trying to delete part of country code - keep only digits after code
+                            if (value.length < (field.value?.length || 0)) {
+                              // User is deleting - ensure country code stays intact
+                              if (value.length <= countryCode.length) {
+                                field.onChange(countryCode);
+                                return;
+                              }
+                            }
+                            
+                            // All validations passed - allow the change
+                            field.onChange(value);
+                          };
+                          
+                          return (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <SiWhatsapp className="w-4 h-4" />
+                                  WhatsApp Number (Recommended)
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <PhoneInput
+                                  international
+                                  defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                                selectedCountry === "Saudi Arabia" ? "SA" :
+                                                selectedCountry === "Qatar" ? "QA" :
+                                                selectedCountry === "Kuwait" ? "KW" :
+                                                selectedCountry === "Bahrain" ? "BH" :
+                                                selectedCountry === "Oman" ? "OM" : undefined}
+                                  value={field.value}
+                                  onChange={handleWhatsAppChange}
+                                  className="phone-input"
                                   data-testid="input-whatsapp"
-                                  {...field}
-                                  value={field.value || ""}
-                                  className="flex-1"
+                                  placeholder="Enter your phone number"
                                 />
-                              </div>
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          );
+                        }}
                       />
 
                       {/* Phone Number */}
                       <FormField
                         control={form.control}
                         name="phone"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              <div className="flex items-center gap-2">
-                                <Phone className="w-4 h-4" />
-                                Phone Number (Optional)
-                              </div>
-                            </FormLabel>
-                            <FormControl>
-                              <div className="flex gap-2">
-                                <Select
-                                  value={phoneCountryCode}
-                                  onValueChange={setPhoneCountryCode}
-                                >
-                                  <SelectTrigger className="w-[180px]" data-testid="select-phone-country">
-                                    <SelectValue>
-                                      <span className="flex items-center gap-2">
-                                        <span className="text-xl">{COUNTRY_FLAGS[phoneCountryCode]}</span>
-                                        <span>{COUNTRY_CODES[phoneCountryCode]}</span>
-                                      </span>
-                                    </SelectValue>
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    {COUNTRIES.map((country) => (
-                                      <SelectItem key={country} value={country} data-testid={`option-phone-${country.toLowerCase().replace(/\s+/g, '-')}`}>
-                                        <span className="flex items-center gap-2">
-                                          <span className="text-xl">{COUNTRY_FLAGS[country]}</span>
-                                          <span>{country} {COUNTRY_CODES[country]}</span>
-                                        </span>
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                                <Input
-                                  placeholder="e.g., 9123 4567"
+                        render={({ field }) => {
+                          const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
+                          
+                          const handlePhoneChange = (value: string | undefined) => {
+                            // Phone is optional - allow completely empty
+                            if (!value) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // If no country selected, allow any value
+                            if (!countryCode) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // Country is selected and user has entered something - enforce protection
+                            // Case 1: Value is too short - force country code
+                            if (value.length < countryCode.length) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 2: Value doesn't start with country code - force country code
+                            if (!value.startsWith(countryCode)) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 3: User is trying to delete part of country code - prevent it
+                            if (value.length < (field.value?.length || 0)) {
+                              // User is deleting - ensure country code stays intact
+                              if (value.length <= countryCode.length) {
+                                field.onChange(countryCode);
+                                return;
+                              }
+                            }
+                            
+                            // All validations passed - allow the change
+                            field.onChange(value);
+                          };
+                          
+                          return (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <Phone className="w-4 h-4" />
+                                  Phone Number (Optional)
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <PhoneInput
+                                  international
+                                  defaultCountry={selectedCountry === "UAE" ? "AE" : 
+                                                selectedCountry === "Saudi Arabia" ? "SA" :
+                                                selectedCountry === "Qatar" ? "QA" :
+                                                selectedCountry === "Kuwait" ? "KW" :
+                                                selectedCountry === "Bahrain" ? "BH" :
+                                                selectedCountry === "Oman" ? "OM" : undefined}
+                                  value={field.value}
+                                  onChange={handlePhoneChange}
+                                  className="phone-input"
                                   data-testid="input-phone"
-                                  {...field}
-                                  value={field.value || ""}
-                                  className="flex-1"
+                                  placeholder="Enter your phone number"
                                 />
-                              </div>
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          );
+                        }}
                       />
 
                       {/* Email */}

@@ -29,24 +29,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
-const COUNTRY_CODES: Record<string, string> = {
-  "Oman": "+968",
-  "UAE": "+971",
-  "Saudi Arabia": "+966",
-  "Qatar": "+974",
-  "Kuwait": "+965",
-  "Bahrain": "+973",
-};
-
-const COUNTRY_FLAGS: Record<string, string> = {
-  "Oman": "🇴🇲",
-  "UAE": "🇦🇪",
-  "Saudi Arabia": "🇸🇦",
-  "Qatar": "🇶🇦",
-  "Kuwait": "🇰🇼",
-  "Bahrain": "🇧🇭",
-};
-
 const CITIES: Record<string, string[]> = {
   "Oman": ["Muscat", "Salalah", "Sohar", "Nizwa", "Sur"],
   "UAE": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
@@ -62,8 +44,6 @@ export default function SubmitPet() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
   const [selectedCountry, setSelectedCountry] = useState<string>("");
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState<string>("Oman");
-  const [phoneCountryCode, setPhoneCountryCode] = useState<string>("Oman");
 
   // All hooks must be called unconditionally before any returns
   const form = useForm<InsertPet>({
@@ -213,8 +193,6 @@ export default function SubmitPet() {
                           onValueChange={(value) => {
                             field.onChange(value);
                             setSelectedCountry(value);
-                            setWhatsappCountryCode(value);
-                            setPhoneCountryCode(value);
                             form.setValue("city", "");
                           }}
                           defaultValue={field.value}
@@ -376,38 +354,12 @@ export default function SubmitPet() {
                     <FormItem>
                       <FormLabel>WhatsApp Number (Recommended)</FormLabel>
                       <FormControl>
-                        <div className="flex gap-2">
-                          <Select
-                            value={whatsappCountryCode}
-                            onValueChange={setWhatsappCountryCode}
-                          >
-                            <SelectTrigger className="w-[180px]" data-testid="select-whatsapp-country">
-                              <SelectValue>
-                                <span className="flex items-center gap-2">
-                                  <span className="text-xl">{COUNTRY_FLAGS[whatsappCountryCode]}</span>
-                                  <span>{COUNTRY_CODES[whatsappCountryCode]}</span>
-                                </span>
-                              </SelectValue>
-                            </SelectTrigger>
-                            <SelectContent>
-                              {COUNTRIES.map((country) => (
-                                <SelectItem key={country} value={country} data-testid={`option-whatsapp-${country.toLowerCase().replace(/\s+/g, '-')}`}>
-                                  <span className="flex items-center gap-2">
-                                    <span className="text-xl">{COUNTRY_FLAGS[country]}</span>
-                                    <span>{country} {COUNTRY_CODES[country]}</span>
-                                  </span>
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <Input
-                            placeholder="e.g., 91234567"
-                            data-testid="input-whatsapp"
-                            {...field}
-                            value={field.value || ""}
-                            className="flex-1"
-                          />
-                        </div>
+                        <Input
+                          placeholder="e.g., 96891234567"
+                          data-testid="input-whatsapp"
+                          {...field}
+                          value={field.value || ""}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -421,38 +373,12 @@ export default function SubmitPet() {
                     <FormItem>
                       <FormLabel>Phone Number</FormLabel>
                       <FormControl>
-                        <div className="flex gap-2">
-                          <Select
-                            value={phoneCountryCode}
-                            onValueChange={setPhoneCountryCode}
-                          >
-                            <SelectTrigger className="w-[180px]" data-testid="select-phone-country">
-                              <SelectValue>
-                                <span className="flex items-center gap-2">
-                                  <span className="text-xl">{COUNTRY_FLAGS[phoneCountryCode]}</span>
-                                  <span>{COUNTRY_CODES[phoneCountryCode]}</span>
-                                </span>
-                              </SelectValue>
-                            </SelectTrigger>
-                            <SelectContent>
-                              {COUNTRIES.map((country) => (
-                                <SelectItem key={country} value={country} data-testid={`option-phone-${country.toLowerCase().replace(/\s+/g, '-')}`}>
-                                  <span className="flex items-center gap-2">
-                                    <span className="text-xl">{COUNTRY_FLAGS[country]}</span>
-                                    <span>{country} {COUNTRY_CODES[country]}</span>
-                                  </span>
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <Input
-                            placeholder="e.g., 9123 4567"
-                            data-testid="input-phone"
-                            {...field}
-                            value={field.value || ""}
-                            className="flex-1"
-                          />
-                        </div>
+                        <Input
+                          placeholder="e.g., +968 9123 4567"
+                          data-testid="input-phone"
+                          {...field}
+                          value={field.value || ""}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
