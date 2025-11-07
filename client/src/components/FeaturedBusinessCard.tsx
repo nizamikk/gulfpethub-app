@@ -104,39 +104,41 @@ export default function FeaturedBusinessCard({
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-center gap-2">
             {phone && (
-              <button
-                className="p-2 rounded-full hover-elevate active-elevate-2"
+              <Button
+                size="icon"
+                variant="ghost"
                 onClick={(e) => {
                   e.stopPropagation();
                   window.open(`tel:${phone}`, '_blank');
                 }}
-                data-testid="button-phone-featured"
+                data-testid={`button-phone-${name.toLowerCase().replace(/\s+/g, '-')}`}
               >
-                <Phone className="w-4 h-4 text-muted-foreground" />
-              </button>
+                <Phone className="w-4 h-4" />
+              </Button>
             )}
             {whatsapp && (
-              <button
-                className="p-2 rounded-full hover-elevate active-elevate-2"
+              <Button
+                size="icon"
+                variant="ghost"
                 onClick={(e) => {
                   e.stopPropagation();
                   window.open(`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`, '_blank');
                 }}
-                data-testid="button-whatsapp-featured"
+                data-testid={`button-whatsapp-${name.toLowerCase().replace(/\s+/g, '-')}`}
               >
-                <SiWhatsapp className="w-4 h-4 text-muted-foreground" />
-              </button>
+                <SiWhatsapp className="w-4 h-4" />
+              </Button>
             )}
           </div>
           
           <Button
             size="sm"
-            className="bg-teal-600 hover:bg-teal-700 text-white"
+            className="bg-teal-600 text-white border-teal-600"
             onClick={(e) => {
               e.stopPropagation();
               onViewDetails();
             }}
-            data-testid="button-view-details"
+            data-testid={`button-view-details-${name.toLowerCase().replace(/\s+/g, '-')}`}
           >
             View Details
           </Button>
