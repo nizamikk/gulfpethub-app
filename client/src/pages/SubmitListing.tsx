@@ -46,6 +46,15 @@ import {
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { z } from "zod";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { useLocation } from "wouter";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
@@ -154,6 +163,8 @@ export default function SubmitListing() {
   const [selectedCountry, setSelectedCountry] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  const [, setLocation] = useLocation();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -183,15 +194,12 @@ export default function SubmitListing() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
-      toast({
-        title: "Success!",
-        description: "Your business information has been submitted successfully and will appear after admin approval.",
-      });
       form.reset();
       setSelectedCategories([]);
       setSelectedServices([]);
       setSelectedCountry("");
       setCurrentStep(1);
+      setShowConfirmation(true);
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
@@ -1043,6 +1051,32 @@ export default function SubmitListing() {
           </CardContent>
         </Card>
       </div>
+
+      <AlertDialog open={showConfirmation} onOpenChange={setShowConfirmation}>
+        <AlertDialogContent className="max-w-md">
+          <AlertDialogHeader className="text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
+              <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+            </div>
+            <AlertDialogTitle className="text-2xl">Listing Submitted!</AlertDialogTitle>
+            <AlertDialogDescription className="text-base">
+              Your business listing has been successfully submitted for review. You will be notified once it's approved and published on Gulf Pet Hub.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button
+              onClick={() => {
+                setShowConfirmation(false);
+                setLocation("/dashboard");
+              }}
+              className="w-full"
+              data-testid="button-confirmation-ok"
+            >
+              OK
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

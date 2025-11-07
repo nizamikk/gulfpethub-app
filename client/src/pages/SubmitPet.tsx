@@ -29,8 +29,17 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SiWhatsapp } from "react-icons/si";
-import { Phone, Upload, X } from "lucide-react";
+import { Phone, Upload, X, CheckCircle } from "lucide-react";
 import { ObjectUploader } from "@/components/ObjectUploader";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { useLocation } from "wouter";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
@@ -67,6 +76,8 @@ export default function SubmitPet() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
   const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  const [, setLocation] = useLocation();
 
   // All hooks must be called unconditionally before any returns
   const form = useForm<InsertPet>({
@@ -93,12 +104,9 @@ export default function SubmitPet() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/pets"] });
-      toast({
-        title: "Success!",
-        description: "Your pet listing has been submitted for review.",
-      });
       form.reset();
       setSelectedCountry("");
+      setShowConfirmation(true);
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
@@ -613,6 +621,32 @@ export default function SubmitPet() {
           </CardContent>
         </Card>
       </div>
+
+      <AlertDialog open={showConfirmation} onOpenChange={setShowConfirmation}>
+        <AlertDialogContent className="max-w-md">
+          <AlertDialogHeader className="text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
+              <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+            </div>
+            <AlertDialogTitle className="text-2xl">Listing Submitted!</AlertDialogTitle>
+            <AlertDialogDescription className="text-base">
+              Your pet listing has been successfully submitted for review. You will be notified once it's approved and published on Gulf Pet Hub.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button
+              onClick={() => {
+                setShowConfirmation(false);
+                setLocation("/dashboard");
+              }}
+              className="w-full"
+              data-testid="button-confirmation-ok"
+            >
+              OK
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
