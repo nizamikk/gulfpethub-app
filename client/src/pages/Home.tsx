@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import petShopImage from "@assets/generated_images/Pet_shop_business_listing_c2d10789.png";
 import clinicImage from "@assets/generated_images/Veterinary_clinic_business_listing_41e51666.png";
 import groomingImage from "@assets/generated_images/Pet_grooming_business_listing_03e82a28.png";
@@ -18,7 +17,6 @@ import labradorImage from "@assets/generated_images/Pet_listing_Labrador_puppy_e
 
 export default function Home() {
   const [, setLocation] = useLocation();
-  const { t } = useTranslation("home");
   const { data: categoryCounts = {} } = useQuery<Record<string, number>>({
     queryKey: ["/api/category-counts"],
   });
@@ -26,45 +24,45 @@ export default function Home() {
   const categories = [
     { 
       icon: Store, 
-      title: t("categories.petShop.title"), 
+      title: "Pet Shops", 
       count: categoryCounts["Pet Shop"] || 0, 
       dbCategory: "Pet Shop",
-      description: t("categories.petShop.description")
+      description: "Complete pet supplies, food, toys, and accessories for all your pet needs."
     },
     { 
       icon: Stethoscope, 
-      title: t("categories.veterinary.title"), 
+      title: "Veterinary", 
       count: categoryCounts["Veterinary"] || 0, 
       dbCategory: "Veterinary",
-      description: t("categories.veterinary.description")
+      description: "Professional veterinary care, surgery, and emergency services for your pets."
     },
     { 
       icon: Scissors, 
-      title: t("categories.grooming.title"), 
+      title: "Pet Grooming", 
       count: categoryCounts["Grooming"] || 0, 
       dbCategory: "Grooming",
-      description: t("categories.grooming.description")
+      description: "Professional grooming services to keep your pets clean and healthy."
     },
     { 
       icon: GraduationCap, 
-      title: t("categories.training.title"), 
+      title: "Pet Training", 
       count: categoryCounts["Training"] || 0, 
       dbCategory: "Training",
-      description: t("categories.training.description")
+      description: "Expert pet training and behavioral consultation services."
     },
     { 
       icon: HomeIcon, 
-      title: t("categories.boarding.title"), 
+      title: "Pet Boarding", 
       count: categoryCounts["Boarding"] || 0, 
       dbCategory: "Boarding",
-      description: t("categories.boarding.description")
+      description: "Safe and comfortable boarding facilities for your pets."
     },
     { 
       icon: Beef, 
-      title: t("categories.cattleCare.title"), 
+      title: "Farm Veterinary", 
       count: categoryCounts["Cattle Care"] || 0, 
       dbCategory: "Cattle Care",
-      description: t("categories.cattleCare.description")
+      description: "Specialized veterinary services for livestock and farm animals."
     },
   ];
 
@@ -163,8 +161,8 @@ export default function Home() {
 
       <section className="py-16 max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("categories.title")}</h2>
-          <p className="text-muted-foreground text-lg">{t("categories.subtitle")}</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Browse by Category</h2>
+          <p className="text-muted-foreground text-lg">Find exactly what you need for your beloved pets across the Gulf</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -183,7 +181,7 @@ export default function Home() {
         <div className="text-center">
           <Link href="/services">
             <Button size="lg" className="bg-teal-600 text-white border-teal-600" data-testid="button-view-all-services">
-              {t("categories.viewAllServices")}
+              View All Services
             </Button>
           </Link>
         </div>
@@ -192,9 +190,9 @@ export default function Home() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12 bg-gradient-to-r from-teal-600 to-blue-600 py-12 rounded-2xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">{t("buySell.title")}</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Buy & Sell Pets in the Gulf</h2>
             <p className="text-white/90 text-lg">
-              {t("buySell.subtitle")}
+              Find your perfect companion or give your pet a loving new home
             </p>
           </div>
 
@@ -207,11 +205,11 @@ export default function Home() {
           <div className="text-center">
             <Link href="/buy-sell">
               <Button size="lg" className="bg-teal-600 text-white border-teal-600 mb-4" data-testid="button-view-all-pets">
-                {t("buySell.viewAllPets")}
+                View All Pets
               </Button>
             </Link>
             <p className="text-muted-foreground text-sm">
-              {t("buySell.petsAvailable")}
+              Over 50+ pets available for sale and adoption across the Gulf region
             </p>
           </div>
         </div>
@@ -237,7 +235,7 @@ export default function Home() {
       </section>
 
       <section className="py-16 max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("services.dashboard.addBusiness")}</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-6">List Your Business</h2>
         <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
           Reach thousands of pet owners across the GCC. Join Gulf Pet Hub today!
         </p>

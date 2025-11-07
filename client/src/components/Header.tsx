@@ -4,8 +4,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PawPrint, Menu, X, User, LogOut } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,14 +17,13 @@ export default function Header() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAuthenticated, isLoading } = useAuth();
-  const { t } = useTranslation(["common", "services"]);
 
   const navItems = [
-    { path: "/", label: t("nav.home") },
-    { path: "/services", label: t("nav.services") },
-    { path: "/buy-sell", label: t("nav.buySell") },
-    { path: "/about", label: t("nav.about") },
-    { path: "/contact", label: t("nav.contact") },
+    { path: "/", label: "Home" },
+    { path: "/services", label: "Services" },
+    { path: "/buy-sell", label: "Buy & Sell Pets" },
+    { path: "/about", label: "About" },
+    { path: "/contact", label: "Contact" },
   ];
 
   return (
@@ -56,12 +53,11 @@ export default function Header() {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            <LanguageSwitcher />
             {!isLoading && isAuthenticated ? (
               <>
                 <Link href="/submit-listing">
                   <Button variant="outline" size="sm" data-testid="button-submit-listing">
-                    {t("services.dashboard.addBusiness")}
+                    List Your Business
                   </Button>
                 </Link>
                 <DropdownMenu>
@@ -86,14 +82,14 @@ export default function Header() {
                       <Link href="/admin">
                         <DropdownMenuItem data-testid="menu-item-admin">
                           <User className="mr-2 h-4 w-4" />
-                          {t("nav.admin")}
+                          Admin Dashboard
                         </DropdownMenuItem>
                       </Link>
                     )}
                     <Link href="/dashboard">
                       <DropdownMenuItem data-testid="menu-item-dashboard">
                         <User className="mr-2 h-4 w-4" />
-                        {t("nav.dashboard")}
+                        My Listings
                       </DropdownMenuItem>
                     </Link>
                     <DropdownMenuItem 
@@ -101,14 +97,14 @@ export default function Header() {
                       data-testid="menu-item-logout"
                     >
                       <LogOut className="mr-2 h-4 w-4" />
-                      {t("nav.logout")}
+                      Logout
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </>
             ) : !isLoading ? (
               <Button onClick={() => window.location.href = "/api/login"} data-testid="button-login">
-                {t("nav.login")}
+                Login
               </Button>
             ) : null}
           </div>
@@ -142,28 +138,23 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <div className="px-4 pt-2 pb-1">
-                <div className="flex items-center justify-start">
-                  <LanguageSwitcher />
-                </div>
-              </div>
               {!isLoading && isAuthenticated ? (
                 <>
                   <Link href="/submit-listing">
                     <Button className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-submit-listing">
-                      {t("services.dashboard.addBusiness")}
+                      List Your Business
                     </Button>
                   </Link>
                   {user?.role === "admin" && (
                     <Link href="/admin">
                       <Button variant="outline" className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-admin">
-                        {t("nav.admin")}
+                        Admin Dashboard
                       </Button>
                     </Link>
                   )}
                   <Link href="/dashboard">
                     <Button variant="outline" className="w-full mt-2" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-dashboard">
-                      {t("nav.dashboard")}
+                      My Listings
                     </Button>
                   </Link>
                   <Button 
@@ -172,7 +163,7 @@ export default function Header() {
                     onClick={() => window.location.href = "/api/logout"} 
                     data-testid="button-mobile-logout"
                   >
-                    {t("nav.logout")}
+                    Logout
                   </Button>
                 </>
               ) : !isLoading ? (
@@ -181,7 +172,7 @@ export default function Header() {
                   onClick={() => window.location.href = "/api/login"} 
                   data-testid="button-mobile-login"
                 >
-                  {t("nav.login")}
+                  Login
                 </Button>
               ) : null}
             </div>

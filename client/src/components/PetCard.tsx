@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin } from "lucide-react";
 import { formatPrice } from "@/lib/currencies";
 import { Link } from "wouter";
-import { useTranslation } from "react-i18next";
 
 interface PetCardProps {
   id: string;
@@ -29,7 +28,6 @@ export default function PetCard({
   listingType,
   linkTo,
 }: PetCardProps) {
-  const { t } = useTranslation("services");
   const isAdoption = listingType === "adoption";
   const imageSrc = image || "/api/placeholder-pet.jpg";
   const displayPrice = formatPrice(price, country);
@@ -50,7 +48,7 @@ export default function PetCard({
               : "bg-emerald-600 hover:bg-emerald-600 text-white"
           }`}
         >
-          {isAdoption ? t("petCard.forAdoption") : t("petCard.forSale")}
+          {isAdoption ? "Adoption" : "For Sale"}
         </Badge>
       </div>
       
@@ -71,7 +69,7 @@ export default function PetCard({
               className="bg-teal-600 hover:bg-teal-700 text-white"
               data-testid="button-view-pet"
             >
-              {t("petCard.view")}
+              View
             </Button>
           </Link>
         </div>

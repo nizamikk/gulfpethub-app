@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LocationSelector from "@/components/LocationSelector";
-import { useTranslation } from "react-i18next";
 import heroImage from "@assets/generated_images/Hero_section_background_image_b88539b0.png";
 import { useLocation } from "wouter";
 
@@ -10,7 +9,6 @@ export default function Hero() {
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
   const [, navigate] = useLocation();
-  const { t } = useTranslation("home");
 
   const handleSearch = () => {
     if (country) {
@@ -35,10 +33,10 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 md:py-24">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">
-            {t("hero.title")}
+            Find Trusted Pet Services Across the Gulf
           </h1>
           <p className="text-lg md:text-xl mb-8 text-white/90">
-            {t("hero.subtitle")}
+            Connect with pet shops, clinics, groomers, trainers, and more in Oman, UAE, KSA, Qatar, Kuwait, and Bahrain
           </p>
 
           <div className="bg-background/95 backdrop-blur-sm p-6 rounded-xl shadow-xl max-w-2xl mx-auto">
@@ -58,20 +56,13 @@ export default function Hero() {
                 disabled={!country}
               >
                 <Search className="w-5 h-5 mr-2" />
-                {t("hero.searchButton")}
+                Find Pet Services
               </Button>
             </div>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
-            {[
-              t("categories.petShop.title"),
-              t("categories.veterinary.title"),
-              t("categories.grooming.title"),
-              t("categories.training.title"),
-              t("categories.boarding.title"),
-              t("categories.cattleCare.title")
-            ].map((category) => (
+            {['Pet Shops', 'Veterinary', 'Grooming', 'Training', 'Boarding', 'Cattle Care'].map((category) => (
               <Button
                 key={category}
                 variant="outline"

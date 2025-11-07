@@ -9,7 +9,7 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend
-The frontend uses React 18 with Wouter for routing, built with Vite. UI components are built with shadcn/ui (Radix UI primitives) and styled with Tailwind CSS, supporting light/dark modes and full RTL (Right-to-Left) layout for Arabic. TanStack Query manages server state, while React Hook Form with Zod handles form validation, sharing schemas with the backend. The design is card-based, mobile-optimized, and emphasizes WhatsApp integration. Internationalization is handled by react-i18next with support for English and Arabic languages.
+The frontend uses React 18 with Wouter for routing, built with Vite. UI components are built with shadcn/ui (Radix UI primitives) and styled with Tailwind CSS, supporting light/dark modes. TanStack Query manages server state, while React Hook Form with Zod handles form validation, sharing schemas with the backend. The design is card-based, mobile-optimized, and emphasizes WhatsApp integration.
 
 ### Backend
 The backend is an Express.js server on Node.js with TypeScript, providing a RESTful JSON API. It uses Zod for request validation, sharing schemas with the client. PostgreSQL with Drizzle ORM is used for data storage, persisting user accounts, listings, and messages, with robust ownership and authorization checks.
@@ -29,7 +29,6 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Social Media Integration**: Business listings support various social media URLs (Facebook, Instagram, X, YouTube) and Google Maps links with star-based ratings, displayed as icon buttons.
 - **Array Data Handling**: Defensive normalization for array fields like `category` and `services` to ensure robust rendering.
 - **Chronological Ordering**: All listings (businesses and pets) are displayed in reverse chronological order by `submittedAt` timestamp, showing newest submissions first across public browse pages and admin panel.
-- **Multi-Language Support**: Full English and Arabic translation support with automatic RTL layout switching. Language preference is persisted in localStorage and detected from browser settings. Translation files are organized by namespace (common, home, services, forms) with dedicated English (`client/src/i18n/en/`) and Arabic (`client/src/i18n/ar/`) directories. The Tailwind RTL plugin ensures proper layout mirroring for Arabic text direction.
 
 ### Core Features
 - **Dashboard**: Users can view, manage, edit, and deactivate their business and pet listings.
@@ -40,10 +39,9 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Currency Display**: Pet listings dynamically display the correct currency prefix based on the selected country.
 - **Pet Detail Pages**: Individual pet listing pages with full information and contact buttons (WhatsApp, Phone, Email).
 - **Dynamic Category Counts**: Home page displays real-time counts of approved businesses by category, fetched from the database.
-- **Language Switcher**: Users can toggle between English and Arabic via a dropdown menu in the header. Language preference persists across sessions and automatically applies RTL layout for Arabic.
 
 ## External Dependencies
-- **UI Framework**: Radix UI primitives with Tailwind CSS and tailwindcss-rtl plugin.
+- **UI Framework**: Radix UI primitives with Tailwind CSS.
 - **Database**: Neon serverless PostgreSQL via `@neondatabase/serverless` and Drizzle ORM.
 - **Form Validation**: Zod for runtime validation, integrated with `drizzle-zod`.
 - **Build Tools**: Vite for frontend, esbuild for backend, TypeScript for type checking.
@@ -52,4 +50,3 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Session Management**: `connect-pg-simple` for PostgreSQL-backed sessions with `express-session`.
 - **Image Storage**: Replit Object Storage (Google Cloud Storage).
 - **Phone Input**: `react-phone-number-input`.
-- **Internationalization**: react-i18next, i18next, i18next-browser-languagedetector for English/Arabic support.

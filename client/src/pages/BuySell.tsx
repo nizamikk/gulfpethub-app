@@ -1,24 +1,22 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import { type Pet } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PetCard from "@/components/PetCard";
 import LocationSelector from "@/components/LocationSelector";
 
+const PET_TYPES = [
+  { id: "all", label: "All Pets", value: "" },
+  { id: "dog", label: "Dogs", value: "dog" },
+  { id: "cat", label: "Cats", value: "cat" },
+  { id: "bird", label: "Birds", value: "bird" },
+  { id: "rabbit", label: "Rabbits", value: "rabbit" },
+  { id: "fish", label: "Fish", value: "fish" },
+  { id: "other", label: "Other", value: "other" },
+];
+
 export default function BuySell() {
-  const { t } = useTranslation("services");
-  
-  const PET_TYPES = [
-    { id: "all", label: t("buySell.allPets"), value: "" },
-    { id: "dog", label: t("buySell.dogs"), value: "dog" },
-    { id: "cat", label: t("buySell.cats"), value: "cat" },
-    { id: "bird", label: t("buySell.birds"), value: "bird" },
-    { id: "rabbit", label: t("buySell.rabbits"), value: "rabbit" },
-    { id: "fish", label: t("buySell.fish"), value: "fish" },
-    { id: "other", label: t("buySell.other"), value: "other" },
-  ];
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
   const [selectedType, setSelectedType] = useState("all");
@@ -55,9 +53,9 @@ export default function BuySell() {
     <div className="min-h-screen">
       <div className="bg-gradient-to-b from-primary/5 to-background py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center">{t("buySell.title")}</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center">Buy & Sell Pets in the Gulf</h1>
           <p className="text-muted-foreground text-lg text-center mb-8">
-            {t("buySell.subtitle")}
+            Find your perfect companion or give your pet a loving new home
           </p>
 
           <div className="bg-card p-6 rounded-xl shadow-md max-w-3xl mx-auto">
@@ -73,7 +71,7 @@ export default function BuySell() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4">{t("buySell.filterTitle")}</h2>
+          <h2 className="text-lg font-semibold mb-4">Filter by Pet Type</h2>
           <div className="flex flex-wrap gap-2">
             {PET_TYPES.map((type) => (
               <Badge
@@ -91,7 +89,7 @@ export default function BuySell() {
 
         <div className="mb-6 flex items-center justify-between">
           <p className="text-muted-foreground">
-            {isLoading ? t("buySell.loading") : t("buySell.resultsCount", { count: pets?.length || 0 })}
+            {isLoading ? "Loading..." : `Showing ${pets?.length || 0} results`}
           </p>
           {hasFilters && (
             <Button 
@@ -100,14 +98,14 @@ export default function BuySell() {
               onClick={handleClearFilters}
               data-testid="button-clear-filters"
             >
-              {t("buySell.clearFilters")}
+              Clear Filters
             </Button>
           )}
         </div>
 
         {isLoading ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("buySell.loadingPets")}</p>
+            <p className="text-muted-foreground">Loading pets...</p>
           </div>
         ) : pets && pets.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -117,7 +115,7 @@ export default function BuySell() {
           </div>
         ) : (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("buySell.noResults")}</p>
+            <p className="text-muted-foreground">No pets found. Try adjusting your filters.</p>
           </div>
         )}
 
@@ -128,7 +126,7 @@ export default function BuySell() {
             onClick={() => window.location.href = "/submit-pet"}
             data-testid="button-list-pet"
           >
-            {t("buySell.postYourPet")}
+            Post Your Pet
           </Button>
         </div>
       </div>
