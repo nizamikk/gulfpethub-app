@@ -24,8 +24,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Building2, PawPrint, MapPin, Phone, Mail, Eye, EyeOff } from "lucide-react";
+import { Building2, PawPrint, MapPin, Phone, Mail, Eye, EyeOff, Edit } from "lucide-react";
 import type { Business, Pet } from "@shared/schema";
+import { Link } from "wouter";
 
 type BusinessWithStatus = Business;
 type PetWithStatus = Pet;
@@ -305,17 +306,31 @@ export default function Dashboard() {
                             </span>
                           </CardDescription>
                         </div>
-                        {pet.status !== "deactivated" && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleDeactivateClick("pet", pet.id, pet.name)}
-                            data-testid={`button-deactivate-pet-${pet.id}`}
-                          >
-                            <EyeOff className="w-4 h-4 mr-2" />
-                            Deactivate
-                          </Button>
-                        )}
+                        <div className="flex gap-2">
+                          {pet.status !== "deactivated" && (
+                            <>
+                              <Link href={`/edit-pet/${pet.id}`}>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  data-testid={`button-edit-pet-${pet.id}`}
+                                >
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit
+                                </Button>
+                              </Link>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => handleDeactivateClick("pet", pet.id, pet.name)}
+                                data-testid={`button-deactivate-pet-${pet.id}`}
+                              >
+                                <EyeOff className="w-4 h-4 mr-2" />
+                                Deactivate
+                              </Button>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">

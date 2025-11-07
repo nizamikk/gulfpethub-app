@@ -136,6 +136,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.put("/api/businesses/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const validationResult = insertBusinessSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: fromZodError(validationResult.error).toString()
+        });
+      }
+      
+      const userId = req.user.claims.sub;
+      const business = await storage.updateBusiness(req.params.id, userId, validationResult.data);
+      
+      if (!business) {
+        return res.status(403).json({ error: "Forbidden: You can only update your own listings" });
+      }
+      
+      res.json(business);
+    } catch (error) {
+      console.error("Error updating business:", error);
+      res.status(500).json({ error: "Failed to update business" });
+    }
+  });
+
   app.get("/api/pets", async (req, res) => {
     try {
       const { country, city, type } = req.query;
@@ -176,6 +199,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(pet);
     } catch (error) {
       res.status(500).json({ error: "Failed to create pet listing" });
+    }
+  });
+
+  app.put("/api/pets/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const validationResult = insertPetSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: fromZodError(validationResult.error).toString()
+        });
+      }
+      
+      const userId = req.user.claims.sub;
+      const pet = await storage.updatePet(req.params.id, userId, validationResult.data);
+      
+      if (!pet) {
+        return res.status(403).json({ error: "Forbidden: You can only update your own listings" });
+      }
+      
+      res.json(pet);
+    } catch (error) {
+      console.error("Error updating pet:", error);
+      res.status(500).json({ error: "Failed to update pet" });
     }
   });
 

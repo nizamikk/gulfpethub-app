@@ -30,10 +30,13 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Array Data Handling**: Defensive normalization for array fields like `category` and `services` to ensure robust rendering.
 
 ### Core Features
-- **Dashboard**: Users can view, manage, and deactivate their business and pet listings.
+- **Dashboard**: Users can view, manage, edit, and deactivate their business and pet listings.
+- **Edit Listings**: Users can edit their pet listings through a dedicated edit page. When a listing is updated, its status is automatically reset to "pending", requiring admin re-approval before changes go live.
 - **Admin Panel**: Admin users can view, approve, reject, and deactivate all listings, with access protected by role-based middleware.
+- **Admin Re-Approval Workflow**: All listing edits require admin approval before changes are published, ensuring content quality and trust.
 - **Phone Number Formatting**: `react-phone-number-input` provides international formatting, auto-detecting country codes based on location selection.
 - **Currency Display**: Pet listings dynamically display the correct currency prefix based on the selected country.
+- **Pet Detail Pages**: Individual pet listing pages with full information and contact buttons (WhatsApp, Phone, Email).
 
 ## External Dependencies
 - **UI Framework**: Radix UI primitives with Tailwind CSS.

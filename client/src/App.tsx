@@ -13,6 +13,7 @@ import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import SubmitListing from "@/pages/SubmitListing";
 import SubmitPet from "@/pages/SubmitPet";
+import EditPet from "@/pages/EditPet";
 import Dashboard from "@/pages/Dashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/not-found";
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/submit-listing" component={SubmitListing} />
       <Route path="/submit-pet" component={SubmitPet} />
+      <Route path="/edit-pet/:id" component={EditPet} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />

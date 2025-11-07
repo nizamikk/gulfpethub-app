@@ -21,6 +21,7 @@ export interface IStorage {
   getBusinessById(id: string): Promise<Business | undefined>;
   getUserBusinesses(userId: string): Promise<Business[]>;
   createBusiness(business: InsertBusiness, userId: string): Promise<Business>;
+  updateBusiness(id: string, userId: string, business: InsertBusiness): Promise<Business | undefined>;
   updateBusinessStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Business | undefined>;
   
   // Pet operations
@@ -28,6 +29,7 @@ export interface IStorage {
   getPetById(id: string): Promise<Pet | undefined>;
   getUserPets(userId: string): Promise<Pet[]>;
   createPet(pet: InsertPet, userId: string): Promise<Pet>;
+  updatePet(id: string, userId: string, pet: InsertPet): Promise<Pet | undefined>;
   updatePetStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Pet | undefined>;
   
   // Contact message operations
@@ -54,7 +56,10 @@ export class DatabaseStorage implements IStorage {
       .onConflictDoUpdate({
         target: users.id,
         set: {
-          ...userData,
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          profileImageUrl: userData.profileImageUrl,
           updatedAt: new Date(),
         },
       })
@@ -99,6 +104,21 @@ export class DatabaseStorage implements IStorage {
         ...insertBusiness,
         userId,
       })
+      .returning();
+    return business;
+  }
+
+  async updateBusiness(id: string, userId: string, updateData: InsertBusiness): Promise<Business | undefined> {
+    // Verify ownership and update, setting status back to pending for re-approval
+    const [business] = await db
+      .update(businesses)
+      .set({
+        ...updateData,
+        status: "pending",
+        updatedAt: new Date(),
+        submittedAt: new Date(),
+      })
+      .where(and(eq(businesses.id, id), eq(businesses.userId, userId)))
       .returning();
     return business;
   }
@@ -153,6 +173,21 @@ export class DatabaseStorage implements IStorage {
         ...insertPet,
         userId,
       })
+      .returning();
+    return pet;
+  }
+
+  async updatePet(id: string, userId: string, updateData: InsertPet): Promise<Pet | undefined> {
+    // Verify ownership and update, setting status back to pending for re-approval
+    const [pet] = await db
+      .update(pets)
+      .set({
+        ...updateData,
+        status: "pending",
+        updatedAt: new Date(),
+        submittedAt: new Date(),
+      })
+      .where(and(eq(pets.id, id), eq(pets.userId, userId)))
       .returning();
     return pet;
   }
