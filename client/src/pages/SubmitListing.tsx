@@ -442,14 +442,7 @@ export default function SubmitListing() {
                             >
                               <FormControl>
                                 <SelectTrigger data-testid="select-country">
-                                  <SelectValue placeholder="Select country">
-                                    {field.value && (
-                                      <div className="flex items-center gap-2">
-                                        <span className="text-xl">{COUNTRY_FLAGS[field.value]}</span>
-                                        <span className="font-medium">{COUNTRY_CODES[field.value]}</span>
-                                      </div>
-                                    )}
-                                  </SelectValue>
+                                  <SelectValue placeholder="Select country" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>

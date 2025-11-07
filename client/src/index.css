@@ -305,7 +305,7 @@
 }
 
 .phone-input .PhoneInputCountry {
-  @apply mr-2;
+  @apply mr-2 flex items-center gap-1;
 }
 
 .phone-input .PhoneInputCountryIcon {
@@ -314,4 +314,13 @@
 
 .phone-input .PhoneInputCountrySelect {
   @apply border-0 bg-transparent focus:outline-none;
+}
+
+/* Display country code after the flag in the country selector */
+.phone-input .PhoneInputCountry::after {
+  content: attr(data-country-code);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  margin-left: 0.25rem;
 }
