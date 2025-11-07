@@ -57,6 +57,15 @@ const COUNTRY_CODES: Record<string, string> = {
   "Bahrain": "+973",
 };
 
+const COUNTRY_FLAGS: Record<string, string> = {
+  "Oman": "🇴🇲",
+  "UAE": "🇦🇪",
+  "Saudi Arabia": "🇸🇦",
+  "Qatar": "🇶🇦",
+  "Kuwait": "🇰🇼",
+  "Bahrain": "🇧🇭",
+};
+
 const CITIES: Record<string, string[]> = {
   "Oman": ["Muscat", "Salalah", "Sohar", "Nizwa", "Sur"],
   "UAE": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
@@ -433,7 +442,14 @@ export default function SubmitListing() {
                             >
                               <FormControl>
                                 <SelectTrigger data-testid="select-country">
-                                  <SelectValue placeholder="Select country" />
+                                  <SelectValue placeholder="Select country">
+                                    {field.value && (
+                                      <div className="flex items-center gap-2">
+                                        <span className="text-xl">{COUNTRY_FLAGS[field.value]}</span>
+                                        <span className="font-medium">{COUNTRY_CODES[field.value]}</span>
+                                      </div>
+                                    )}
+                                  </SelectValue>
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
