@@ -124,12 +124,11 @@ const formSchema = z.object({
   twitter: z.string().url("Invalid X (Twitter) URL").optional().or(z.literal("")),
   youtube: z.string().url("Invalid YouTube URL").optional().or(z.literal("")),
   googleMapUrl: z.string()
+    .min(1, "Google Maps URL is required")
     .refine(
-      (val) => !val || val.startsWith("https://maps.google.com/") || val.startsWith("https://www.google.com/maps"),
+      (val) => val.startsWith("https://maps.google.com/") || val.startsWith("https://www.google.com/maps"),
       "Google Maps URL must start with https://maps.google.com/ or https://www.google.com/maps"
-    )
-    .optional()
-    .or(z.literal("")),
+    ),
   image: z.string().optional(),
 });
 
@@ -219,7 +218,7 @@ export default function SubmitListing() {
   const handleNext = async () => {
     if (currentStep === 1) {
       // Validate step 1 fields
-      const fields: (keyof FormData)[] = ["name", "category", "services", "city", "country", "email"];
+      const fields: (keyof FormData)[] = ["name", "category", "services", "city", "country", "email", "googleMapUrl"];
       const isValid = await form.trigger(fields);
       
       if (!isValid) {
@@ -811,7 +810,7 @@ export default function SubmitListing() {
                             <FormLabel>
                               <div className="flex items-center gap-2">
                                 <Map className="w-4 h-4" />
-                                Google Maps URL (Optional)
+                                Google Maps URL *
                               </div>
                             </FormLabel>
                             <FormControl>
