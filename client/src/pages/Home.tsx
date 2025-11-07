@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import CategoryCard from "@/components/CategoryCard";
 import BusinessCard from "@/components/BusinessCard";
+import FeaturedBusinessCard from "@/components/FeaturedBusinessCard";
 import PetCard from "@/components/PetCard";
 import { Button } from "@/components/ui/button";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
@@ -180,14 +181,18 @@ export default function Home() {
 
       <section className="py-16 bg-card">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Listings</h2>
-            <p className="text-muted-foreground text-lg">Trusted businesses across the Gulf</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Businesses</h2>
+            <p className="text-muted-foreground text-lg">Top-rated pet service providers trusted by pet owners across the Gulf region</p>
           </div>
           
-          <div className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredBusinesses.map((business) => (
-              <BusinessCard key={business.name} {...business} />
+              <FeaturedBusinessCard 
+                key={business.name} 
+                {...business}
+                onViewDetails={() => setLocation('/services')}
+              />
             ))}
           </div>
         </div>
