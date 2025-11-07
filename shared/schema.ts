@@ -82,7 +82,7 @@ export const pets = pgTable("pets", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
   name: text("name").notNull(),
-  breed: text("breed").notNull(),
+  breed: text("breed"),
   type: text("type").notNull(),
   age: text("age"),
   price: text("price").notNull(),

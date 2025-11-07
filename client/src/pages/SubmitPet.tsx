@@ -319,12 +319,13 @@ export default function SubmitPet() {
                   name="breed"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Breed *</FormLabel>
+                      <FormLabel>Breed (Optional)</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="e.g., Persian Cat, Golden Retriever"
                           data-testid="input-breed"
                           {...field}
+                          value={field.value || ""}
                         />
                       </FormControl>
                       <FormMessage />
