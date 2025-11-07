@@ -112,7 +112,7 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 
 **Image Assets**: Generated images stored in `attached_assets/generated_images/` for hero sections, business listings, and pet cards. These are imported directly in components via Vite's asset handling.
 
-**Phone Number Formatting**: The `react-phone-number-input` library provides international phone number input with country flags and auto-formatting. The library automatically detects the country code based on the selected country in the location dropdown, pre-filling the WhatsApp and Phone fields with the appropriate dialing code (+968 for Oman, +971 for UAE, etc.).
+**Phone Number Formatting**: The `react-phone-number-input` library provides international phone number input with country flags and auto-formatting for both Business Listing and Pet Listing forms. The library automatically detects the country code based on the selected country in the location dropdown, pre-filling the WhatsApp and Phone fields with the appropriate dialing code (+968 for Oman, +971 for UAE, etc.). Users can select any country from the dropdown, and the country code is protected from deletion. Both forms display WhatsApp and Phone icons next to field labels for better visual clarity.
 
 **Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
 - Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
