@@ -13,13 +13,13 @@ export default function Services() {
   const { t } = useTranslation("services");
   
   const categories = [
-    { id: "all", label: t("services.allServices"), value: "" },
-    { id: "shops", label: t("services.petShops"), value: "Pet Shop" },
-    { id: "clinics", label: t("services.veterinary"), value: "Veterinary" },
-    { id: "grooming", label: t("services.grooming"), value: "Grooming" },
-    { id: "training", label: t("services.training"), value: "Training" },
-    { id: "boarding", label: t("services.boarding"), value: "Boarding" },
-    { id: "cattle", label: t("services.cattleCare"), value: "Cattle Care" },
+    { id: "all", label: t("allServices"), value: "" },
+    { id: "shops", label: t("petShops"), value: "Pet Shop" },
+    { id: "clinics", label: t("veterinary"), value: "Veterinary" },
+    { id: "grooming", label: t("grooming"), value: "Grooming" },
+    { id: "training", label: t("training"), value: "Training" },
+    { id: "boarding", label: t("boarding"), value: "Boarding" },
+    { id: "cattle", label: t("cattleCare"), value: "Cattle Care" },
   ];
   const searchString = useSearch();
   const urlParams = new URLSearchParams(searchString);
@@ -78,9 +78,9 @@ export default function Services() {
     <div className="min-h-screen">
       <div className="bg-gradient-to-b from-primary/5 to-background py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center">{t("services.title")}</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center">{t("title")}</h1>
           <p className="text-muted-foreground text-lg text-center mb-8">
-            {t("services.subtitle")}
+            {t("subtitle")}
           </p>
           
           <div className="bg-card p-6 rounded-xl shadow-md max-w-3xl mx-auto">
@@ -96,7 +96,7 @@ export default function Services() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4">{t("services.filterTitle")}</h2>
+          <h2 className="text-lg font-semibold mb-4">{t("filterTitle")}</h2>
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <Badge
@@ -114,7 +114,7 @@ export default function Services() {
 
         <div className="mb-6 flex items-center justify-between">
           <p className="text-muted-foreground">
-            {isLoading ? t("services.loading") : t("services.resultsCount", { count: businesses?.length || 0 })}
+            {isLoading ? t("loading") : t("resultsCount", { count: businesses?.length || 0 })}
           </p>
           {hasFilters && (
             <Button 
@@ -123,14 +123,14 @@ export default function Services() {
               onClick={handleClearFilters}
               data-testid="button-clear-filters"
             >
-              {t("services.clearFilters")}
+              {t("clearFilters")}
             </Button>
           )}
         </div>
 
         {isLoading ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("services.loadingBusinesses")}</p>
+            <p className="text-muted-foreground">{t("loadingBusinesses")}</p>
           </div>
         ) : businesses && businesses.length > 0 ? (
           <div className="flex flex-col gap-6">
@@ -140,7 +140,7 @@ export default function Services() {
           </div>
         ) : (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("services.noResults")}</p>
+            <p className="text-muted-foreground">{t("noResults")}</p>
           </div>
         )}
       </div>
