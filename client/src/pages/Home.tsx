@@ -198,29 +198,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 max-w-7xl mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Buy & Sell Pets in the Gulf</h2>
-          <p className="text-muted-foreground text-lg">
-            Find your perfect companion or give your pet a loving new home
-          </p>
-        </div>
+      <section className="py-16 bg-gradient-to-r from-teal-500 to-blue-500">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Buy & Sell Pets in the Gulf</h2>
+            <p className="text-white/90 text-lg">
+              Find your perfect companion or give your pet a loving new home
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {featuredPets.map((pet) => (
-            <PetCard key={pet.name} {...pet} />
-          ))}
-        </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {featuredPets.map((pet) => (
+              <PetCard key={pet.name} {...pet} />
+            ))}
+          </div>
 
-        <div className="text-center">
-          <Link href="/buy-sell">
-            <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white mb-4" data-testid="button-view-all-pets">
-              View All Pets
-            </Button>
-          </Link>
-          <p className="text-muted-foreground text-sm">
-            Over 50+ pets available for sale and adoption across the Gulf region
-          </p>
+          <div className="text-center">
+            <Link href="/buy-sell">
+              <Button size="lg" className="bg-white text-teal-600 border-white mb-4" data-testid="button-view-all-pets">
+                View All Pets
+              </Button>
+            </Link>
+            <p className="text-white/80 text-sm">
+              Over 50+ pets available for sale and adoption across the Gulf region
+            </p>
+          </div>
         </div>
       </section>
 
