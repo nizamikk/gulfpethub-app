@@ -23,6 +23,7 @@ export interface IStorage {
   createBusiness(business: InsertBusiness, userId: string): Promise<Business>;
   updateBusiness(id: string, userId: string, business: InsertBusiness): Promise<Business | undefined>;
   updateBusinessStatus(id: string, userId: string, status: string, deactivatedReason?: string): Promise<Business | undefined>;
+  getCategoryCounts(): Promise<Record<string, number>>;
   
   // Pet operations
   getPets(filters?: { country?: string; city?: string; type?: string }): Promise<Pet[]>;
@@ -136,6 +137,34 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(businesses.id, id), eq(businesses.userId, userId)))
       .returning();
     return business;
+  }
+
+  async getCategoryCounts(): Promise<Record<string, number>> {
+    const approvedBusinesses = await db
+      .select()
+      .from(businesses)
+      .where(eq(businesses.status, "approved"));
+
+    const counts: Record<string, number> = {
+      "Pet Shop": 0,
+      "Veterinary": 0,
+      "Grooming": 0,
+      "Training": 0,
+      "Boarding": 0,
+      "Cattle Care": 0,
+    };
+
+    // Count businesses by category (businesses can have multiple categories)
+    for (const business of approvedBusinesses) {
+      const categories = Array.isArray(business.category) ? business.category : [];
+      for (const cat of categories) {
+        if (counts[cat] !== undefined) {
+          counts[cat]++;
+        }
+      }
+    }
+
+    return counts;
   }
 
   // Pet operations

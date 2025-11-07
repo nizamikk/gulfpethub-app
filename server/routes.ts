@@ -107,6 +107,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/category-counts", async (req, res) => {
+    try {
+      const counts = await storage.getCategoryCounts();
+      res.json(counts);
+    } catch (error) {
+      console.error("Error fetching category counts:", error);
+      res.status(500).json({ error: "Failed to fetch category counts" });
+    }
+  });
+
   app.get("/api/businesses/:id", async (req, res) => {
     try {
       const business = await storage.getBusinessById(req.params.id);

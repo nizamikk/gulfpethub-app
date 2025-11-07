@@ -5,6 +5,7 @@ import PetCard from "@/components/PetCard";
 import { Button } from "@/components/ui/button";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import petShopImage from "@assets/generated_images/Pet_shop_business_listing_c2d10789.png";
 import clinicImage from "@assets/generated_images/Veterinary_clinic_business_listing_41e51666.png";
 import groomingImage from "@assets/generated_images/Pet_grooming_business_listing_03e82a28.png";
@@ -14,13 +15,17 @@ import britishImage from "@assets/generated_images/Pet_listing_British_Shorthair
 import labradorImage from "@assets/generated_images/Pet_listing_Labrador_puppy_efead525.png";
 
 export default function Home() {
+  const { data: categoryCounts = {} } = useQuery<Record<string, number>>({
+    queryKey: ["/api/category-counts"],
+  });
+
   const categories = [
-    { icon: Store, title: "Pet Shops", count: 145 },
-    { icon: Stethoscope, title: "Clinics & Hospitals", count: 98 },
-    { icon: Scissors, title: "Grooming", count: 76 },
-    { icon: GraduationCap, title: "Training", count: 54 },
-    { icon: HomeIcon, title: "Boarding & Daycare", count: 43 },
-    { icon: Beef, title: "Cattle Care", count: 32 },
+    { icon: Store, title: "Pet Shops", count: categoryCounts["Pet Shop"] || 0, dbCategory: "Pet Shop" },
+    { icon: Stethoscope, title: "Clinics & Hospitals", count: categoryCounts["Veterinary"] || 0, dbCategory: "Veterinary" },
+    { icon: Scissors, title: "Grooming", count: categoryCounts["Grooming"] || 0, dbCategory: "Grooming" },
+    { icon: GraduationCap, title: "Training", count: categoryCounts["Training"] || 0, dbCategory: "Training" },
+    { icon: HomeIcon, title: "Boarding & Daycare", count: categoryCounts["Boarding"] || 0, dbCategory: "Boarding" },
+    { icon: Beef, title: "Cattle Care", count: categoryCounts["Cattle Care"] || 0, dbCategory: "Cattle Care" },
   ];
 
   const featuredBusinesses = [

@@ -38,6 +38,7 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Phone Number Formatting**: `react-phone-number-input` provides international formatting, auto-detecting country codes based on location selection.
 - **Currency Display**: Pet listings dynamically display the correct currency prefix based on the selected country.
 - **Pet Detail Pages**: Individual pet listing pages with full information and contact buttons (WhatsApp, Phone, Email).
+- **Dynamic Category Counts**: Home page displays real-time counts of approved businesses by category, fetched from the database.
 
 ## External Dependencies
 - **UI Framework**: Radix UI primitives with Tailwind CSS.
