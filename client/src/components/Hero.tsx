@@ -6,13 +6,13 @@ import heroImage from "@assets/generated_images/Hero_section_background_image_b8
 import { useLocation } from "wouter";
 
 export default function Hero() {
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState("all");
   const [city, setCity] = useState("");
   const [, navigate] = useLocation();
 
   const handleSearch = () => {
     const params = new URLSearchParams();
-    if (country) params.set("country", country);
+    if (country && country !== "all") params.set("country", country);
     if (city) params.set("city", city);
     navigate(`/services?${params.toString()}`);
   };

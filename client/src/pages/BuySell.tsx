@@ -17,13 +17,13 @@ const PET_TYPES = [
 ];
 
 export default function BuySell() {
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState("all");
   const [city, setCity] = useState("");
   const [selectedType, setSelectedType] = useState("all");
 
   const queryParams = useMemo(() => {
     const params = new URLSearchParams();
-    if (country) params.append("country", country);
+    if (country && country !== "all") params.append("country", country);
     if (city) params.append("city", city);
     
     const typeValue = PET_TYPES.find(t => t.id === selectedType)?.value;
@@ -42,12 +42,12 @@ export default function BuySell() {
   });
 
   const handleClearFilters = () => {
-    setCountry("");
+    setCountry("all");
     setCity("");
     setSelectedType("all");
   };
 
-  const hasFilters = country || city || selectedType !== "all";
+  const hasFilters = (country && country !== "all") || city || selectedType !== "all";
 
   return (
     <div className="min-h-screen">

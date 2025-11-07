@@ -46,7 +46,7 @@ export default function LocationSelector({
           </SelectTrigger>
           <SelectContent>
             {showAllCountries && (
-              <SelectItem value="">All Countries</SelectItem>
+              <SelectItem value="all">All Countries</SelectItem>
             )}
             {Object.keys(GCC_LOCATIONS).map((countryName) => (
               <SelectItem key={countryName} value={countryName}>

@@ -31,7 +31,7 @@ export default function Services() {
     return matchingCategory ? matchingCategory.id : "all";
   }, [categoryFromUrl]);
 
-  const [country, setCountry] = useState(countryFromUrl || "");
+  const [country, setCountry] = useState(countryFromUrl || "all");
   const [city, setCity] = useState(cityFromUrl || "");
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
@@ -40,13 +40,13 @@ export default function Services() {
   }, [initialCategory]);
 
   useEffect(() => {
-    if (countryFromUrl) setCountry(countryFromUrl);
-    if (cityFromUrl) setCity(cityFromUrl);
+    setCountry(countryFromUrl || "all");
+    setCity(cityFromUrl || "");
   }, [countryFromUrl, cityFromUrl]);
 
   const queryParams = useMemo(() => {
     const params = new URLSearchParams();
-    if (country) params.append("country", country);
+    if (country && country !== "all") params.append("country", country);
     if (city) params.append("city", city);
     
     const categoryValue = categories.find(c => c.id === selectedCategory)?.value;
@@ -65,12 +65,12 @@ export default function Services() {
   });
 
   const handleClearFilters = () => {
-    setCountry("");
+    setCountry("all");
     setCity("");
     setSelectedCategory("all");
   };
 
-  const hasFilters = country || city || selectedCategory !== "all";
+  const hasFilters = (country && country !== "all") || city || selectedCategory !== "all";
 
   return (
     <div className="min-h-screen">
