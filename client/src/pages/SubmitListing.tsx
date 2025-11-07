@@ -124,12 +124,7 @@ const formSchema = z.object({
   instagram: z.string().url("Invalid Instagram URL").optional().or(z.literal("")),
   twitter: z.string().url("Invalid X (Twitter) URL").optional().or(z.literal("")),
   youtube: z.string().url("Invalid YouTube URL").optional().or(z.literal("")),
-  googleMapUrl: z.string()
-    .min(1, "Google Maps URL is required")
-    .refine(
-      (val) => val.startsWith("https://maps.google.com/") || val.startsWith("https://www.google.com/maps"),
-      "Google Maps URL must start with https://maps.google.com/ or https://www.google.com/maps"
-    ),
+  googleMapUrl: z.string().min(1, "Google Maps URL is required"),
   googleMapRating: z.string()
     .refine(
       (val) => !val || (!isNaN(parseFloat(val)) && parseFloat(val) >= 0 && parseFloat(val) <= 5),
@@ -832,7 +827,7 @@ export default function SubmitListing() {
                                 />
                               </FormControl>
                               <FormDescription>
-                                Must start with https://maps.google.com/ or https://www.google.com/maps
+                                Paste your Google Maps link here
                               </FormDescription>
                               <FormMessage />
                             </FormItem>
