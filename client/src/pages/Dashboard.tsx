@@ -226,19 +226,33 @@ export default function Dashboard() {
                             ))}
                           </CardDescription>
                         </div>
-                        {business.status !== "deactivated" && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() =>
-                              handleDeactivateClick("business", business.id, business.name)
-                            }
-                            data-testid={`button-deactivate-business-${business.id}`}
-                          >
-                            <EyeOff className="w-4 h-4 mr-2" />
-                            Deactivate
-                          </Button>
-                        )}
+                        <div className="flex gap-2">
+                          {business.status !== "deactivated" && (
+                            <>
+                              <Link href={`/edit-business/${business.id}`}>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  data-testid={`button-edit-business-${business.id}`}
+                                >
+                                  <Edit className="w-4 h-4 mr-2" />
+                                  Edit
+                                </Button>
+                              </Link>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                  handleDeactivateClick("business", business.id, business.name)
+                                }
+                                data-testid={`button-deactivate-business-${business.id}`}
+                              >
+                                <EyeOff className="w-4 h-4 mr-2" />
+                                Deactivate
+                              </Button>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">
