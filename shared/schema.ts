@@ -56,7 +56,11 @@ export const businesses = pgTable("businesses", {
   approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  index("businesses_status_idx").on(table.status),
+  index("businesses_user_id_idx").on(table.userId),
+  index("businesses_country_city_idx").on(table.country, table.city),
+]);
 
 export const insertBusinessSchema = createInsertSchema(businesses).omit({
   id: true,
@@ -95,7 +99,12 @@ export const pets = pgTable("pets", {
   approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  index("pets_status_idx").on(table.status),
+  index("pets_user_id_idx").on(table.userId),
+  index("pets_country_city_idx").on(table.country, table.city),
+  index("pets_type_idx").on(table.type),
+]);
 
 export const insertPetSchema = createInsertSchema(pets).omit({
   id: true,
