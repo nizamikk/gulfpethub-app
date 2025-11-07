@@ -235,13 +235,22 @@ export default function Home() {
       </section>
 
       <section className="py-16 max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">List Your Business</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Grow Your Pet Business?</h2>
         <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-          Reach thousands of pet owners across the GCC. Join Gulf Pet Hub today!
+          Join hundreds of pet service providers who trust Gulf Pet Hub to connect with pet owners across the Gulf region
         </p>
-        <Link href="/submit-listing">
-          <Button size="lg" data-testid="button-get-started">Get Started</Button>
-        </Link>
+        <div className="flex flex-wrap gap-4 justify-center">
+          <Link href="/submit-listing">
+            <Button size="lg" className="bg-teal-600 text-white border-teal-600" data-testid="button-list-business">
+              List Your Business Free
+            </Button>
+          </Link>
+          <Link href="/services">
+            <Button size="lg" variant="outline" data-testid="button-learn-more">
+              Learn More
+            </Button>
+          </Link>
+        </div>
       </section>
     </div>
   );
