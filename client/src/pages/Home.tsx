@@ -165,7 +165,7 @@ export default function Home() {
           <p className="text-muted-foreground text-lg">Find exactly what you need for your beloved pets across the Gulf</p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {categories.map((category) => (
             <CategoryCard
               key={category.title}
@@ -176,6 +176,14 @@ export default function Home() {
               onClick={() => setLocation(`/services?category=${encodeURIComponent(category.dbCategory)}`)}
             />
           ))}
+        </div>
+
+        <div className="text-center">
+          <Link href="/services">
+            <Button size="lg" className="bg-teal-600 text-white border-teal-600" data-testid="button-view-all-services">
+              View All Services
+            </Button>
+          </Link>
         </div>
       </section>
 
