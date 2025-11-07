@@ -179,25 +179,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-card">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Businesses</h2>
-            <p className="text-muted-foreground text-lg">Top-rated pet service providers trusted by pet owners across the Gulf region</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredBusinesses.map((business) => (
-              <FeaturedBusinessCard 
-                key={business.name} 
-                {...business}
-                onViewDetails={() => setLocation('/services')}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12 bg-gradient-to-r from-teal-600 to-blue-600 py-12 rounded-2xl">
@@ -222,6 +203,25 @@ export default function Home() {
             <p className="text-muted-foreground text-sm">
               Over 50+ pets available for sale and adoption across the Gulf region
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-card">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Businesses</h2>
+            <p className="text-muted-foreground text-lg">Top-rated pet service providers trusted by pet owners across the Gulf region</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredBusinesses.map((business) => (
+              <FeaturedBusinessCard 
+                key={business.name} 
+                {...business}
+                onViewDetails={() => setLocation('/services')}
+              />
+            ))}
           </div>
         </div>
       </section>
