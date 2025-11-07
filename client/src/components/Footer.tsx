@@ -30,11 +30,11 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/services?category=shops" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-pet-shops">Pet Shops</Link></li>
-              <li><Link href="/services?category=clinics" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary</Link></li>
-              <li><Link href="/services?category=grooming" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-grooming">Pet Grooming</Link></li>
-              <li><Link href="/services?category=training" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-training">Pet Training</Link></li>
-              <li><Link href="/services?category=boarding" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-boarding">Pet Boarding</Link></li>
+              <li><Link href="/services?category=Pet%20Shop" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-pet-shops">Pet Shops</Link></li>
+              <li><Link href="/services?category=Veterinary" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary</Link></li>
+              <li><Link href="/services?category=Grooming" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-grooming">Pet Grooming</Link></li>
+              <li><Link href="/services?category=Training" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-training">Pet Training</Link></li>
+              <li><Link href="/services?category=Boarding" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-boarding">Pet Boarding</Link></li>
             </ul>
           </div>
 
