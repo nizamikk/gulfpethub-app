@@ -198,9 +198,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-gradient-to-r from-teal-500 to-blue-500">
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 bg-gradient-to-r from-teal-600 to-blue-600 py-12 rounded-2xl">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Buy & Sell Pets in the Gulf</h2>
             <p className="text-white/90 text-lg">
               Find your perfect companion or give your pet a loving new home
@@ -215,11 +215,11 @@ export default function Home() {
 
           <div className="text-center">
             <Link href="/buy-sell">
-              <Button size="lg" className="bg-white text-teal-600 border-white mb-4" data-testid="button-view-all-pets">
+              <Button size="lg" className="bg-teal-600 text-white border-teal-600 mb-4" data-testid="button-view-all-pets">
                 View All Pets
               </Button>
             </Link>
-            <p className="text-white/80 text-sm">
+            <p className="text-muted-foreground text-sm">
               Over 50+ pets available for sale and adoption across the Gulf region
             </p>
           </div>
