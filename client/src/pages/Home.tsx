@@ -31,7 +31,7 @@ export default function Home() {
     },
     { 
       icon: Stethoscope, 
-      title: "Veterinary Clinics", 
+      title: "Veterinary", 
       count: categoryCounts["Veterinary"] || 0, 
       dbCategory: "Veterinary",
       description: "Professional veterinary care, surgery, and emergency services for your pets."

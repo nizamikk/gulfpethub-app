@@ -31,7 +31,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/services?category=shops" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-pet-shops">Pet Shops</Link></li>
-              <li><Link href="/services?category=clinics" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary Clinics</Link></li>
+              <li><Link href="/services?category=clinics" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-clinics">Veterinary</Link></li>
               <li><Link href="/services?category=grooming" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-grooming">Pet Grooming</Link></li>
               <li><Link href="/services?category=training" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-training">Pet Training</Link></li>
               <li><Link href="/services?category=boarding" className="text-muted-foreground hover:text-foreground" data-testid="link-footer-boarding">Pet Boarding</Link></li>
