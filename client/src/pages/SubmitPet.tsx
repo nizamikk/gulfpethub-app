@@ -40,6 +40,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useLocation } from "wouter";
+import { COUNTRY_CURRENCIES, getCurrencyForCountry } from "@/lib/currencies";
 
 const COUNTRIES = ["Oman", "UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain"];
 
@@ -50,15 +51,6 @@ const COUNTRY_CODES: Record<string, string> = {
   "Qatar": "+974",
   "Kuwait": "+965",
   "Bahrain": "+973",
-};
-
-const COUNTRY_CURRENCIES: Record<string, string> = {
-  "Oman": "OMR",
-  "UAE": "AED",
-  "Saudi Arabia": "SAR",
-  "Qatar": "QAR",
-  "Kuwait": "KWD",
-  "Bahrain": "BHD",
 };
 
 const CITIES: Record<string, string[]> = {
