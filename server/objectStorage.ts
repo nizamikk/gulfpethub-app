@@ -141,6 +141,33 @@ export class ObjectStorageService {
     });
   }
 
+  async uploadObject(fileBuffer: Buffer, filename: string, contentType: string): Promise<string> {
+    const privateObjectDir = this.getPrivateObjectDir();
+    if (!privateObjectDir) {
+      throw new Error(
+        "PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' " +
+          "tool and set PRIVATE_OBJECT_DIR env var."
+      );
+    }
+
+    const objectId = randomUUID();
+    const extension = filename.split('.').pop() || 'jpg';
+    const fullPath = `${privateObjectDir}/uploads/${objectId}.${extension}`;
+
+    const { bucketName, objectName } = parseObjectPath(fullPath);
+    const bucket = objectStorageClient.bucket(bucketName);
+    const file = bucket.file(objectName);
+
+    await file.save(fileBuffer, {
+      contentType,
+      metadata: {
+        contentType,
+      },
+    });
+
+    return `/objects/uploads/${objectId}.${extension}`;
+  }
+
   async getObjectEntityFile(objectPath: string): Promise<File> {
     if (!objectPath.startsWith("/objects/")) {
       throw new ObjectNotFoundError();

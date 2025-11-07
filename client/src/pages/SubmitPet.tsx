@@ -100,9 +100,11 @@ export default function SubmitPet() {
 
   const createPetMutation = useMutation({
     mutationFn: async (data: InsertPet) => {
+      console.log("Sending pet creation request:", data);
       return await apiRequest("POST", "/api/pets", data);
     },
     onSuccess: () => {
+      console.log("Pet created successfully, showing confirmation dialog");
       queryClient.invalidateQueries({ queryKey: ["/api/pets"] });
       form.reset();
       setSelectedCountry("");
@@ -129,6 +131,7 @@ export default function SubmitPet() {
   });
 
   const onSubmit = (data: InsertPet) => {
+    console.log("Pet form submitted with data:", data);
     createPetMutation.mutate(data);
   };
 
@@ -579,15 +582,8 @@ export default function SubmitPet() {
                           maxFileSize={10485760}
                           buttonVariant="outline"
                           buttonClassName="w-full"
-                          onGetUploadParameters={async () => {
-                            const response = await apiRequest("POST", "/api/objects/upload", {}) as unknown as { uploadURL: string };
-                            return {
-                              method: "PUT" as const,
-                              url: response.uploadURL,
-                            };
-                          }}
-                          onComplete={(uploadURL: string) => {
-                            field.onChange(uploadURL);
+                          onComplete={(objectPath: string) => {
+                            field.onChange(objectPath);
                             toast({
                               title: "Success!",
                               description: "Image uploaded successfully",

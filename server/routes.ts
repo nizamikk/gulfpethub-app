@@ -198,12 +198,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Object storage routes
   app.post("/api/objects/upload", isAuthenticated, async (req: any, res) => {
     try {
+      if (!req.body || !req.body.file || !req.body.filename || !req.body.contentType) {
+        return res.status(400).json({ error: "Missing file data" });
+      }
+
+      const { file, filename, contentType } = req.body;
+      
+      // Decode base64 file
+      const buffer = Buffer.from(file, 'base64');
+      
       const objectStorageService = new ObjectStorageService();
-      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
-      res.json({ uploadURL });
+      const objectPath = await objectStorageService.uploadObject(buffer, filename, contentType);
+      
+      res.json({ objectPath });
     } catch (error) {
-      console.error("Error getting upload URL:", error);
-      res.status(500).json({ error: "Failed to get upload URL" });
+      console.error("Error uploading file:", error);
+      res.status(500).json({ error: "Failed to upload file" });
     }
   });
 

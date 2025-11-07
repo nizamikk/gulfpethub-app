@@ -7,10 +7,6 @@ interface ObjectUploaderProps {
   maxNumberOfFiles?: number;
   maxFileSize?: number;
   allowedFileTypes?: string[];
-  onGetUploadParameters: () => Promise<{
-    method: "PUT";
-    url: string;
-  }>;
   onComplete?: (uploadURL: string) => void;
   buttonClassName?: string;
   buttonVariant?: "default" | "outline" | "secondary" | "ghost" | "destructive";
@@ -19,7 +15,6 @@ interface ObjectUploaderProps {
 
 export function ObjectUploader({
   maxFileSize = 10485760,
-  onGetUploadParameters,
   onComplete,
   buttonClassName,
   buttonVariant = "outline",
@@ -44,21 +39,38 @@ export function ObjectUploader({
 
     try {
       setIsUploading(true);
-      const { url } = await onGetUploadParameters();
       
-      const uploadResponse = await fetch(url, {
-        method: "PUT",
-        body: file,
-        headers: {
-          "Content-Type": file.type,
-        },
+      // Convert file to base64
+      const base64File = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result as string;
+          const base64 = result.split(',')[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
 
-      if (!uploadResponse.ok) {
+      // Upload to backend
+      const response = await fetch("/api/objects/upload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          file: base64File,
+          filename: file.name,
+          contentType: file.type,
+        }),
+      });
+
+      if (!response.ok) {
         throw new Error("Upload failed");
       }
 
-      onComplete?.(url.split("?")[0]);
+      const { objectPath } = await response.json();
+      onComplete?.(objectPath);
     } catch (error) {
       console.error("Upload error:", error);
       toast({
