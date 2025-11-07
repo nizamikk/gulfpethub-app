@@ -38,8 +38,8 @@ Preferred communication style: Simple, everyday language.
 
 **Current Implementation**: PostgreSQL database with Drizzle ORM. Schema definitions in `shared/schema.ts` define four tables:
 - `users`: User accounts with Replit Auth integration (id, email, name, profile image, updatedAt)
-- `businesses`: Service provider listings with userId foreign key, status workflow, categories, services array, location, contact info, ratings, deactivatedReason field
-- `pets`: Buy/sell listings with userId foreign key, status workflow, type, breed, pricing, listing type (sale/adoption), deactivatedReason field
+- `businesses`: Service provider listings with userId foreign key, status workflow, categories, services array, location, contact info, ratings, deactivatedReason field, submittedAt (auto-set on creation), approvedAt (auto-set when admin approves)
+- `pets`: Buy/sell listings with userId foreign key, status workflow, type, breed, pricing, listing type (sale/adoption), deactivatedReason field, submittedAt (auto-set on creation), approvedAt (auto-set when admin approves)
 - `contactMessages`: User inquiries with timestamp tracking
 
 **Ownership Model**: Both businesses and pets tables include a `userId` foreign key linking to the users table. All CREATE operations automatically associate listings with the authenticated user. UPDATE operations enforce ownership checks using compound predicates (`and(eq(id), eq(userId))`), preventing cross-user modifications and returning 403 Forbidden for unauthorized attempts.
@@ -55,11 +55,15 @@ Preferred communication style: Simple, everyday language.
 **Contact-First Design**: Business cards prominently display WhatsApp and phone numbers with direct action buttons. This reflects regional preference for immediate messaging over form-based contact.
 
 **Status Workflow**: Both businesses and pets follow a three-state lifecycle:
-1. **pending** (default): Newly submitted listings awaiting admin approval
-2. **approved**: Admin-approved listings visible in public directory/marketplace
+1. **pending** (default): Newly submitted listings awaiting admin approval. The `submittedAt` timestamp is automatically set when the listing is created.
+2. **approved**: Admin-approved listings visible in public directory/marketplace. The `approvedAt` timestamp is automatically set when an admin changes the status to "approved".
 3. **deactivated**: User-deactivated listings with tracked reason (sold via website, no response, or other)
 
 Only approved listings appear in public browse/search pages. Users can deactivate their own listings through the dashboard, selecting a reason for analytics. The `deactivatedReason` field stores the user-selected reason for future reporting and insights.
+
+**Timestamp Tracking**: The system tracks two key timestamps for every business and pet listing:
+- `submittedAt`: Automatically set when a user submits a new listing (defaults to current timestamp on creation)
+- `approvedAt`: Automatically set when an admin approves the listing (set to current timestamp when status changes to "approved")
 
 **Authentication System**: Implements Replit Auth (OIDC) with multi-provider support:
 - OAuth providers: Google, GitHub, X (Twitter), Apple

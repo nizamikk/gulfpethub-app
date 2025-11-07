@@ -196,24 +196,38 @@ export class DatabaseStorage implements IStorage {
   }
 
   async adminUpdateBusinessStatus(id: string, status: string): Promise<Business | undefined> {
+    const updateData: any = { 
+      status,
+      updatedAt: new Date() 
+    };
+    
+    // Set approvedAt timestamp when status changes to approved
+    if (status === "approved") {
+      updateData.approvedAt = new Date();
+    }
+    
     const [business] = await db
       .update(businesses)
-      .set({ 
-        status,
-        updatedAt: new Date() 
-      })
+      .set(updateData)
       .where(eq(businesses.id, id))
       .returning();
     return business;
   }
 
   async adminUpdatePetStatus(id: string, status: string): Promise<Pet | undefined> {
+    const updateData: any = { 
+      status,
+      updatedAt: new Date() 
+    };
+    
+    // Set approvedAt timestamp when status changes to approved
+    if (status === "approved") {
+      updateData.approvedAt = new Date();
+    }
+    
     const [pet] = await db
       .update(pets)
-      .set({ 
-        status,
-        updatedAt: new Date() 
-      })
+      .set(updateData)
       .where(eq(pets.id, id))
       .returning();
     return pet;

@@ -52,6 +52,8 @@ export const businesses = pgTable("businesses", {
   image: text("image"),
   status: text("status").notNull().default("pending"),
   deactivatedReason: text("deactivated_reason"),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+  approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -63,6 +65,8 @@ export const insertBusinessSchema = createInsertSchema(businesses).omit({
   reviewCount: true,
   status: true,
   deactivatedReason: true,
+  submittedAt: true,
+  approvedAt: true,
   createdAt: true,
   updatedAt: true,
 });
@@ -87,6 +91,8 @@ export const pets = pgTable("pets", {
   contactEmail: text("contact_email"),
   status: text("status").notNull().default("pending"),
   deactivatedReason: text("deactivated_reason"),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+  approvedAt: timestamp("approved_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -96,6 +102,8 @@ export const insertPetSchema = createInsertSchema(pets).omit({
   userId: true,
   status: true,
   deactivatedReason: true,
+  submittedAt: true,
+  approvedAt: true,
   createdAt: true,
   updatedAt: true,
 });
