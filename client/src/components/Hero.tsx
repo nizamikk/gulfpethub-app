@@ -30,7 +30,7 @@ export default function Hero() {
         }}
       />
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-20 md:py-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 md:py-24">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">
             Find Trusted Pet Services Across the Gulf
