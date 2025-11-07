@@ -190,7 +190,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {featuredPets.map((pet) => (
-              <PetCard key={pet.name} {...pet} />
+              <PetCard key={pet.name} {...pet} linkTo="/buy-sell" />
             ))}
           </div>
 

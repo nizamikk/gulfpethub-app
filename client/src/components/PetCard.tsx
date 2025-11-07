@@ -14,6 +14,7 @@ interface PetCardProps {
   country: string;
   image: string | null;
   listingType: string;
+  linkTo?: string;
 }
 
 export default function PetCard({
@@ -25,10 +26,12 @@ export default function PetCard({
   country,
   image,
   listingType,
+  linkTo,
 }: PetCardProps) {
   const isAdoption = listingType === "adoption";
   const imageSrc = image || "/api/placeholder-pet.jpg";
   const displayPrice = formatPrice(price, country);
+  const destination = linkTo || `/pet/${id}`;
   
   return (
     <Card className="overflow-hidden hover-elevate bg-card" data-testid={`card-pet-${name.toLowerCase().replace(/\s+/g, '-')}`}>
@@ -60,7 +63,7 @@ export default function PetCard({
         
         <div className="flex items-center justify-between gap-3">
           <div className="font-bold text-lg text-emerald-600" data-testid="text-price">{displayPrice}</div>
-          <Link href={`/pet/${id}`}>
+          <Link href={destination}>
             <Button
               size="sm"
               className="bg-teal-600 hover:bg-teal-700 text-white"
