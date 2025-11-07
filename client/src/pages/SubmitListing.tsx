@@ -117,8 +117,18 @@ const formSchema = z.object({
   address: z.string().optional(),
   city: z.string().min(1, "City is required"),
   country: z.string().min(1, "Country is required"),
-  whatsapp: z.string().optional(),
-  phone: z.string().optional(),
+  whatsapp: z.string()
+    .refine(
+      (val) => !val || val.startsWith("+"),
+      "WhatsApp number must include country code (e.g., +96899383872)"
+    )
+    .optional(),
+  phone: z.string()
+    .refine(
+      (val) => !val || val.startsWith("+"),
+      "Phone number must include country code (e.g., +96899383872)"
+    )
+    .optional(),
   email: z.string().email("Invalid email address").min(1, "Email is required"),
   facebook: z.string().url("Invalid Facebook URL").optional().or(z.literal("")),
   instagram: z.string().url("Invalid Instagram URL").optional().or(z.literal("")),
