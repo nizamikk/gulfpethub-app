@@ -22,6 +22,8 @@ export default function Services() {
   const searchString = useSearch();
   const urlParams = new URLSearchParams(searchString);
   const categoryFromUrl = urlParams.get("category");
+  const countryFromUrl = urlParams.get("country");
+  const cityFromUrl = urlParams.get("city");
   
   const initialCategory = useMemo(() => {
     if (!categoryFromUrl) return "all";
@@ -29,13 +31,18 @@ export default function Services() {
     return matchingCategory ? matchingCategory.id : "all";
   }, [categoryFromUrl]);
 
-  const [country, setCountry] = useState("");
-  const [city, setCity] = useState("");
+  const [country, setCountry] = useState(countryFromUrl || "");
+  const [city, setCity] = useState(cityFromUrl || "");
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
   useEffect(() => {
     setSelectedCategory(initialCategory);
   }, [initialCategory]);
+
+  useEffect(() => {
+    if (countryFromUrl) setCountry(countryFromUrl);
+    if (cityFromUrl) setCity(cityFromUrl);
+  }, [countryFromUrl, cityFromUrl]);
 
   const queryParams = useMemo(() => {
     const params = new URLSearchParams();
