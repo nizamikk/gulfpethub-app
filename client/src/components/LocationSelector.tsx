@@ -58,13 +58,13 @@ export default function LocationSelector({
       </div>
 
       <div className="relative">
-        <Select value={city} onValueChange={onCityChange} disabled={!country}>
+        <Select value={city} onValueChange={onCityChange} disabled={!country || country === "all"}>
           <SelectTrigger className="h-12" data-testid="select-city">
             <MapPin className="w-4 h-4 mr-2 text-muted-foreground" />
             <SelectValue placeholder="Select City" />
           </SelectTrigger>
           <SelectContent>
-            {country &&
+            {country && country !== "all" &&
               GCC_LOCATIONS[country as keyof typeof GCC_LOCATIONS].map((cityName) => (
                 <SelectItem key={cityName} value={cityName}>
                   {cityName}
