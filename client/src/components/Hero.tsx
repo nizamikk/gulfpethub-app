@@ -62,7 +62,7 @@ export default function Hero() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
-            {['Pet Shops', 'Clinics', 'Grooming', 'Training', 'Boarding', 'Cattle Care'].map((category) => (
+            {['Pet Shops', 'Veterinary Clinics', 'Grooming', 'Training', 'Boarding', 'Cattle Care'].map((category) => (
               <Button
                 key={category}
                 variant="outline"
