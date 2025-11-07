@@ -16,6 +16,7 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import SubmitListing from "@/pages/SubmitListing";
 import SubmitPet from "@/pages/SubmitPet";
+import EditBusiness from "@/pages/EditBusiness";
 import EditPet from "@/pages/EditPet";
 import Dashboard from "@/pages/Dashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/submit-listing" component={SubmitListing} />
       <Route path="/submit-pet" component={SubmitPet} />
+      <Route path="/edit-business/:id" component={EditBusiness} />
       <Route path="/edit-pet/:id" component={EditPet} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={AdminDashboard} />
