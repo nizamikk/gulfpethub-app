@@ -4,7 +4,7 @@ import BusinessCard from "@/components/BusinessCard";
 import PetCard from "@/components/PetCard";
 import { Button } from "@/components/ui/button";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import petShopImage from "@assets/generated_images/Pet_shop_business_listing_c2d10789.png";
 import clinicImage from "@assets/generated_images/Veterinary_clinic_business_listing_41e51666.png";
@@ -15,6 +15,7 @@ import britishImage from "@assets/generated_images/Pet_listing_British_Shorthair
 import labradorImage from "@assets/generated_images/Pet_listing_Labrador_puppy_efead525.png";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const { data: categoryCounts = {} } = useQuery<Record<string, number>>({
     queryKey: ["/api/category-counts"],
   });
@@ -72,6 +73,7 @@ export default function Home() {
 
   const featuredPets = [
     {
+      id: "featured-1",
       name: "Luna",
       breed: "Persian Cat",
       price: "150 OMR",
@@ -82,6 +84,7 @@ export default function Home() {
       listingType: "sale" as const,
     },
     {
+      id: "featured-2",
       name: "Max",
       breed: "Golden Retriever",
       price: "Free",
@@ -92,6 +95,7 @@ export default function Home() {
       listingType: "adoption" as const,
     },
     {
+      id: "featured-3",
       name: "Coco",
       breed: "African Grey Parrot",
       price: "800 OMR",
@@ -102,6 +106,7 @@ export default function Home() {
       listingType: "sale" as const,
     },
     {
+      id: "featured-4",
       name: "Bella",
       breed: "Holland Lop Rabbit",
       price: "50 OMR",
@@ -130,7 +135,7 @@ export default function Home() {
               icon={category.icon}
               title={category.title}
               count={category.count}
-              onClick={() => console.log(`${category.title} clicked`)}
+              onClick={() => setLocation(`/services?category=${encodeURIComponent(category.dbCategory)}`)}
             />
           ))}
         </div>
