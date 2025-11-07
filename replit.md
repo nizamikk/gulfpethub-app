@@ -121,3 +121,13 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 const normalizedCategory = Array.isArray(category) ? category : (category ? [category as any] : []);
 ```
 This pattern is applied in BusinessCard, Dashboard, and AdminDashboard components to ensure resilient rendering regardless of database data format.
+
+## Future Features (Postponed)
+
+**Contact Verification System**: A planned feature to verify user contact information in Step 2 of the listing submission process:
+- Email verification via OTP code
+- WhatsApp verification via OTP code (if field is not empty)
+- Phone number verification via SMS OTP code (if field is not empty)
+- Implementation approach: Twilio Verify API (supports email, SMS, and WhatsApp OTP)
+- Required credentials: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SERVICE_SID
+- Note: User decided to implement this feature later
