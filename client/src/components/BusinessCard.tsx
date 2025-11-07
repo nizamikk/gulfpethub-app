@@ -176,7 +176,7 @@ export default function BusinessCard({
                   onClick={() => window.open(facebook, '_blank')}
                   data-testid="button-facebook"
                 >
-                  <Facebook className="w-4 h-4" />
+                  <Facebook className="w-4 h-4 text-[#1877F2]" />
                 </Button>
               )}
               {instagram && (
@@ -193,7 +193,7 @@ export default function BusinessCard({
                   }}
                   data-testid="button-instagram"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 text-[#E4405F]" />
                 </Button>
               )}
               {twitter && (
@@ -210,7 +210,7 @@ export default function BusinessCard({
                   }}
                   data-testid="button-twitter"
                 >
-                  <Twitter className="w-4 h-4" />
+                  <Twitter className="w-4 h-4 text-[#000000] dark:text-white" />
                 </Button>
               )}
               {youtube && (
@@ -220,7 +220,7 @@ export default function BusinessCard({
                   onClick={() => window.open(youtube, '_blank')}
                   data-testid="button-youtube"
                 >
-                  <Youtube className="w-4 h-4" />
+                  <Youtube className="w-4 h-4 text-[#FF0000]" />
                 </Button>
               )}
             </div>
