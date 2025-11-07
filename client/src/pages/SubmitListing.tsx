@@ -259,6 +259,25 @@ export default function SubmitListing() {
     createBusinessMutation.mutate(submitData);
   };
 
+  // Auto-populate country code when country is selected
+  useEffect(() => {
+    if (selectedCountry && COUNTRY_CODES[selectedCountry]) {
+      const countryCode = COUNTRY_CODES[selectedCountry];
+      
+      // Update WhatsApp field if empty or doesn't have country code
+      const currentWhatsApp = form.getValues("whatsapp");
+      if (!currentWhatsApp || !currentWhatsApp.startsWith(countryCode)) {
+        form.setValue("whatsapp", countryCode);
+      }
+      
+      // Update Phone field if it has a value but doesn't have country code
+      const currentPhone = form.getValues("phone");
+      if (currentPhone && !currentPhone.startsWith(countryCode)) {
+        form.setValue("phone", countryCode);
+      }
+    }
+  }, [selectedCountry, form]);
+
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
@@ -524,22 +543,35 @@ export default function SubmitListing() {
                           const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
                           
                           const handleWhatsAppChange = (value: string | undefined) => {
-                            // If country is selected, enforce country code protection
-                            if (countryCode) {
-                              // If value is empty or shorter than country code, reset to country code
-                              if (!value || value.length < countryCode.length) {
-                                field.onChange(countryCode);
-                                return;
-                              }
-                              
-                              // If user tries to modify the country code prefix, reset to country code
-                              if (!value.startsWith(countryCode)) {
+                            // If no country selected, allow any value
+                            if (!countryCode) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // Country is selected - enforce strict protection
+                            // Case 1: Value is undefined, empty, or too short - force country code
+                            if (!value || value.length < countryCode.length) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 2: Value doesn't start with country code - force country code
+                            if (!value.startsWith(countryCode)) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 3: User is trying to delete part of country code - keep only digits after code
+                            if (value.length < (field.value?.length || 0)) {
+                              // User is deleting - ensure country code stays intact
+                              if (value.length <= countryCode.length) {
                                 field.onChange(countryCode);
                                 return;
                               }
                             }
                             
-                            // Allow the change if no country selected or all validations passed
+                            // All validations passed - allow the change
                             field.onChange(value);
                           };
                           
@@ -581,28 +613,41 @@ export default function SubmitListing() {
                           const countryCode = selectedCountry ? COUNTRY_CODES[selectedCountry] : "";
                           
                           const handlePhoneChange = (value: string | undefined) => {
-                            // Phone is optional, so allow empty value
+                            // Phone is optional - allow completely empty
                             if (!value) {
                               field.onChange(value);
                               return;
                             }
                             
-                            // If country is selected and user has started entering a number, enforce protection
-                            if (countryCode) {
-                              // If value is shorter than country code, reset to country code
-                              if (value.length < countryCode.length) {
-                                field.onChange(countryCode);
-                                return;
-                              }
-                              
-                              // If user tries to modify the country code prefix, reset to country code
-                              if (!value.startsWith(countryCode)) {
+                            // If no country selected, allow any value
+                            if (!countryCode) {
+                              field.onChange(value);
+                              return;
+                            }
+                            
+                            // Country is selected and user has entered something - enforce protection
+                            // Case 1: Value is too short - force country code
+                            if (value.length < countryCode.length) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 2: Value doesn't start with country code - force country code
+                            if (!value.startsWith(countryCode)) {
+                              field.onChange(countryCode);
+                              return;
+                            }
+                            
+                            // Case 3: User is trying to delete part of country code - prevent it
+                            if (value.length < (field.value?.length || 0)) {
+                              // User is deleting - ensure country code stays intact
+                              if (value.length <= countryCode.length) {
                                 field.onChange(countryCode);
                                 return;
                               }
                             }
                             
-                            // Allow the change
+                            // All validations passed - allow the change
                             field.onChange(value);
                           };
                           
