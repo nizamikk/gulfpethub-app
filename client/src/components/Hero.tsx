@@ -36,7 +36,7 @@ export default function Hero() {
             Find Trusted Pet Services Across the Gulf
           </h1>
           <p className="text-lg md:text-xl mb-8 text-white/90">
-            Connect with pet shops, clinics, groomers, trainers, and more in Oman, UAE, KSA, Qatar, Kuwait, and Bahrain
+            Connect with pet shops, veterinary, groomers, trainers, and more…
           </p>
 
           <div className="bg-background/95 backdrop-blur-sm p-6 rounded-xl shadow-xl max-w-2xl mx-auto">
