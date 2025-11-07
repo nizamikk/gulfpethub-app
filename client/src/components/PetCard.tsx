@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPin } from "lucide-react";
 import { formatPrice } from "@/lib/currencies";
+import { Link } from "wouter";
 
 interface PetCardProps {
+  id: string;
   name: string;
   breed: string | null;
   price: string;
@@ -15,6 +17,7 @@ interface PetCardProps {
 }
 
 export default function PetCard({
+  id,
   name,
   breed,
   price,
@@ -57,13 +60,15 @@ export default function PetCard({
         
         <div className="flex items-center justify-between gap-3">
           <div className="font-bold text-lg text-emerald-600" data-testid="text-price">{displayPrice}</div>
-          <Button
-            size="sm"
-            className="bg-teal-600 hover:bg-teal-700 text-white"
-            data-testid="button-view-pet"
-          >
-            View
-          </Button>
+          <Link href={`/pet/${id}`}>
+            <Button
+              size="sm"
+              className="bg-teal-600 hover:bg-teal-700 text-white"
+              data-testid="button-view-pet"
+            >
+              View
+            </Button>
+          </Link>
         </div>
       </div>
     </Card>
