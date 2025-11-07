@@ -28,10 +28,11 @@ PostgreSQL with Drizzle ORM stores `users`, `businesses`, `pets`, and `contactMe
 - **Submission Confirmation**: Centralized modal dialog after successful listing submission, navigating to the user's dashboard.
 - **Social Media Integration**: Business listings support various social media URLs (Facebook, Instagram, X, YouTube) and Google Maps links with ratings, displayed as icon buttons.
 - **Array Data Handling**: Defensive normalization for array fields like `category` and `services` to ensure robust rendering.
+- **Chronological Ordering**: All listings (businesses and pets) are displayed in reverse chronological order by `submittedAt` timestamp, showing newest submissions first across public browse pages and admin panel.
 
 ### Core Features
 - **Dashboard**: Users can view, manage, edit, and deactivate their business and pet listings.
-- **Edit Listings**: Users can edit their pet listings through a dedicated edit page. When a listing is updated, its status is automatically reset to "pending", requiring admin re-approval before changes go live.
+- **Edit Listings**: Users can edit their pet listings through a dedicated edit page with currency display, city auto-reset, and image upload capabilities. When a listing is updated, its status is automatically reset to "pending", requiring admin re-approval before changes go live.
 - **Admin Panel**: Admin users can view, approve, reject, and deactivate all listings, with access protected by role-based middleware.
 - **Admin Re-Approval Workflow**: All listing edits require admin approval before changes are published, ensuring content quality and trust.
 - **Phone Number Formatting**: `react-phone-number-input` provides international formatting, auto-detecting country codes based on location selection.

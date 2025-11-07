@@ -9,7 +9,7 @@ import {
   type ContactMessage, type InsertContactMessage
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, ilike, sql } from "drizzle-orm";
+import { eq, and, ilike, sql, desc } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -85,7 +85,8 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(businesses)
-      .where(and(...conditions));
+      .where(and(...conditions))
+      .orderBy(desc(businesses.submittedAt));
   }
 
   async getBusinessById(id: string): Promise<Business | undefined> {
@@ -154,7 +155,8 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(pets)
-      .where(and(...conditions));
+      .where(and(...conditions))
+      .orderBy(desc(pets.submittedAt));
   }
 
   async getPetById(id: string): Promise<Pet | undefined> {
@@ -218,16 +220,16 @@ export class DatabaseStorage implements IStorage {
   // Admin operations
   async getAllBusinessesByStatus(status?: string): Promise<Business[]> {
     if (status) {
-      return await db.select().from(businesses).where(eq(businesses.status, status));
+      return await db.select().from(businesses).where(eq(businesses.status, status)).orderBy(desc(businesses.submittedAt));
     }
-    return await db.select().from(businesses);
+    return await db.select().from(businesses).orderBy(desc(businesses.submittedAt));
   }
 
   async getAllPetsByStatus(status?: string): Promise<Pet[]> {
     if (status) {
-      return await db.select().from(pets).where(eq(pets.status, status));
+      return await db.select().from(pets).where(eq(pets.status, status)).orderBy(desc(pets.submittedAt));
     }
-    return await db.select().from(pets);
+    return await db.select().from(pets).orderBy(desc(pets.submittedAt));
   }
 
   async adminUpdateBusinessStatus(id: string, status: string): Promise<Business | undefined> {

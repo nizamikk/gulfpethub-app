@@ -60,6 +60,7 @@ export const businesses = pgTable("businesses", {
   index("businesses_status_idx").on(table.status),
   index("businesses_user_id_idx").on(table.userId),
   index("businesses_country_city_idx").on(table.country, table.city),
+  index("businesses_submitted_at_idx").on(table.submittedAt),
 ]);
 
 export const insertBusinessSchema = createInsertSchema(businesses).omit({
@@ -104,6 +105,7 @@ export const pets = pgTable("pets", {
   index("pets_user_id_idx").on(table.userId),
   index("pets_country_city_idx").on(table.country, table.city),
   index("pets_type_idx").on(table.type),
+  index("pets_submitted_at_idx").on(table.submittedAt),
 ]);
 
 export const insertPetSchema = createInsertSchema(pets).omit({
