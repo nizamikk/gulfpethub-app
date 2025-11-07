@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { type Business } from "@shared/schema";
 import BusinessCard from "@/components/BusinessCard";
@@ -6,6 +6,7 @@ import LocationSelector from "@/components/LocationSelector";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } from "lucide-react";
+import { useSearch } from "wouter";
 
 const categories = [
   { id: "all", label: "All Services", value: "" },
@@ -18,9 +19,23 @@ const categories = [
 ];
 
 export default function Services() {
+  const searchString = useSearch();
+  const urlParams = new URLSearchParams(searchString);
+  const categoryFromUrl = urlParams.get("category");
+  
+  const initialCategory = useMemo(() => {
+    if (!categoryFromUrl) return "all";
+    const matchingCategory = categories.find(c => c.value === categoryFromUrl);
+    return matchingCategory ? matchingCategory.id : "all";
+  }, [categoryFromUrl]);
+
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+
+  useEffect(() => {
+    setSelectedCategory(initialCategory);
+  }, [initialCategory]);
 
   const queryParams = useMemo(() => {
     const params = new URLSearchParams();
