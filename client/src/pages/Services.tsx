@@ -10,7 +10,7 @@ import { Store, Stethoscope, Scissors, GraduationCap, Home as HomeIcon, Beef } f
 const categories = [
   { id: "all", label: "All Services", value: "" },
   { id: "shops", label: "Pet Shops", value: "Pet Shop" },
-  { id: "clinics", label: "Clinics", value: "Veterinary" },
+  { id: "clinics", label: "Veterinary", value: "Veterinary" },
   { id: "grooming", label: "Grooming", value: "Grooming" },
   { id: "training", label: "Training", value: "Training" },
   { id: "boarding", label: "Boarding", value: "Boarding" },
