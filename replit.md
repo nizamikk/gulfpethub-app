@@ -112,7 +112,12 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 
 **Image Assets**: Generated images stored in `attached_assets/generated_images/` for hero sections, business listings, and pet cards. These are imported directly in components via Vite's asset handling.
 
-**Phone Number Formatting**: The `react-phone-number-input` library provides international phone number input with country flags and auto-formatting. The library automatically detects the country code based on the selected country in the location dropdown, pre-filling the WhatsApp and Phone fields with the appropriate dialing code (+968 for Oman, +971 for UAE, etc.).
+**Phone Number Input with Country Code Selector**: Both submission forms (business and pet) feature custom country code dropdowns for WhatsApp and Phone number fields:
+- **Auto-sync with Location**: When a user selects a Country in the location fields, both WhatsApp and Phone country code dropdowns automatically update to match that country
+- **Manual Override**: Users can independently change the country code dropdown without affecting the Country field selection
+- **Visual Design**: Dropdown shows country flag emoji (🇴🇲), country name, and country code (+968) in the expanded list. Selected value displays only flag and code in compact view
+- **Supported Countries**: All 6 GCC countries with their codes: Oman (+968), UAE (+971), Saudi Arabia (+966), Qatar (+974), Kuwait (+965), Bahrain (+973)
+- **Implementation**: Uses shadcn/ui Select components with state management to track selected country codes independently for WhatsApp and Phone fields
 
 **Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
 - Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
