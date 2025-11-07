@@ -42,6 +42,7 @@ import {
   Youtube,
   Map,
   Building2,
+  Star,
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { z } from "zod";
@@ -129,6 +130,13 @@ const formSchema = z.object({
       (val) => val.startsWith("https://maps.google.com/") || val.startsWith("https://www.google.com/maps"),
       "Google Maps URL must start with https://maps.google.com/ or https://www.google.com/maps"
     ),
+  googleMapRating: z.string()
+    .refine(
+      (val) => !val || (!isNaN(parseFloat(val)) && parseFloat(val) >= 0 && parseFloat(val) <= 5),
+      "Rating must be a number between 0 and 5"
+    )
+    .optional()
+    .or(z.literal("")),
   image: z.string().optional(),
 });
 
@@ -159,6 +167,7 @@ export default function SubmitListing() {
       twitter: "",
       youtube: "",
       googleMapUrl: "",
+      googleMapRating: "",
       image: "",
     },
   });
@@ -254,6 +263,7 @@ export default function SubmitListing() {
       ...data,
       category: selectedCategories,
       services: selectedServices,
+      googleMapRating: data.googleMapRating ? parseFloat(data.googleMapRating) : null,
     };
     createBusinessMutation.mutate(submitData);
   };
@@ -802,31 +812,63 @@ export default function SubmitListing() {
                         )}
                       />
 
-                      <FormField
-                        control={form.control}
-                        name="googleMapUrl"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              <div className="flex items-center gap-2">
-                                <Map className="w-4 h-4" />
-                                Google Maps URL *
-                              </div>
-                            </FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="https://maps.google.com/..."
-                                data-testid="input-google-map"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormDescription>
-                              Must start with https://maps.google.com/ or https://www.google.com/maps
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="googleMapUrl"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <Map className="w-4 h-4" />
+                                  Google Maps URL *
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <Input
+                                  placeholder="https://maps.google.com/..."
+                                  data-testid="input-google-map"
+                                  {...field}
+                                />
+                              </FormControl>
+                              <FormDescription>
+                                Must start with https://maps.google.com/ or https://www.google.com/maps
+                              </FormDescription>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="googleMapRating"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>
+                                <div className="flex items-center gap-2">
+                                  <Star className="w-4 h-4" />
+                                  Google Maps Rating (Optional)
+                                </div>
+                              </FormLabel>
+                              <FormControl>
+                                <Input
+                                  type="number"
+                                  step="0.1"
+                                  min="0"
+                                  max="5"
+                                  placeholder="4.5"
+                                  data-testid="input-google-map-rating"
+                                  {...field}
+                                />
+                              </FormControl>
+                              <FormDescription>
+                                Enter rating from 0 to 5 (e.g., 4.5)
+                              </FormDescription>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -881,6 +923,9 @@ export default function SubmitListing() {
                           )}
                           {form.getValues("googleMapUrl") && (
                             <p className="text-sm"><strong>Google Maps:</strong> {form.getValues("googleMapUrl")}</p>
+                          )}
+                          {form.getValues("googleMapRating") && (
+                            <p className="text-sm"><strong>Google Maps Rating:</strong> {form.getValues("googleMapRating")}</p>
                           )}
                         </div>
                       )}

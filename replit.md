@@ -112,7 +112,8 @@ The admin panel is protected by middleware that verifies the user's admin role. 
 
 **Social Media Integration**: Business listings support Facebook, Instagram, X (Twitter), YouTube, and Google Maps URL fields. All social media fields accept full HTTPS URLs with proper validation:
 - Facebook, Instagram, Twitter, YouTube: Must be valid HTTPS URLs
-- Google Maps URL: Must start with `https://maps.google.com/` or `https://www.google.com/maps`
+- Google Maps URL (Required): Must start with `https://maps.google.com/` or `https://www.google.com/maps`
+- Google Maps Rating (Optional): Numeric field (0-5) to display the business's Google Maps rating score
 - All social media URLs are displayed as icon buttons on business cards with direct links
 
 **Array Data Handling**: Components use defensive array normalization to handle both string and array formats for `category` and `services` fields. This prevents runtime errors when data formats are inconsistent:

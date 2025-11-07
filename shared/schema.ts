@@ -46,6 +46,7 @@ export const businesses = pgTable("businesses", {
   twitter: text("twitter"),
   youtube: text("youtube"),
   googleMapUrl: text("google_map_url").notNull(),
+  googleMapRating: real("google_map_rating"),
   rating: real("rating").default(0),
   reviewCount: integer("review_count").default(0),
   image: text("image"),

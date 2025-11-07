@@ -19,6 +19,7 @@ interface BusinessCardProps {
   twitter?: string | null;
   youtube?: string | null;
   googleMapUrl?: string | null;
+  googleMapRating?: number | null;
   rating?: number | null;
   reviewCount?: number | null;
   image?: string | null;
@@ -39,6 +40,7 @@ export default function BusinessCard({
   twitter,
   youtube,
   googleMapUrl,
+  googleMapRating,
   rating = 4.5,
   reviewCount = 0,
   image,
@@ -81,6 +83,12 @@ export default function BusinessCard({
                       <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       <span className="font-medium text-foreground">{rating}</span>
                       {reviewCount && reviewCount > 0 && <span>({reviewCount})</span>}
+                    </div>
+                  )}
+                  {googleMapRating && googleMapRating > 0 && (
+                    <div className="flex items-center gap-1">
+                      <Map className="w-4 h-4" />
+                      <span className="font-medium text-foreground">{googleMapRating} Google Maps</span>
                     </div>
                   )}
                 </div>
