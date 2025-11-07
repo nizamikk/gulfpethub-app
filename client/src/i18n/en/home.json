@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "title": "Find Trusted Pet Services Across the Gulf",
+    "subtitle": "Connect with pet shops, clinics, groomers, trainers, and more in Oman, UAE, KSA, Qatar, Kuwait, and Bahrain",
+    "searchButton": "Find Pet Services"
+  },
+  "categories": {
+    "title": "Browse by Category",
+    "subtitle": "Find exactly what you need for your beloved pets across the Gulf",
+    "viewAllServices": "View All Services",
+    "petShop": {
+      "title": "Pet Shops",
+      "description": "Quality pet supplies and accessories"
+    },
+    "veterinary": {
+      "title": "Veterinary",
+      "description": "Expert medical care for your pets"
+    },
+    "grooming": {
+      "title": "Grooming",
+      "description": "Professional grooming services"
+    },
+    "training": {
+      "title": "Training",
+      "description": "Behavioral training and obedience classes"
+    },
+    "boarding": {
+      "title": "Boarding",
+      "description": "Safe and comfortable pet boarding"
+    },
+    "cattleCare": {
+      "title": "Cattle Care",
+      "description": "Specialized veterinary care for livestock"
+    }
+  },
+  "buySell": {
+    "title": "Buy & Sell Pets in the Gulf",
+    "subtitle": "Find your perfect companion or give your pet a loving new home",
+    "viewAllPets": "View All Pets",
+    "petsAvailable": "Over 50+ pets available for sale and adoption across the Gulf region"
+  }
+}

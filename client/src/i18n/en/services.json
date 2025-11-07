@@ -1,0 +1,48 @@
+{
+  "services": {
+    "title": "Pet Services Directory",
+    "subtitle": "Find trusted pet services across the Gulf region",
+    "filterTitle": "Filter Services",
+    "allServices": "All Services",
+    "resultsCount": "Showing {{count}} businesses"
+  },
+  "buySell": {
+    "title": "Buy & Sell Pets",
+    "subtitle": "Find your perfect companion across the Gulf",
+    "filterTitle": "Filter Pets",
+    "allTypes": "All Types",
+    "forSale": "For Sale",
+    "forAdoption": "For Adoption",
+    "resultsCount": "Showing {{count}} pets"
+  },
+  "petCard": {
+    "forSale": "For Sale",
+    "forAdoption": "For Adoption",
+    "free": "Free",
+    "contact": "Contact Seller"
+  },
+  "businessCard": {
+    "viewDetails": "View Details",
+    "contactVia": "Contact via",
+    "openGoogleMaps": "Open in Google Maps"
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "subtitle": "Manage your listings",
+    "myBusinesses": "My Businesses",
+    "myPets": "My Pets",
+    "noBusinesses": "You haven't added any businesses yet",
+    "noPets": "You haven't added any pets yet",
+    "addBusiness": "Add Business",
+    "addPet": "Add Pet"
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "subtitle": "Manage all listings",
+    "allBusinesses": "All Businesses",
+    "allPets": "All Pets",
+    "pendingApprovals": "Pending Approvals",
+    "approvedListings": "Approved Listings",
+    "actions": "Actions"
+  }
+}

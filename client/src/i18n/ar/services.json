@@ -1,0 +1,48 @@
+{
+  "services": {
+    "title": "دليل خدمات الحيوانات الأليفة",
+    "subtitle": "ابحث عن خدمات حيوانات أليفة موثوقة في منطقة الخليج",
+    "filterTitle": "تصفية الخدمات",
+    "allServices": "جميع الخدمات",
+    "resultsCount": "عرض {{count}} مؤسسة"
+  },
+  "buySell": {
+    "title": "شراء وبيع الحيوانات الأليفة",
+    "subtitle": "ابحث عن رفيقك المثالي في الخليج",
+    "filterTitle": "تصفية الحيوانات",
+    "allTypes": "جميع الأنواع",
+    "forSale": "للبيع",
+    "forAdoption": "للتبني",
+    "resultsCount": "عرض {{count}} حيوان"
+  },
+  "petCard": {
+    "forSale": "للبيع",
+    "forAdoption": "للتبني",
+    "free": "مجاني",
+    "contact": "اتصل بالبائع"
+  },
+  "businessCard": {
+    "viewDetails": "عرض التفاصيل",
+    "contactVia": "اتصل عبر",
+    "openGoogleMaps": "فتح في خرائط جوجل"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم الخاصة بي",
+    "subtitle": "إدارة قوائمك",
+    "myBusinesses": "مؤسساتي",
+    "myPets": "حيواناتي الأليفة",
+    "noBusinesses": "لم تضف أي مؤسسات بعد",
+    "noPets": "لم تضف أي حيوانات أليفة بعد",
+    "addBusiness": "إضافة مؤسسة",
+    "addPet": "إضافة حيوان أليف"
+  },
+  "admin": {
+    "title": "لوحة الإدارة",
+    "subtitle": "إدارة جميع القوائم",
+    "allBusinesses": "جميع المؤسسات",
+    "allPets": "جميع الحيوانات الأليفة",
+    "pendingApprovals": "الموافقات المعلقة",
+    "approvedListings": "القوائم المعتمدة",
+    "actions": "الإجراءات"
+  }
+}
